@@ -6,18 +6,38 @@ const WA='5551995640090',wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t
 const HN=241,SN=121; // quadros do vídeo da garagem (10 s) e do estúdio (5 s)
 let lenis=null;
 
-/* ---------- loader: o cavalo preto atravessa a tela galopando e a logo da Ford surge com um brilho ---------- */
+/* ---------- abertura, sempre nesta ordem: 1) o cavalo preto atravessa a tela galopando; 2) a logo da Ford acende;
+   3) o site abre. Quem manda é o próprio vídeo, não um relógio: em rede lenta a logo espera o cavalo passar.
+   Se o celular bloquear o vídeo (modo de economia do iPhone, por exemplo), entra o mesmo galope em WebP animado. ---------- */
 const L=d.querySelector('.loader');
-if(L&&!RM){const hv=L.querySelector('.ld-horse'),pc=L.querySelector('[data-pct]'),t0=performance.now();let done=false,logo=false;
- const showLogo=()=>{if(logo)return;logo=true;L.classList.add('logo')};
- const fin=()=>{if(done)return;done=true;pc.textContent='100';showLogo();setTimeout(()=>{L.classList.add('out');h.classList.add('loaded')},1500);setTimeout(()=>L.remove(),2500)};
- if(hv){hv.playbackRate=1.35;hv.addEventListener('timeupdate',()=>{if(hv.duration&&hv.currentTime>hv.duration*.72)showLogo()});hv.addEventListener('ended',showLogo);
-  const pl=hv.play();pl&&pl.catch(()=>{});hv.addEventListener('error',showLogo)}
- const minT=hv?2600:1200;
- const tick=now=>{if(done)return;const el=now-t0,ready=h.classList.contains('gl-ready'),t=Math.min(ready?1:.92,el/minT);pc.textContent=pad(t*100,3);
-  if(t>=1&&el>=minT)fin();else requestAnimationFrame(tick)};
- requestAnimationFrame(tick);setTimeout(fin,6000)}
-else{L&&L.remove();h.classList.add('loaded')}
+if(L){let hv=L.querySelector('.ld-horse');const pc=L.querySelector('[data-pct]'),t0=performance.now();
+ const RATE=1.4,LOGO_AT=.8,HOLD=1800;let stage=0,runT=0,runMs=3600,last=-1,lastMove=0;
+ const pct=v=>{pc.textContent=pad(Math.max(+pc.textContent||0,Math.min(100,v)),3)};
+ const open=()=>{if(stage>=3)return;stage=3;L.classList.add('out');h.classList.add('loaded');setTimeout(()=>L.remove(),1100)};
+ const showLogo=()=>{if(stage>=2)return;stage=2;pct(100);L.classList.add('logo');
+  const go=()=>h.classList.contains('gl-ready')||performance.now()-t0>15000?open():setTimeout(go,150);setTimeout(go,HOLD)};
+ const run=ms=>{if(stage>=1)return;stage=1;runT=performance.now();runMs=ms;lastMove=runT;L.classList.add('run')};
+ const useImg=()=>{if(stage>=1)return;const im=new Image();im.className='ld-horse';im.alt='';
+  im.onload=()=>{if(stage>=1)return;hv&&hv.remove();hv=null;L.insertBefore(im,L.firstChild);run(3600);setTimeout(showLogo,3600*LOGO_AT)};
+  im.onerror=showLogo;im.src='video/cavalo.webp'};
+ if(RM||!hv)showLogo();
+ else{hv.defaultPlaybackRate=hv.playbackRate=RATE;
+  hv.addEventListener('loadedmetadata',()=>{hv.playbackRate=RATE});
+  hv.addEventListener('playing',()=>{hv.playbackRate=RATE;run((hv.duration||5)/RATE*1000)});
+  hv.addEventListener('timeupdate',()=>{if(stage===1&&hv.duration&&hv.currentTime>=hv.duration*LOGO_AT)showLogo()});
+  hv.addEventListener('ended',showLogo);hv.addEventListener('error',useImg);
+  const pl=hv.play();pl&&pl.catch(useImg);
+  // vídeo que não começa (rede ruim) cai para o WebP; se nem isso vier, a logo entra sozinha
+  const wd=()=>{if(stage>=1)return;if(d.hidden){setTimeout(wd,500);return}useImg();setTimeout(()=>{if(stage<1)showLogo()},3000)};setTimeout(wd,4500)}
+ // porcentagem: carga do vídeo antes do galope, depois o próprio galope
+ const tick=()=>{if(stage>=2)return;const now=performance.now();
+  if(stage===0){let bf=0;try{if(hv&&hv.duration&&hv.buffered.length)bf=hv.buffered.end(hv.buffered.length-1)/hv.duration}catch(e){}pct(Math.min(40,bf*40+(now-t0)/150))}
+  else{const k=hv&&hv.tagName==='VIDEO'&&hv.duration?hv.currentTime/(hv.duration*LOGO_AT):(now-runT)/(runMs*LOGO_AT);pct(40+60*Math.min(1,k));
+   // vídeo travado no meio do galope (aba em segundo plano não conta): segue para a logo
+   if(hv&&hv.tagName==='VIDEO'){if(hv.currentTime!==last){last=hv.currentTime;lastMove=now}else if(!d.hidden&&now-lastMove>2500)showLogo()}}
+  requestAnimationFrame(tick)};
+ requestAnimationFrame(tick)}
+else h.classList.add('loaded');
 
 /* ---------- revelar, cabeçalho, menu, botão flutuante ---------- */
 const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
@@ -29,14 +49,17 @@ const closeMenu=()=>{hdr.classList.remove('menu-open');mb.setAttribute('aria-exp
 mb.addEventListener('click',()=>{const o=!hdr.classList.contains('menu-open');hdr.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')});
 d.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',closeMenu));
 
-/* ---------- carro: ligado/desligado, conta-giros visual e som só na partida e nos cliques ---------- */
+/* ---------- carro: ligado/desligado, conta-giros, partida, marcha lenta contínua no hero e ronco no clique ---------- */
 const startB=d.querySelector('[data-start]'),sndB=d.querySelector('[data-snd]'),hst=d.querySelector('[data-hst]'),hrpm=d.querySelector('[data-hrpm]'),lights=[...d.querySelectorAll('.lights i')],lightsW=d.querySelector('.lights'),grpm=d.querySelector('[data-grpm]'),gval=d.querySelector('.g-val'),orlaV=d.querySelector('[data-orla]');
 lights.forEach((l,i)=>{if(i>=6&&i<9)l.classList.add('y');if(i>=9)l.classList.add('r')});
 let on=false,rpm=0,rpmT=0,flick=0;
 const setMuted=m=>{if(Som)Som.muted=m;sndB.setAttribute('aria-pressed',!m);sndB.setAttribute('aria-label',m?'Ligar o som':'Desligar o som')};
 const setOn=v=>{on=v;startB.setAttribute('aria-pressed',v);hst.textContent=v?'Ligado':'Desligado'};
 // partida: o som gravado toca uma vez e o ponteiro dá a "esticada" de quando o motor pega
-const partida=()=>{setOn(true);rpm=0;flick=performance.now();if(Som){Som.unlock();Som.play('partida')}};
+const heroEl=d.getElementById('garagem');
+// o motor segue ligado (marcha lenta contínua) enquanto o hero está na tela, até o card final; depois some devagar
+const heroOn=()=>on&&ignited&&heroEl.getBoundingClientRect().bottom>innerHeight*.35;
+const partida=()=>{setOn(true);rpm=0;flick=performance.now();if(Som){Som.unlock();Som.play('partida');if(!G)Som.idle(true)}};
 startB.addEventListener('click',()=>{if(on){setOn(false);Som&&Som.stop()}else partida()});
 sndB.addEventListener('click',()=>{if(Som){Som.unlock();setMuted(!Som.muted)}});
 setMuted(true);
@@ -92,10 +115,10 @@ if(window.Lenis){lenis=new Lenis({duration:1.1,easing:x=>Math.min(1,1.001-Math.p
  d.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href'),tg=id==='#topo'?0:d.querySelector(id);if(tg===null)return;e.preventDefault();if(!ignited)ignite(false);lenis.scrollTo(tg,{offset:tg?-(innerWidth<=900?64:74)+1:0})}))}
 // enquanto o carro está desligado a página não rola (no celular também)
 const lock=e=>{if(!ignited)e.preventDefault()};addEventListener('touchmove',lock,{passive:false});addEventListener('wheel',lock,{passive:false});
-// o giro acompanha a velocidade do scroll; ao parar de rolar o giro cai e o escape estala
-// conta-giros só visual: lenta quando ligado, sobe com a velocidade do scroll e com o volume da gravação que estiver tocando
-gsap.ticker.add(()=>{vel*=.9;const lv=Som?Som.level():0,kick=flick?Math.max(0,1-(performance.now()-flick)/900):0;
- rpmT=on?850+Math.min(1,vel/42)*5200+lv*6400+kick*1800:0;rpm+=(rpmT-rpm)*(rpmT>rpm?.18:.07);drawRpm(rpm);stage.classList.toggle('shake',revving&&lv>.45)});
+// conta-giros e lenta: no hero o giro (e o som da lenta) sobe com a velocidade do scroll; a gravação avulsa também move o ponteiro
+gsap.ticker.add(()=>{vel*=.9;const lv=Som?Som.level():0,kick=flick?Math.max(0,1-(performance.now()-flick)/900):0,hv=heroOn(),pedal=hv?Math.min(1,vel/42):0;
+ if(Som){Som.idle(hv);Som.rev(pedal)}
+ rpmT=on?850+pedal*5200+lv*6400+kick*1800:0;rpm+=(rpmT-rpm)*(rpmT>rpm?.18:.07);drawRpm(rpm);stage.classList.toggle('shake',revving&&lv>.45)});
 // suavização única (com inércia) para cada cena fixa: nada de "scrub" em dobro
 const smooth=tl=>{const o={v:0};let last=performance.now();gsap.ticker.add(()=>{const now=performance.now(),dt=Math.min(64,now-last)/16.67;last=now;const tp=tl.progress();o.v+=(tp-o.v)*(1-Math.pow(1-.14,dt));if(Math.abs(tp-o.v)<1e-4)o.v=tp});return o};
 const inView=el=>{const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight};

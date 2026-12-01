@@ -45,7 +45,11 @@ window.Seq=function(cfg){
    geo={x,y,dw,dh,set:L.set};geos[L.id||L.set]=geo});
   ctx.globalAlpha=1;lastGeo=geo;lastGeos=geos;window.__seqGeo=geo;window.__seqGeos=geos;window.__seqP=p;cfg.after&&cfg.after(p,geo,W,H,geos)}
  let lastGeo=null,lastGeos={};
- addEventListener('resize',size);size();
+ // o tamanho vem do próprio canvas (ResizeObserver), não do evento resize: a seção fixada pelo ScrollTrigger
+ // só ganha a largura nova depois do refresh dele, e ler antes deixava o desenho esticado
+ if(window.ResizeObserver)new ResizeObserver(()=>{if(cv.clientWidth!==W||cv.clientHeight!==H)size()}).observe(cv);
+ addEventListener('resize',size);addEventListener('orientationchange',()=>setTimeout(size,300));
+ window.ScrollTrigger&&ScrollTrigger.addEventListener&&ScrollTrigger.addEventListener('refresh',size);size();
  (function loop(){if(window.__vt==null)draw();requestAnimationFrame(loop)})();
  window.__step=()=>{lastKey='';draw()};
  return {draw,size,port:P0}};
