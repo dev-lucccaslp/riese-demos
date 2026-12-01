@@ -1,0 +1,369 @@
+// Portfólio "montado por agentes".
+// Abertura: o time de agentes (os mesmos papéis do Orbion.ai) desenha o wireframe do hero, o Revisor aprova
+// e uma linha de varredura troca o rascunho pelo site de verdade. Depois os agentes ficam na doca e voltam
+// para "anotar" cada seção. Também: filtro de projetos, conversa de exemplo do Nexus e o fluxo de uma IA.
+(function () {
+  'use strict';
+  window.__introOK = 1;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const body = document.body, hero = $('.hero'), nav = $('.nav');
+  const G = !!(window.gsap && window.ScrollTrigger);
+  if (!G) { body.classList.remove('intro'); return; }
+  gsap.registerPlugin(ScrollTrigger);
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+
+  /* ---------- rolagem ---------- */
+  let lenis = null;
+  if (!RM && window.Lenis) {
+    lenis = new Lenis({ duration: 1.05, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+  const goTo = el => lenis ? lenis.scrollTo(el, { offset: el === hero ? 0 : -10, duration: 1.3 }) : el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href'), el = id.length > 1 && document.getElementById(id.slice(1));
+    if (!el) return;
+    e.preventDefault();
+    if (!body.classList.contains('intro')) goTo(el);
+  }));
+  ScrollTrigger.create({ start: 60, end: 'max', onToggle: s => nav.classList.toggle('solid', s.isActive) });
+
+  /* ---------- agentes ---------- */
+  const AG = { receptor: ['Receptor', '#5B8CFF'], po: ['PO', '#B48CFF'], designer: ['Designer', '#FF6FAE'], dev: ['Dev', '#36D399'], revisor: ['Revisor', '#FFB020'] };
+  const KEYS = Object.keys(AG);
+  const ARROW = '<svg width="18" height="21" viewBox="0 0 18 21"><path d="M1.6 1.4v16.2l4.3-4.1 2.9 6.3 2.9-1.3-2.9-6.2 5.9-.2z" fill="currentColor" stroke="#0b0c0e" stroke-width="1.3" stroke-linejoin="round"/></svg>';
+  function cursor(k, parent) {
+    const el = document.createElement('div');
+    el.className = 'cur';
+    el.style.setProperty('--c', AG[k][1]);
+    el.innerHTML = ARROW + '<span>' + AG[k][0] + '</span>';
+    (parent || $('.cursors')).appendChild(el);
+    return el;
+  }
+  const dots = $('.dk-dots'), say = $('.dk-say');
+  KEYS.forEach(k => {
+    const i = document.createElement('i');
+    i.style.setProperty('--c', AG[k][1]); i.textContent = AG[k][0][0]; i.dataset.k = k;
+    dots.appendChild(i);
+  });
+  function talk(k, txt) {
+    if (txt) say.textContent = txt;
+    const d = dots.querySelector('[data-k="' + k + '"]');
+    if (d) { d.classList.remove('talk'); void d.offsetWidth; d.classList.add('talk'); }
+  }
+
+  /* ---------- abertura ---------- */
+  let introDone = false;
+  const heroImgs = $$('.h-ph img');
+  let ready = false;
+  const readyP = Promise.race([
+    Promise.all(heroImgs.map(i => i.decode ? i.decode().catch(() => {}) : Promise.resolve())),
+    wait(7000)
+  ]).then(() => { ready = true; });
+
+  // caixa do retrato (a pessoa, não a foto toda), calculada sobre o object-fit: cover
+  function subjectBox() {
+    const img = heroImgs[0], r = img.getBoundingClientRect(), hr = hero.getBoundingClientRect();
+    const port = innerWidth / innerHeight < .9;
+    const nw = img.naturalWidth || (port ? 1000 : 1920), nh = img.naturalHeight || (port ? 1206 : 1072);
+    const s = Math.max(r.width / nw, r.height / nh), dw = nw * s, dh = nh * s;
+    const [px, py] = getComputedStyle(img).objectPosition.split(' ').map(v => parseFloat(v) / 100);
+    const ox = (r.width - dw) * (isNaN(px) ? .5 : px), oy = (r.height - dh) * (isNaN(py) ? .5 : py);
+    const f = port ? [.08, .92, .06, 1] : [.4, .95, .06, 1];
+    const x = Math.max(0, r.left - hr.left + ox + f[0] * dw), y = r.top - hr.top + oy + f[2] * dh;
+    const w = Math.min(r.right - hr.left - 2, r.left - hr.left + ox + f[1] * dw) - x;
+    const h = Math.min(r.bottom - hr.top - 2, r.top - hr.top + oy + f[3] * dh) - y;
+    const el = $('.h-subj');
+    Object.assign(el.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
+  }
+
+  function buildWF() {
+    const wf = $('.wf'), hr = hero.getBoundingClientRect(), out = {};
+    wf.innerHTML = '';
+    $$('[data-wf]').forEach(el => {
+      const t = el.matches('.h-word') ? el.firstElementChild : el;
+      const r = t.getBoundingClientRect();
+      if (r.width < 4 || r.height < 4) return;
+      const key = el.dataset.wf.split(' ')[0];
+      const x = r.left - hr.left, y = r.top - hr.top, w = r.width, h = r.height;
+      const b = document.createElement('div');
+      b.className = 'wfb' + (y < 40 ? ' below' : '');
+      Object.assign(b.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
+      b.innerHTML = '<i></i><i></i><i></i><i></i>';
+      const lab = document.createElement('span');
+      lab.className = 'wfl';
+      lab.textContent = key + ' · ' + Math.round(w) + '×' + Math.round(h);
+      b.appendChild(lab);
+      const bar = (bx, by, bw, bh, rad) => {
+        const s = document.createElement('span'); s.className = 'sk';
+        Object.assign(s.style, { left: bx + 'px', top: by + 'px', width: Math.max(6, bw) + 'px', height: bh + 'px', borderRadius: (rad || 2) + 'px' });
+        b.appendChild(s);
+      };
+      if (key === 'retrato.webp' || key === 'palavra') {
+        b.insertAdjacentHTML('beforeend', '<svg><line x1="0" y1="0" x2="100%" y2="100%"/><line x1="100%" y1="0" x2="0" y2="100%"/></svg>');
+      } else if (key === 'nav' || key === 'cta' || key === 'logo') {
+        [...t.children].forEach(c => {
+          const cr = c.getBoundingClientRect();
+          if (cr.width < 2) return;
+          bar(cr.left - r.left, cr.top - r.top + (key === 'cta' ? 0 : cr.height * .3), cr.width, key === 'cta' ? cr.height : cr.height * .4, key === 'cta' ? 4 : 2);
+        });
+        if (key === 'logo') bar(r.height + 6, r.height * .3, w - r.height - 8, r.height * .4);
+      } else {
+        const cs = getComputedStyle(t), lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.2;
+        const n = Math.max(1, Math.round(h / lh)), th = Math.min(lh * .5, 34);
+        for (let i = 0; i < n; i++) {
+          const k = i === n - 1 && n > 1 ? .45 + Math.random() * .25 : .78 + Math.random() * .22;
+          bar(0, i * (h / n) + (h / n - th) / 2, w * k, th);
+        }
+      }
+      wf.appendChild(b);
+      out[key] = { el: b, lab, x, y, w, h };
+    });
+    return out;
+  }
+
+  function finish() {
+    body.classList.remove('intro');
+    $('.cursors').innerHTML = '';
+    gsap.set([nav, '.dock'], { clearProps: 'opacity' });
+    hero.style.setProperty('--scan', '100%');
+    lenis && lenis.start();
+    introDone = true;
+    ScrollTrigger.refresh();
+  }
+
+  function runIntro() {
+    lenis && lenis.stop();
+    scrollTo(0, 0);
+    subjectBox();
+    const B = buildWF();
+    const W = innerWidth, H = innerHeight;
+    const coarse = matchMedia('(pointer: coarse)').matches;
+    $('.skip-intro').textContent = coarse ? 'toque para pular' : 'clique ou role para pular';
+    const cur = {}, free = {};
+    const from = { receptor: [-40, H * .3], po: [W * .3, -40], designer: [W + 40, H * .25], dev: [-40, H * .8], revisor: [W * .75, H + 40] };
+    KEYS.forEach(k => { cur[k] = cursor(k); gsap.set(cur[k], { x: from[k][0], y: from[k][1] }); free[k] = 0; });
+    const tl = gsap.timeline({ paused: true, onComplete: () => { finish(); talk('revisor', 'Revisor · aprovou o layout'); } });
+    const plan = [['logo', 'receptor', .15], ['nav', 'receptor'], ['retrato.webp', 'designer', .25], ['palavra', 'designer'],
+      ['eyebrow', 'po', .3], ['cta', 'po'], ['h1', 'dev', .4], ['p', 'dev']];
+    plan.forEach(([key, k, t0]) => {
+      const b = B[key];
+      if (!b) return;
+      let t = Math.max(free[k], t0 || 0);
+      tl.to(cur[k], { x: b.x, y: b.y, duration: .38, ease: 'power2.inOut' }, t);
+      t += .38;
+      tl.set(b.el, { visibility: 'visible', width: 0, height: 0 }, t)
+        .to(b.el, { width: b.w, height: b.h, duration: .42, ease: 'power2.out' }, t)
+        .to(cur[k], { x: b.x + b.w, y: b.y + b.h, duration: .42, ease: 'power2.out' }, t)
+        .set(b.lab, { visibility: 'visible' }, t + .28)
+        .fromTo(b.el.querySelectorAll('.sk,svg'), { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: .3, stagger: .04, ease: 'power2.out' }, t + .3);
+      free[k] = t + .46;
+    });
+    // o Revisor passeia pelo título e depois aprova
+    const ap = $('.approve');
+    const tr = Math.max(...Object.values(free)) - .1;
+    tl.to(cur.revisor, { x: W * .5, y: H * .6, duration: .7, ease: 'power2.inOut' }, .5);
+    if (B.h1) tl.to(cur.revisor, { x: B.h1.x + B.h1.w * .62, y: B.h1.y + B.h1.h + 10, duration: .7, ease: 'power2.inOut' }, 1.3);
+    tl.fromTo(ap, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .3 }, tr - .35);
+    tl.to(cur.revisor, { x: () => { const r = ap.getBoundingClientRect(); return r.left + r.width * .55; }, y: () => { const r = ap.getBoundingClientRect(); return r.top + r.height * .45; }, duration: .5, ease: 'power2.inOut' }, tr);
+    tl.to(ap, { scale: .94, duration: .08, yoyo: true, repeat: 1 }, tr + .52);
+    tl.add(() => { ap.classList.add('ok'); ap.firstElementChild.textContent = 'Aprovado'; }, tr + .58);
+    const ts = tr + .78;
+    tl.add(() => { if (!ready) { tl.pause(); readyP.then(() => tl.play()); } }, ts - .01);
+    tl.set('.scan', { opacity: 1 }, ts)
+      .to(hero, { '--scan': '100%', duration: 1, ease: 'power2.inOut' }, ts)
+      .to(nav, { opacity: 1, duration: .4 }, ts + .05)
+      .set('.scan', { opacity: 0 }, ts + 1)
+      .to('.dock', { opacity: 1, duration: .4 }, ts + .7);
+    const kids = [...dots.children];
+    KEYS.forEach((k, i) => {
+      tl.to(cur[k], { x: () => kids[i].getBoundingClientRect().left + 4, y: () => kids[i].getBoundingClientRect().top + 2, duration: .65, ease: 'power3.inOut' }, ts + .55 + i * .05)
+        .to(cur[k], { opacity: 0, scale: .5, duration: .25 }, ts + 1.1 + i * .05);
+    });
+    const skip = () => tl.timeScale(6);
+    ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach(e => addEventListener(e, skip, { once: true, passive: true }));
+    tl.play();
+  }
+
+  const skipIntro = RM || location.hash.length > 1 || scrollY > 40;
+  if (skipIntro) {
+    finish();
+    if (location.hash.length > 1) { const el = document.getElementById(location.hash.slice(1)); el && setTimeout(() => el.scrollIntoView(), 60); }
+  } else {
+    Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), wait(1800)]).then(() => requestAnimationFrame(runIntro));
+  }
+
+  /* ---------- hero: profundidade no scroll (a palavra corre atrás de você) ---------- */
+  if (!RM) {
+    const st = { trigger: hero, start: 'top top', end: 'bottom top', scrub: true };
+    gsap.to('.h-word', { yPercent: -26, ease: 'none', scrollTrigger: st });
+    gsap.to('.h-ph', { yPercent: 7, scale: 1.05, ease: 'none', scrollTrigger: { ...st } });
+    gsap.to('.h-copy > *', { y: -70, opacity: .15, ease: 'none', stagger: .02, scrollTrigger: { ...st } });
+  }
+
+  /* ---------- agentes anotando as seções ---------- */
+  function annotate(h) {
+    const k = h.dataset.agent;
+    talk(k, h.dataset.say);
+    if (RM || !introDone) return;
+    const sec = h.closest('.sec'), sr = sec.getBoundingClientRect();
+    const rg = document.createRange(); rg.selectNodeContents(h);
+    const tr = rg.getBoundingClientRect();
+    const x = tr.left - sr.left - 10, y = tr.top - sr.top - 8, w = tr.width + 20, hh = tr.height + 16;
+    const dk = dots.querySelector('[data-k="' + k + '"]').getBoundingClientRect();
+    const c = cursor(k, sec);
+    gsap.set(c, { x: dk.left - sr.left, y: dk.top - sr.top, opacity: 0 });
+    const b = document.createElement('div');
+    b.className = 'wfb';
+    b.innerHTML = '<i></i><i></i><i></i><i></i><span class="wfl">h2 · ' + Math.round(w) + '×' + Math.round(hh) + '</span>';
+    Object.assign(b.style, { left: x + 'px', top: y + 'px', width: '0px', height: '0px' });
+    sec.appendChild(b);
+    const back = () => { const d = dots.querySelector('[data-k="' + k + '"]').getBoundingClientRect(), s = sec.getBoundingClientRect(); return { x: d.left - s.left, y: d.top - s.top }; };
+    gsap.timeline({ onComplete: () => { c.remove(); b.remove(); } })
+      .to(c, { opacity: 1, duration: .15 })
+      .to(c, { x, y, duration: .75, ease: 'power3.inOut' }, 0)
+      .to(b, { width: w, height: hh, duration: .5, ease: 'power2.out' }, .75)
+      .to(c, { x: x + w, y: y + hh, duration: .5, ease: 'power2.out' }, .75)
+      .set(b.querySelector('.wfl'), { visibility: 'visible' }, 1.05)
+      .to(b, { opacity: 0, duration: .6 }, 2.2)
+      .to(c, { x: () => back().x, y: () => back().y, duration: .8, ease: 'power2.in' }, 2.1)
+      .to(c, { opacity: 0, duration: .2 }, 2.75);
+  }
+  $$('[data-agent]').forEach(h => ScrollTrigger.create({ trigger: h, start: 'top 78%', once: true, onEnter: () => annotate(h) }));
+
+  /* ---------- números ---------- */
+  $$('[data-count]').forEach(el => {
+    const n = +el.dataset.count;
+    if (RM) return;
+    el.textContent = '0';
+    ScrollTrigger.create({ trigger: el, start: 'top 92%', once: true, onEnter: () => {
+      const o = { v: 0 };
+      gsap.to(o, { v: n, duration: 1.4, ease: 'power2.out', onUpdate: () => { el.textContent = Math.round(o.v); } });
+    } });
+  });
+
+  /* ---------- entrada suave dos blocos ---------- */
+  if (!RM) {
+    ScrollTrigger.batch('.sk-list li, .num, .stack div', { start: 'top 92%', once: true,
+      onEnter: els => gsap.from(els, { opacity: 0, y: 26, duration: .7, stagger: .06, ease: 'power3.out' }) });
+    ScrollTrigger.batch('.card', { start: 'top 92%', once: true,
+      onEnter: els => gsap.from(els, { opacity: 0, y: 44, duration: .8, stagger: .08, ease: 'power3.out', clearProps: 'transform' }) });
+  }
+
+  /* ---------- filtro de projetos ---------- */
+  const cards = $$('.card'), tabs = $$('.tabs button');
+  const has = (c, f) => f === 'todos' || c.dataset.tags.split(' ').includes(f);
+  tabs.forEach(b => {
+    const f = b.dataset.f;
+    b.querySelector('i').textContent = cards.filter(c => has(c, f)).length;
+    b.addEventListener('click', () => {
+      tabs.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      const show = [];
+      cards.forEach(c => { const on = has(c, f); c.hidden = !on; if (on) show.push(c); });
+      if (!RM) gsap.fromTo(show, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .5, stagger: .04, ease: 'power2.out', clearProps: 'transform' });
+      ScrollTrigger.refresh();
+      talk('dev', 'Dev · ' + show.length + ' em ' + b.firstChild.textContent.trim().toLowerCase());
+    });
+  });
+
+  /* ---------- conversa de exemplo do Nexus ---------- */
+  const chat = $('.chat-body');
+  const SCRIPT = [
+    ['in', 'Oi! O SUV híbrido ainda tem pra pronta entrega?', 1200],
+    ['sys', 'roteador → especialista de entrada', 900],
+    ['tool', 'estoque.consultar("SUV híbrido")', '2 unidades', 1100],
+    ['out', 'Tem sim! São duas, uma azul e uma branca. Quer ver de perto? Consigo um test drive amanhã às 10h.', 1900],
+    ['in', 'Pode ser às 11?', 1300],
+    ['tool', 'crm.agendar_visita("amanhã 11:00")', 'criada ✓', 1100],
+    ['out', 'Fechado, amanhã às 11h. Vou te mandar um áudio com o endereço da loja.', 1300],
+    ['voice', '0:07', 2600]
+  ];
+  function msg(type, a, b) {
+    const el = document.createElement('div');
+    if (type === 'in' || type === 'out') { el.className = 'm ' + type; el.textContent = a; }
+    else if (type === 'sys') { el.className = 'm sys'; el.textContent = '↳ ' + a; }
+    else if (type === 'tool') { el.className = 'm sys tool'; el.textContent = 'mcp · ' + a; const e = document.createElement('em'); e.textContent = '→ ' + b; el.appendChild(e); }
+    else if (type === 'typing') { el.className = 'm out typing'; el.innerHTML = '<i></i><i></i><i></i>'; }
+    else if (type === 'voice') {
+      el.className = 'm out voice';
+      let w = '<span class="wave">';
+      for (let i = 0; i < 26; i++) w += '<i style="height:' + (4 + Math.round(Math.abs(Math.sin(i * 1.7) * 14 + Math.sin(i * .6) * 4))) + 'px"></i>';
+      el.innerHTML = w + '</span><small>' + a + ' · voz da persona</small>';
+    }
+    chat.appendChild(el);
+    while (chat.children.length > 9) chat.firstElementChild.remove();
+    if (!RM) gsap.from(el, { opacity: 0, y: 10, duration: .35, ease: 'power2.out' });
+    return el;
+  }
+  let chatOn = false, chatRun = 0;
+  async function chatLoop(id) {
+    const alive = () => chatOn && id === chatRun;
+    while (alive()) {
+      chat.innerHTML = '';
+      await wait(500);
+      for (const s of SCRIPT) {
+        if (!alive()) return;
+        if (s[0] === 'out' || s[0] === 'voice') { const t = msg('typing'); await wait(950); t.remove(); if (!alive()) return; }
+        msg(s[0], s[1], s[2]);
+        await wait(s[s.length - 1]);
+      }
+      await wait(1800);
+      if (alive()) { gsap.to(chat.children, { opacity: 0, duration: .4 }); await wait(450); }
+    }
+  }
+  if (RM) SCRIPT.forEach(s => msg(s[0], s[1], s[2]));
+  else new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting && !chatOn) { chatOn = true; chatLoop(++chatRun); }
+    else if (!e.isIntersecting) chatOn = false;
+  }), { threshold: .25 }).observe($('.chat'));
+
+  /* ---------- vídeo do Orbion só toca na tela ---------- */
+  const vid = $('.vid video');
+  if (vid) {
+    if (RM) vid.controls = true;
+    else new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { if (vid.preload === 'none') vid.preload = 'auto'; vid.play().catch(() => {}); }
+      else vid.pause();
+    }), { threshold: .2 }).observe(vid);
+  }
+
+  /* ---------- barras do texto-para-SQL ---------- */
+  const bars = $$('.bars span');
+  if (!RM && bars.length) {
+    bars.forEach(s => s.style.setProperty('--k', 0));
+    ScrollTrigger.create({ trigger: '.bars', start: 'top 85%', once: true, onEnter: () => bars.forEach((s, i) => setTimeout(() => s.style.setProperty('--k', 1), i * 120)) });
+  }
+
+  /* ---------- fluxo: a mensagem anda pelo desenho conforme os passos ---------- */
+  const steps = $$('.fl-steps li'), pk = $('.packet');
+  const NODES = [[260, 52], [260, 176], [110, 296], [260, 418], [260, 534], [470, 616]];
+  const WAY = [null,
+    [[260, 78], [260, 150], [260, 176]],
+    [[260, 202], [260, 236], [110, 236], [110, 270], [110, 296]],
+    [[110, 322], [110, 356], [260, 356], [260, 392], [260, 418]],
+    [[260, 444], [260, 508], [260, 534]],
+    [[330, 534], [470, 534], [470, 590], [470, 616]]];
+  let step = 0, pkTl = null;
+  function marks(i) {
+    steps.forEach((s, j) => s.classList.toggle('on', j === i));
+    $$('.fl-svg .n[data-s]').forEach(n => { const s = +n.dataset.s; n.classList.toggle('on', s === i); n.classList.toggle('done', s < i); });
+    $$('.fl-svg .w[data-s]').forEach(w => w.classList.toggle('on', +w.dataset.s <= i));
+  }
+  function setStep(i) {
+    if (i === step) return;
+    marks(i);
+    const pts = [];
+    if (i > step) for (let k = step + 1; k <= i; k++) pts.push(...WAY[k]);
+    else for (let k = step; k > i; k--) pts.push(...WAY[k].slice(0, -1).reverse(), NODES[k - 1]);
+    step = i;
+    if (RM) { gsap.set(pk, { attr: { cx: NODES[i][0], cy: NODES[i][1] } }); return; }
+    pkTl && pkTl.kill();
+    pkTl = gsap.timeline();
+    let prev = [+pk.getAttribute('cx'), +pk.getAttribute('cy')];
+    pts.forEach(p => { const d = Math.hypot(p[0] - prev[0], p[1] - prev[1]); if (d < 1) return; pkTl.to(pk, { attr: { cx: p[0], cy: p[1] }, duration: Math.max(.06, d / 480), ease: 'none' }); prev = p; });
+  }
+  marks(0);
+  steps.forEach((s, i) => ScrollTrigger.create({ trigger: s, start: 'top 60%', end: 'bottom 60%', onToggle: t => { if (t.isActive) setStep(i); } }));
+})();
