@@ -13,7 +13,7 @@ function envelope(b){const d=b.getChannelData(0),sr=b.sampleRate,step=.02,w=Math
  // contínuo do motor), com pelo menos 120 ms entre um e outro. Servem para soltar as chamas no tempo certo
  for(let i=1;i<m.length-1;i++){const t=+(i*step).toFixed(3);if(m[i]>.45&&m[i]>=m[i-1]&&m[i]>m[i+1]&&m[i]-Math.min(m[i-1],m[i+1])>.08&&(!peaks.length||t-peaks[peaks.length-1]>.12))peaks.push(t)}
  return{v:n,step,peaks}}
-const FILES={partida:'audio/partida.mp3?v=5',ronco:'audio/ronco.mp3?v=5',lenta:'audio/lenta.wav?v=5'},IDLE_VOL=.6;
+const FILES={partida:'audio/partida.mp3?v=6',ronco:'audio/ronco.mp3?v=6',lenta:'audio/lenta.wav?v=6'},IDLE_VOL=.6;
 class Som{
  constructor(){this.ctx=null;this.buf={};this.env={};this._m=false;this.cur=null;this.idleOn=false;this.duck=0;this.duckF=.18;this.rx=0;this.idleSrc=null;
   // baixa as gravações já no carregamento; a decodificação acontece depois do primeiro clique
@@ -38,7 +38,9 @@ class Som{
  play(n){this.init();if(this._m||!this.dec[n])return Promise.resolve(null);
   // enquanto a gravação toca, a lenta abaixa; perto do fim ela volta, emendando no som que está acabando
   this.duckF=n==='partida'?0:.18;this.duck++;this._apply(.05);const undo=()=>{this.duck=Math.max(0,this.duck-1);this._apply(.25)};
-  return this.dec[n].then(b=>{if(!b){undo();return null}if(this.cur){try{this.cur.src.stop()}catch(e){}}
+  // áudio ainda bloqueado pelo navegador (ligou sem clique): não agenda nada para tocar "atrasado" depois
+  const ready=this.ctx.state==='running'?Promise.resolve(true):Promise.race([this.ctx.resume().then(()=>this.ctx.state==='running',()=>false),new Promise(r=>setTimeout(()=>r(false),400))]);
+  return ready.then(ok=>ok?this.dec[n]:null).then(b=>{if(!b){undo();return null}if(this.cur){try{this.cur.src.stop()}catch(e){}}
    const s=this.ctx.createBufferSource();s.buffer=b;s.connect(this.out);const t0=this.ctx.currentTime+.01;s.start(t0);
    const c=this.cur={n,t0,src:s,dur:b.duration,env:this.env[n]};s.onended=()=>{if(this.cur===c)this.cur=null};
    setTimeout(undo,Math.max(0,b.duration-.6)*1000+10);return c})}

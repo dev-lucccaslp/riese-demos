@@ -58,8 +58,14 @@ const setOn=v=>{on=v;startB.setAttribute('aria-pressed',v);hst.textContent=v?'Li
 // partida: o som gravado toca uma vez e o ponteiro dá a "esticada" de quando o motor pega
 const heroEl=d.getElementById('garagem');
 // o motor segue ligado (marcha lenta contínua) enquanto o hero está na tela, até o card final; depois some devagar
-const heroOn=()=>on&&ignited&&heroEl.getBoundingClientRect().bottom>innerHeight*.35;
-const partida=()=>{setOn(true);rpm=0;flick=performance.now();if(Som){Som.unlock();Som.play('partida');if(!G)Som.idle(true)}};
+let heroST=null;const heroOn=()=>on&&ignited&&(heroST?scrollY<heroST.end+innerHeight*.65:heroEl.getBoundingClientRect().bottom>innerHeight*.35);
+let pendP=0;
+const partida=()=>{setOn(true);rpm=0;flick=performance.now();if(!Som)return;Som.unlock();
+ Som.play('partida').then(c=>{if(!c&&!Som.muted)pendP=performance.now()});if(!G)Som.idle(true)};
+// ligou rolando a roda do mouse (que não libera áudio): o primeiro clique, tecla ou toque libera o som;
+// se for logo em seguida, ainda dá tempo de ouvir a partida
+const wake=()=>{if(!Som||!ignited||Som.muted)return;Som.unlock();if(pendP&&performance.now()-pendP<4000){flick=performance.now();Som.play('partida')}pendP=0};
+['pointerdown','keydown','touchend'].forEach(t=>addEventListener(t,wake,{passive:true}));
 startB.addEventListener('click',()=>{if(on){setOn(false);Som&&Som.stop()}else partida()});
 sndB.addEventListener('click',()=>{if(Som){Som.unlock();setMuted(!Som.muted)}});
 setMuted(true);
@@ -76,7 +82,7 @@ const ignite=withSound=>{if(ignited)return;ignited=true;gate.classList.add('out'
  else if(dark)dark.style.opacity=0;
  lenis&&lenis.start();setTimeout(()=>gate.remove(),1200)};
 if(gate){gate.querySelector('[data-ign]').addEventListener('click',()=>ignite(true));gate.querySelector('[data-mute]').addEventListener('click',()=>ignite(false));
- addEventListener('keydown',e=>{if(!ignited&&h.classList.contains('loaded')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();ignite(true)}})}
+ addEventListener('keydown',e=>{if(!ignited&&h.classList.contains('loaded')&&['Enter',' ','ArrowDown','PageDown','End'].includes(e.key)){e.preventDefault();ignite(true)}})}
 
 /* ---------- ronco: um clique toca a gravação; ponteiro, tremida e chamas seguem o próprio áudio ---------- */
 const stage=d.querySelector('.rc-stage'),rev=d.querySelector('[data-rev]'),fl=[...stage.querySelectorAll('.fl')],img=stage.querySelector('img');
@@ -110,24 +116,26 @@ if(!G){h.classList.add('static','ignited');gate&&gate.remove();dark&&(dark.style
 /* ================= GSAP + Lenis ================= */
 h.classList.add('gsap-on','lenis');gsap.registerPlugin(ScrollTrigger);
 let vel=0;
-if(window.Lenis){lenis=new Lenis({duration:1.1,easing:x=>Math.min(1,1.001-Math.pow(2,-10*x)),smoothWheel:true});window.__lenis=lenis;lenis.on('scroll',e=>{ScrollTrigger.update();vel=Math.abs(e.velocity||0)});gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+if(window.Lenis){lenis=new Lenis({duration:.95,easing:x=>Math.min(1,1.001-Math.pow(2,-10*x)),smoothWheel:true});window.__lenis=lenis;lenis.on('scroll',e=>{ScrollTrigger.update();vel=Math.abs(e.velocity||0)});gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
  if(!ignited)lenis.stop();
  d.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href'),tg=id==='#topo'?0:d.querySelector(id);if(tg===null)return;e.preventDefault();if(!ignited)ignite(false);lenis.scrollTo(tg,{offset:tg?-(innerWidth<=900?64:74)+1:0})}))}
-// enquanto o carro está desligado a página não rola (no celular também)
-const lock=e=>{if(!ignited)e.preventDefault()};addEventListener('touchmove',lock,{passive:false});addEventListener('wheel',lock,{passive:false});
+// carro desligado: o primeiro gesto de rolar (roda do mouse, arrastar no celular) dá a partida em vez de travar a página;
+// esse primeiro gesto não rola (é a "chave"), os seguintes já rolam normalmente
+const lock=e=>{if(ignited)return;e.preventDefault();if(h.classList.contains('loaded')&&!(e.type==='wheel'&&Math.abs(e.deltaY)<2))ignite(true)};
+addEventListener('touchmove',lock,{passive:false});addEventListener('wheel',lock,{passive:false});
 // conta-giros e lenta: no hero o giro (e o som da lenta) sobe com a velocidade do scroll; a gravação avulsa também move o ponteiro
 gsap.ticker.add(()=>{vel*=.9;const lv=Som?Som.level():0,kick=flick?Math.max(0,1-(performance.now()-flick)/900):0,hv=heroOn(),pedal=hv?Math.min(1,vel/42):0;
  if(Som){Som.idle(hv);Som.rev(pedal)}
  rpmT=on?850+pedal*5200+lv*6400+kick*1800:0;rpm+=(rpmT-rpm)*(rpmT>rpm?.18:.07);drawRpm(rpm);stage.classList.toggle('shake',revving&&lv>.45)});
 // suavização única (com inércia) para cada cena fixa: nada de "scrub" em dobro
-const smooth=tl=>{const o={v:0};let last=performance.now();gsap.ticker.add(()=>{const now=performance.now(),dt=Math.min(64,now-last)/16.67;last=now;const tp=tl.progress();o.v+=(tp-o.v)*(1-Math.pow(1-.14,dt));if(Math.abs(tp-o.v)<1e-4)o.v=tp});return o};
+const smooth=tl=>{const o={v:0};let last=performance.now();gsap.ticker.add(()=>{const now=performance.now(),dt=Math.min(64,now-last)/16.67;last=now;const tp=tl.progress();o.v+=(tp-o.v)*(1-Math.pow(1-.2,dt));if(Math.abs(tp-o.v)<1e-4)o.v=tp});return o};
 const inView=el=>{const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight};
 const life=vis=>{if(!vis)return{z:0,x:0,j:0};const t=performance.now()/1000,idle=on?Math.min(1,rpm/2500):0;return{z:.006*Math.sin(t*.55),x:.0025*Math.sin(t*.37),j:idle?(Math.random()-.5)*.0012*(1+idle):0}};
 
 /* ---------- CENA 1 · garagem: uma tomada só, do escuro até o escape ---------- */
 const A=d.getElementById('garagem'),q=s=>A.querySelector(s),copy=q('.hero-copy'),endc=q('.hero-end'),giant=q('.giant'),ph=[...A.querySelectorAll('.phases li')],cue=q('.hud-cue');
-const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:A,start:'top top',end:()=>'+='+innerHeight*5,pin:true,scrub:true,anticipatePin:1,refreshPriority:10}});tl.to({},{duration:1});
-const S1=smooth(tl),F0=.02,F1=.9,WIN=[[.08,.34],[.4,.66],[.72,.88]];
+const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:A,start:'top top',end:()=>'+='+innerHeight*4,pin:true,scrub:true,anticipatePin:1,refreshPriority:10}});tl.to({},{duration:1});heroST=tl.scrollTrigger;
+const S1=smooth(tl),F0=.02,F1=.9,WIN=[[.12,.34],[.4,.66],[.72,.88]];
 function dom(p){const c=seg(p,.03,.12);copy.style.opacity=(1-c).toFixed(3);copy.style.transform='translateY('+(-50*io(c)).toFixed(1)+'px)';copy.style.pointerEvents=c>.5?'none':'';
  cue.style.opacity=(1-seg(p,.005,.04)).toFixed(3);
  giant.style.transform='translateY('+(-p*90).toFixed(1)+'px) scale('+(1+p*.06).toFixed(4)+')';
