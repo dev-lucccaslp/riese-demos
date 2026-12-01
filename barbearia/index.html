@@ -157,9 +157,11 @@ h2{letter-spacing:-.005em}
 @media (max-width:820px){
  .nv-shade{background:linear-gradient(180deg,rgba(5,5,5,.94) 0%,rgba(5,5,5,.85) 42%,transparent 62%,transparent 86%,rgba(5,5,5,.7))}
  .nv-copy{align-items:flex-start;padding-top:96px}.nv h1{font-size:64px;margin:10px 0 12px}.nv-copy p{font-size:15px}.nv .cta{margin-top:18px}.nv .cta a{padding:14px 18px}.nv .proof{display:none}
+ .nv{height:100svh}.nv h1{font-size:clamp(46px,min(16.4vw,8.4svh),64px)}.nv .cta{flex-wrap:nowrap;gap:8px}.nv .cta a{flex:1 1 auto;justify-content:center;white-space:nowrap;padding:14px 10px;font-size:11px;letter-spacing:.08em;gap:7px}
  .nv-steps{top:22%;left:20px;right:20px}.nv-steps li{width:auto}.nv-steps span{font-size:64px}.nv-hud{left:20px;right:auto;bottom:22px}
  .nv-end{left:20px;right:20px;bottom:5vh;max-width:none}.nv-end h2{font-size:56px}.nv-end p{font-size:14px;margin-bottom:14px}.nv-end .row b{font-size:42px}
 }
+@media (max-width:820px) and (max-height:760px){.nv-copy p{display:none}.nv h1{margin-bottom:6px}}
 /* carrossel de cortes (padrão reel7) */
 .flv{--flv-bg:#cdbba4;--flv-fg:#111010;--card:rgba(22,18,15,.66);position:relative;height:100vh;height:100svh;min-height:640px;padding:0;background:var(--flv-bg);color:var(--flv-fg);overflow:hidden;user-select:none;transition:color .4s}
 .flv-stage{position:absolute;inset:0;cursor:grab;touch-action:pan-y}.flv.dragging .flv-stage{cursor:grabbing}
@@ -184,6 +186,12 @@ h2{letter-spacing:-.005em}
 .flv-nav>button{width:48px;height:48px;border-radius:50%;border:2px solid currentColor;background:none;color:inherit;font:400 20px var(--disp);cursor:pointer;transition:.25s}.flv-nav>button:hover{background:#f3ece0;color:#111010}
 .flv-dots{display:flex;gap:8px}.flv-dots button{width:10px;height:10px;border-radius:5px;border:0;color:inherit;background:currentColor;opacity:.4;cursor:pointer;transition:.3s;padding:0}.flv-dots button.on{width:34px;opacity:1}
 @media (max-width:820px){.flv{min-height:700px}.flv-bgp,.flv-item{top:84px;bottom:auto;height:min(57%,490px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 7.6%,#000 92.4%,transparent),linear-gradient(180deg,transparent,#000 16%,#000 80%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 7.6%,#000 92.4%,transparent),linear-gradient(180deg,transparent,#000 16%,#000 80%,transparent);mask-composite:intersect}.flv-bgp img,.flv-item img{object-position:74% 30%}.flv-words{display:none}.flv-ui{padding:92px 16px 20px}.flv-card{left:16px;right:16px;width:auto;top:auto;bottom:92px;padding:18px 18px 16px}.flv-infos{height:186px}.flv-info h3{font-size:40px}.flv-info p{font-size:14px;margin-bottom:10px}.flv-info .pr{font-size:34px}.flv .add{padding:11px 18px}.flv-nav{margin-top:10px;gap:10px}.flv-nav>button{width:40px;height:40px;font-size:16px}.flv-hint{display:none}}
+/* celular: cartão compacto encostado no rodapé (acima do botão do WhatsApp), preço + Agendar na linha das setas; foto ocupa o resto */
+@media (max-width:820px){.flv{min-height:540px}.flv-bgp,.flv-item{--fh:clamp(300px,calc(100% - 300px),min(560px,105vw));height:var(--fh);top:max(84px,calc(100% - 250px - var(--fh)))}
+ .flv-item img[src$="s-degrade.webp"]{object-position:78% 30%}.flv-item img[src$="s-classico.webp"]{object-position:93% 30%}.flv-item img[src$="s-barba.webp"]{object-position:90% 30%}
+ .flv-card{bottom:86px;padding:12px 14px}.flv-infos{height:122px}.flv-info b{font-size:10px;letter-spacing:.18em}.flv-info h3{font-size:28px;margin:4px 0 4px}
+ .flv-info p{font-size:13px;line-height:1.4;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.flv-info .row{gap:10px;padding-right:92px}.flv-info .pr{font-size:28px}.flv .add{padding:11px 14px;font-size:11px}
+ .flv-nav{position:absolute;right:14px;bottom:12px;margin:0;gap:8px;height:38px}.flv-dots{display:none}.flv-nav>button{width:38px;height:38px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* ===== Riese demo motion layer (loader, Lenis, GSAP helpers) ===== */
 .loader{position:fixed;inset:0;z-index:999;display:none;place-items:center;background:var(--loader-bg,#000);transition:opacity .7s cubic-bezier(.7,0,.3,1),visibility .7s}
@@ -304,7 +312,7 @@ body[data-swap]{transition:background-color .8s cubic-bezier(.4,0,.2,1),color .8
  <div class="wrap">
   <div class="sec-top"><div><span class="kicker rv">Equipe</span><h2 class="rv" data-d="100">Mãos que <span class="it">entendem</span><br>do riscado.</h2></div><p class="rv" data-d="200" style="color:var(--muted)">Três barbeiros, mais de 30 anos de cadeira somados. Escolha o seu na hora de agendar.</p></div>
   <div class="team">
-   <article class="barber rv"><img src="img/corte.jpg" alt="Barbeiro Rafael trabalhando" loading="lazy"><div class="cap"><h3>Rafael Souza</h3><span>Fundador · cortes clássicos e tesoura</span></div></article>
+   <article class="barber rv"><img src="img/corte.jpg" alt="Rafael Souza, barbeiro fundador, com tesoura e pente na barbearia" loading="lazy"><div class="cap"><h3>Rafael Souza</h3><span>Fundador · cortes clássicos e tesoura</span></div></article>
    <article class="barber rv" data-d="120"><img src="img/fade.jpg" alt="Barbeiro Diego fazendo degradê" loading="lazy"><div class="cap"><h3>Diego “Bigode”</h3><span>Degradê e navalhado</span></div></article>
    <article class="barber rv" data-d="240"><img src="img/mao.jpg" alt="Barbeiro Thiago finalizando corte" loading="lazy"><div class="cap"><h3>Thiago Lemos</h3><span>Barba, pigmentação e visagismo</span></div></article>
   </div>
@@ -436,10 +444,16 @@ function dom(p,W,H){const por=W/H<.9;const c=seg(p,.04,.15);copy.style.opacity=(
  type.style.transform=`translateX(${(-p*(type.scrollWidth-W)*.8).toFixed(1)}px)`;bar.style.transform=`scaleX(${p.toFixed(4)})`;
  shade.style.opacity=(1-.35*seg(p,.12,.25)+.35*seg(p,.78,.88)).toFixed(3);
  const e=io(seg(p,.84,.92));end.style.opacity=e.toFixed(3);end.style.transform=`translateY(${(30*(1-e)).toFixed(1)}px)`;end.style.pointerEvents=e>.5?'auto':'none';end.querySelector('.btn').tabIndex=e>.5?0:-1}
+// enquadramento do 1º quadro no celular: topo da mão (y .08 da foto) 16px abaixo dos botões; base da máquina (.93) acima do rodapé
+const MOB=matchMedia('(max-width:820px)');let FC=null;
+const fold=(W,H)=>{if(FC&&FC.W===W&&FC.H===H)return FC.v;const ct=copy.querySelector('.cta'),cb=copy.offsetTop+ct.offsetTop+ct.offsetHeight,dh1=W*2.15*1080/1920,
+ s0=Math.max(.6,Math.min(1,(H-cb-16-24)/(.85*dh1))),dh=dh1*s0,y=cb+16-.08*dh,v={s:s0,oy:Math.max(.1,(y-(H-dh)/2)/H)};FC={W,H,v};return v};
+document.fonts&&document.fonts.ready.then(()=>{FC=null});
 window.Seq&&Seq({canvas:'#seq',bg:'#050505',first:'o',portraitW:2.15,sets:{o:{pre:'seq/o',n:181,mstep:2}},progress:()=>tl.progress(),
  plan:(p,W,H)=>{const por=W/H<.9,f=seg(p,.06,.82),z=io(seg(p,.8,.96));
   // celular: cabeça do cliente centralizada (cabeça em ~.47 da largura da foto), foto um pouco abaixo dos passos; aproxima pouco no fim
-  if(por){const s=1+.22*z;return{layers:[{set:'o',f:+f.toFixed(5),s:+s.toFixed(4),ox:+(.06*(1-z)+.02*z).toFixed(4),oy:+(.1*(1-z)+.06*z).toFixed(4),feather:40}]}}
+  // celular, 1º quadro: foto menor e mais baixa, mãos/máquina começam abaixo dos botões; ao sumir o texto, volta ao enquadramento normal
+  if(por){const k=MOB.matches?io(seg(p,.03,.15)):1,F=k<1?fold(W,H):{s:1,oy:.1},s=(F.s+(1-F.s)*k)*(1+.22*z);return{layers:[{set:'o',f:+f.toFixed(5),s:+s.toFixed(4),ox:+(.06*(1-z)+.02*z).toFixed(4),oy:+((F.oy+(.1-F.oy)*k)*(1-z)+.06*z).toFixed(4),feather:40}]}}
   // desktop: escala mínima 1.18 (cobre a tela mesmo deslocada), cena à direita do texto; no fim aproxima (até 1.34) do contorno na navalha (u .58, v .46 — sequência v2 mãos corretas, 181 quadros)
   const s=1.18+.16*z,dw=Math.max(W/1920,H/1080)*1920*s,dh=dw*9/16,mx=(dw-W)/2/W,my=(dh-H)/2/H,cl=(v,m)=>Math.max(-m,Math.min(m,v));
   const ox=cl(.12*(1-z)+dw*(.5-.58)*z/W,mx),oy=cl(dh*(.5-.46)*z/H,my);

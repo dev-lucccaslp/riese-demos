@@ -40,7 +40,7 @@ window.Seq=function(cfg){
     ctx.fillStyle=g(x,0,x+fz,0);ctx.fillRect(x-1,y,fz,dh);ctx.fillStyle=g(x+dw,0,x+dw-fz,0);ctx.fillRect(x+dw-fz,y,fz+1,dh);
     ctx.fillStyle=g(0,y,0,y+fz);ctx.fillRect(x,y-1,dw,fz);ctx.fillStyle=g(0,y+dh,0,y+dh-fz);ctx.fillRect(x,y+dh-fz,dw,fz+1)}
    geo={x,y,dw,dh,set:L.set};geos[L.id||L.set]=geo});
-  ctx.globalAlpha=1;lastGeo=geo;lastGeos=geos;cfg.after&&cfg.after(p,geo,W,H,geos)}
+  ctx.globalAlpha=1;lastGeo=geo;lastGeos=geos;window.__seqGeo=geo;window.__seqGeos=geos;window.__seqP=p;cfg.after&&cfg.after(p,geo,W,H,geos)}
  let lastGeo=null,lastGeos={};
  addEventListener('resize',size);size();
  (function loop(){if(window.__vt==null)draw();requestAnimationFrame(loop)})();
