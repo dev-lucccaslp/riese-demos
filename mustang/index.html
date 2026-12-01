@@ -26,12 +26,9 @@
 <body id="topo">
 
 <div class="loader" aria-hidden="true">
- <div class="ld">
-  <div class="tl l"><i></i><i></i><i></i></div>
-  <div class="ld-word"><span>DARK HORSE</span></div>
-  <div class="tl r"><i></i><i></i><i></i></div>
- </div>
- <div class="ld-meta"><span>Pista Sul Performance</span><span><b data-pct>000</b>%</span></div>
+ <video class="ld-horse" muted playsinline preload="auto" src="video/cavalo.mp4"></video>
+ <div class="ld-logo"><img src="img/ford.svg" alt="" width="264" height="95"><span>Mustang · Dark Horse</span></div>
+ <div class="ld-meta"><span>Conceito não oficial · Pista Sul Performance</span><span><b data-pct>000</b>%</span></div>
 </div>
 
 <header class="hdr">
@@ -59,7 +56,7 @@
     <h1 class="rv" style="--d:.08s">Mustang <b>Dark Horse</b></h1>
     <div class="cta rv" style="--d:.16s">
      <button class="start" data-start aria-pressed="false"><span class="ring" aria-hidden="true"></span><span class="t1">Engine</span><span class="t2">Start</span><span class="t3">Stop</span></button>
-     <div class="cta-col"><p>5.0 V8 Coyote de 507 cv. Dê a partida e role para acender a garagem.</p><a class="btn btn-blue" href="#test-drive">Agendar test drive <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
+     <div class="cta-col"><p>5.0 V8 Coyote de 507 cv. Role para acender a garagem.</p><a class="btn btn-blue" href="#test-drive">Agendar test drive <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
     </div>
    </div>
   </div>
@@ -145,9 +142,8 @@
    <div class="g-read"><b data-grpm>0</b><small>rpm</small></div>
   </div>
   <div class="rc-act">
-   <p>Aperte e segure para levar o V8 até o corte. Quando soltar, o escape estala. Aumente o volume.</p>
-   <button class="hold" data-hold><span>Segure para acelerar</span></button>
-   <button class="rec" data-rec hidden>Ouvir a gravação do motor</button>
+   <p>Toque para ouvir o V8 acelerar e o escape estalar. Aumente o volume.</p>
+   <button class="hold" data-rev><span>Acelerar</span></button>
   </div>
  </div>
 </section>
