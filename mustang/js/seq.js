@@ -17,7 +17,7 @@ window.Seq=function(cfg){
   if(o.only==='land'&&P0||o.only==='port'&&!P0)return;
   const step=P0?(o.mstep||1):1,ids=[];for(let i=0;i<o.n;i+=step)ids.push(i);if(ids[ids.length-1]!==o.n-1)ids.push(o.n-1);
   const arr=ids.map((id,i)=>{const im=new Image();im.decoding='async';need++;
-   im.onload=im.onerror=()=>{active--;loaded++;pump();if(k===cfg.first&&i===0){document.documentElement.classList.add('gl-ready');size()}
+   im.onload=im.onerror=()=>{active--;loaded++;pump();if(im.naturalWidth&&im.decode)im.decode().catch(()=>{});if(k===cfg.first&&i===0){document.documentElement.classList.add('gl-ready');size()}
     if(loaded===need){window.__seqAll=1}lastKey='';draw()};return im});
   sets[k]={...o,n:ids.length,arr,src:i=>o.pre+String(ids[i]+1).padStart(3,'0')+'.webp'}});
  const first=sets[cfg.first]||Object.values(sets)[0];
@@ -33,9 +33,12 @@ window.Seq=function(cfg){
  function size(){dpr=/[?&]rec/.test(location.search)?1:Math.min(devicePixelRatio||1,cfg.dprMax||1.5);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);lastKey='';draw()}
  function draw(){if(!W)return;const p=cfg.progress();const st=cfg.plan(p,W,H);const key=JSON.stringify(st.layers);if(key===lastKey&&!st.force){cfg.after&&cfg.after(p,lastGeo,W,H,lastGeos);return}lastKey=key;
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalAlpha=1;if(cfg.bg===null)ctx.clearRect(0,0,W,H);else{ctx.fillStyle=cfg.bg||'#000';ctx.fillRect(0,0,W,H)}let geo=null;const geos={};
-  st.layers.forEach(L=>{const im=pick(L.set,L.f);if(!im)return;const iw=im.naturalWidth,ih=im.naturalHeight;
+  st.layers.forEach(L=>{const S=sets[L.set];if(!S)return;const fi=Math.max(0,Math.min(1,L.f))*(S.n-1),i0=Math.floor(fi),fr=fi-i0;
+   const im=pick(L.set,S.n>1?i0/(S.n-1):0);if(!im)return;const iw=im.naturalWidth,ih=im.naturalHeight;
    const base=L.fit==='contain'?Math.min(W/iw,H/ih):W/H<.9?(W*(cfg.portraitW||2))/iw:Math.max(W/iw,H/ih);const sc=base*(L.s||1),dw=iw*sc,dh=ih*sc,x=(W-dw)/2+(L.ox||0)*W,y=(H-dh)/2+(L.oy||0)*H;
-   ctx.globalAlpha=L.a==null?1:L.a;ctx.drawImage(im,x,y,dw,dh);
+   const A=L.a==null?1:L.a;ctx.globalAlpha=A;ctx.drawImage(im,x,y,dw,dh);
+   // mistura com o quadro seguinte: o scroll lento não "pula" de quadro em quadro
+   if(cfg.blend&&fr>.03){const im2=S.arr[Math.min(S.n-1,i0+1)];if(im2&&im2!==im&&im2.complete&&im2.naturalWidth){ctx.globalAlpha=A*fr;ctx.drawImage(im2,x,y,dw,dh)}}
    if(L.feather){const fz=L.feather,bg=cfg.bg||'#000';const g=(x0,y0,x1,y1)=>{const gr=ctx.createLinearGradient(x0,y0,x1,y1);gr.addColorStop(0,bg);gr.addColorStop(1,bg+'00');return gr};
     ctx.fillStyle=g(x,0,x+fz,0);ctx.fillRect(x-1,y,fz,dh);ctx.fillStyle=g(x+dw,0,x+dw-fz,0);ctx.fillRect(x+dw-fz,y,fz+1,dh);
     ctx.fillStyle=g(0,y,0,y+fz);ctx.fillRect(x,y-1,dw,fz);ctx.fillStyle=g(0,y+dh,0,y+dh-fz);ctx.fillRect(x,y+dh-fz,dw,fz+1)}

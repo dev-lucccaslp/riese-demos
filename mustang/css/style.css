@@ -124,7 +124,7 @@ section{position:relative}
 .fl.f1{left:16.8%;top:70.5%}.fl.f2{left:39.8%;top:70.5%}
 .fl.go{animation:flame .16s ease-out}
 @keyframes flame{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}100%{opacity:0;transform:translate(-55%,-50%) scale(.7)}}
-.rc-ui{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-46%);display:grid;justify-items:center;gap:14px}
+.rc-ui{position:absolute;z-index:3;left:max(24px,calc((100vw - 1320px)/2));top:50%;transform:translateY(-46%);display:grid;justify-items:center;gap:14px}
 .gauge{width:min(360px,62vw);overflow:visible}
 .gauge path{fill:none;stroke-width:10;stroke-linecap:butt}
 .g-bg{stroke:rgba(242,244,247,.12);stroke-dasharray:1 1.2}
@@ -139,11 +139,15 @@ section{position:relative}
 
 /* números */
 .num{padding:140px 0 120px}
-.nm-stage{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#0b0c10}
+.nm-stage{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#f2f2f0}
 .nm-stage img{width:100%;height:100%;object-fit:cover}
 .co{position:absolute;inset:0;pointer-events:none}
-.co i{position:absolute;left:var(--x);top:var(--y);width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(47,98,255,.35),0 0 18px rgba(127,166,255,.9);transform:scale(0);transition:transform .5s var(--ease)}
-.co span{position:absolute;left:var(--lx);top:var(--ly);transform:translateY(-50%);max-width:220px;font-size:14px;color:var(--mut);padding:10px 12px;border-left:2px solid var(--blue2);background:rgba(7,8,11,.72);opacity:0;transition:opacity .5s .15s,transform .6s .15s var(--ease)}
+.co i{position:absolute;left:var(--x);top:var(--y);width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--blue2);box-shadow:0 0 0 3px #fff,0 0 0 9px rgba(47,98,255,.28);transform:scale(0);transition:transform .5s var(--ease)}
+.co i:after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1.5px solid var(--blue2);animation:ping 2s var(--ease) infinite}
+.co span{position:absolute;left:calc(var(--x) - 10px);width:max-content;max-width:230px;font-size:13.5px;line-height:1.35;color:#b9c0ce;padding:10px 12px;border-left:2px solid var(--blue2);background:rgba(7,8,11,.86);opacity:0;transition:opacity .5s .15s,transform .6s .15s var(--ease)}
+.co.t span{bottom:calc(100% - var(--y) + 20px)}.co.b span{top:calc(var(--y) + 20px)}
+.co.r span{left:auto;right:calc(100% - var(--x) - 10px);border-left:0;border-right:2px solid var(--blue2);text-align:right}
+.co.t span{transform:translateY(8px)}.co.b span{transform:translateY(-8px)}.co.on span{transform:none}
 .co span b{display:block;font-family:var(--disp);font-weight:800;font-size:22px;color:#fff;text-transform:uppercase;line-height:1}
 .co.on i{transform:scale(1)}.co.on span{opacity:1}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;border-top:1px solid var(--ln)}
@@ -157,7 +161,7 @@ section{position:relative}
 .det{height:220vh}
 .det-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .det-img{position:absolute;inset:0}
-.det-img img{width:100%;height:100%;object-fit:cover;object-position:62% 50%;transform-origin:60% 62%;will-change:transform,filter}
+.det-img img{width:100%;height:100%;object-fit:cover;object-position:66% 50%;transform-origin:68% 50%;will-change:transform,filter}
 .det-img:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,8,11,.92) 0%,rgba(7,8,11,.6) 34%,rgba(7,8,11,0) 60%),linear-gradient(0deg,var(--bg) 0%,rgba(7,8,11,0) 25%)}
 .det-copy{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%)}
 .det-copy h2{margin:16px 0 18px;max-width:640px}
@@ -270,9 +274,10 @@ footer{padding:90px 0 40px;border-top:1px solid var(--ln);overflow:hidden}
  .hint{font-size:10px}
  .ronco{padding-top:100px}
  .rc-stage{aspect-ratio:3/4}
- .rc-stage>img{object-position:30% 50%}
+ .rc-stage>img{object-position:80% 50%}
  .fl{width:30%}.fl.f1{left:26%;top:69%}.fl.f2{left:72%;top:69%}
- .gauge{width:78vw}.g-read b{font-size:34px}
+ .rc-ui{left:50%;top:auto;bottom:6%;transform:translateX(-50%)}
+ .gauge{width:70vw}.g-read b{font-size:34px}
  .hold{height:58px;font-size:21px;padding:0 26px}
  .num{padding:100px 0 90px}.nm-stage{aspect-ratio:4/3}.nm-stage img{object-position:50% 70%}
  .co span{display:none}.co i{width:12px;height:12px}

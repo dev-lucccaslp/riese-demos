@@ -65,7 +65,7 @@ class V8{
   return wait.then(bf=>{const t=C.currentTime;
    if(bf){const s=C.createBufferSource();s.buffer=bf;s.connect(this.samp);s.start();
     // a gravação já tem a partida e a lenta: o ronco sintetizado entra devagar por baixo e assume no fim
-    this.mix.gain.cancelScheduledValues(t);this.mix.gain.setValueAtTime(0,t);this.mix.gain.setValueAtTime(0,t+2.2);this.mix.gain.linearRampToValueAtTime(1,t+4.6)}
+    this.mix.gain.cancelScheduledValues(t);this.mix.gain.setValueAtTime(0,t);this.mix.gain.setValueAtTime(0,t+.9);this.mix.gain.linearRampToValueAtTime(1,t+2.6)}
    else{this.mix.gain.setValueAtTime(1,t);this.starter()}
    return new Promise(res=>setTimeout(()=>{this.on=true;this.rpm=1800;this.peak=0;this.target=2600;setTimeout(()=>{this.target=this.idle},260);res()},bf?550:650))});
  }

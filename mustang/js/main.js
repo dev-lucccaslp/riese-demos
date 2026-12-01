@@ -46,8 +46,8 @@ hold.addEventListener('pointerdown',down);addEventListener('pointerup',up);addEv
 hold.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)down(e)});hold.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')up()});
 rec.addEventListener('click',()=>{(V8.on?Promise.resolve():ligar()).then(()=>V8.ronco())});
 // chamas nas saídas reais da foto (object-fit: cover)
-const EX=[[.168,.705],[.398,.705]];
-const placeFlames=()=>{const w=stage.clientWidth,hh=stage.clientHeight,s=Math.max(w/1344,hh/752),dw=1344*s,dh=752*s,op=getComputedStyle(img).objectPosition.split(' ').map(v=>parseFloat(v)/100),ox=(w-dw)*(op[0]||.5),oy=(hh-dh)*(op[1]||.5);
+const EX=[[.598,.672],[.798,.655]];
+const placeFlames=()=>{const w=stage.clientWidth,hh=stage.clientHeight,s=Math.max(w/1920,hh/1072),dw=1920*s,dh=1072*s,op=getComputedStyle(img).objectPosition.split(' ').map(v=>parseFloat(v)/100),ox=(w-dw)*(op[0]||.5),oy=(hh-dh)*(op[1]||.5);
  fl.forEach((f,i)=>{f.style.left=(ox+EX[i][0]*dw)+'px';f.style.top=(oy+EX[i][1]*dh)+'px';f.style.width=(dw*.12)+'px'})};
 addEventListener('resize',placeFlames);img.complete?placeFlames():img.addEventListener('load',placeFlames);placeFlames();
 d.addEventListener('v8pop',e=>{const r=stage.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;fl.forEach((f,i)=>{if(Math.random()<.85||e.detail.big){f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}})});
@@ -76,20 +76,30 @@ d.querySelectorAll('[data-mq]').forEach(el=>gsap.fromTo(el,{xPercent:0},{xPercen
 
 /* ---------- hero: estúdio acende, câmera dá a volta, escape estoura ---------- */
 const A=d.getElementById('ignicao'),q=s=>A.querySelector(s),copy=q('.hero-copy'),endc=q('.hero-end'),giant=q('.giant'),ph=[...A.querySelectorAll('.phases li')],cue=q('.hud-cue');
-const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:A,start:'top top',end:()=>'+='+innerHeight*6,pin:true,scrub:.6,anticipatePin:1,refreshPriority:10}});tl.to({},{duration:1});
-const R0=.03,R1=.44,O0=.5,O1=.9,WIN=[[.1,.4],[.5,.76],[.8,.92]];let fired=false;
+// trecho fixo mais curto (4,5 telas) e sem "scrub" do GSAP: a suavização é uma só, feita abaixo com inércia,
+// para o carro não travar quando a pessoa para de rolar nem dar trancos quando volta
+const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:A,start:'top top',end:()=>'+='+innerHeight*4.5,pin:true,scrub:true,anticipatePin:1,refreshPriority:10}});tl.to({},{duration:1});
+let sp=0,lastT=performance.now();
+gsap.ticker.add(()=>{const now=performance.now(),dt=Math.min(64,now-lastT)/16.67;lastT=now;const tp=tl.progress(),k=1-Math.pow(1-.14,dt);sp+=(tp-sp)*k;if(Math.abs(tp-sp)<1e-4)sp=tp});
+// linha do tempo do hero: garagem acende (r) → frente com a luz fria (a) → transição suave no corte → traseira cuspindo fogo (b)
+const R0=.03,R1=.42,A0=.47,A1=.66,X1=.71,B1=.9,WIN=[[.1,.38],[.48,.66],[.72,.88]];let fired=false;
 function dom(p){const c=seg(p,.03,.12);copy.style.opacity=(1-c).toFixed(3);copy.style.transform='translateY('+(-50*io(c)).toFixed(1)+'px)';copy.style.pointerEvents=c>.5?'none':'';
  cue.style.opacity=(1-seg(p,.01,.05)).toFixed(3);
  giant.style.transform='translateY('+(-p*90).toFixed(1)+'px) scale('+(1+p*.06).toFixed(4)+')';giant.style.opacity=(1-seg(p,.86,.95)*.6).toFixed(3);
  ph.forEach((li,i)=>{const[a,b]=WIN[i],o=seg(p,a,a+.04)*(1-seg(p,b-.04,b));li.style.opacity=o.toFixed(3);li.style.transform='translateY(calc(-50% + '+((1-seg(p,a,a+.05))*24-seg(p,b-.04,b)*24).toFixed(1)+'px))'});
- const e=io(seg(p,.9,.97));endc.style.opacity=e.toFixed(3);endc.style.transform='translateY('+(30*(1-e)).toFixed(1)+'px)';endc.style.pointerEvents=e>.5?'auto':'none';
+ const e=io(seg(p,.91,.97));endc.style.opacity=e.toFixed(3);endc.style.transform='translateY('+(30*(1-e)).toFixed(1)+'px)';endc.style.pointerEvents=e>.5?'auto':'none';
  // quando as chamas aparecem no vídeo, toca o estouro gravado (ou o sintetizado)
- const fo=seg(p,O0,O1);if(fo>.8&&!fired){fired=true;if(V8&&V8.on){V8.tocar('estouro')||V8.crackle(6);d.dispatchEvent(new CustomEvent('v8pop',{detail:{big:true}}))}}if(fo<.6)fired=false}
-window.Seq&&Seq({canvas:'#seq',bg:'#0a0b0e',first:'r',portraitW:1.5,dprMax:1.5,sets:{r:{pre:'seq/r',n:121,mstep:2},o:{pre:'seq/o',n:121,mstep:2,lazy:true}},progress:()=>tl.progress(),
- plan:(p,W,H)=>{const o=p>=(R1+O0)/2,set=o?'o':'r',f=o?seg(p,O0,O1):seg(p,R0,R1);
-  if(W/H<.9){const oy=Math.min(.16,Math.max(.04,((H*.6)-(H/2))/H));return{layers:[{set,f:+f.toFixed(4),s:1,ox:0,oy:+oy.toFixed(4),feather:60}]}}
+ const fb=seg(p,X1,B1);if(fb>.18&&!fired){fired=true;if(V8&&V8.on){V8.tocar('estouro')||V8.crackle(6);d.dispatchEvent(new CustomEvent('v8pop',{detail:{big:true}}))}}if(p<A1)fired=false}
+// "respiração" da câmera quando ninguém rola (e uma vibração leve com o motor ligado): a cena nunca fica congelada
+const life=()=>{const t=performance.now()/1000,idle=V8&&V8.on?Math.min(1,V8.rpm/2500):0;return{z:.006*Math.sin(t*.55),x:.0025*Math.sin(t*.37),j:idle?(Math.random()-.5)*.0012*(1+idle):0}};
+const layersAt=p=>{if(p<(R1+A0)/2)return[{set:'r',f:seg(p,R0,R1)}];if(p<A1)return[{set:'a',f:seg(p,A0,A1)}];
+ if(p<X1){const t=io(seg(p,A1,X1));return[{set:'a',f:1,a:1},{set:'b',f:0,a:t,id:'b'}]}return[{set:'b',f:seg(p,X1,B1)}]};
+window.Seq&&Seq({canvas:'#seq',bg:'#0b0e12',first:'r',portraitW:1.5,dprMax:1.5,blend:true,sets:{r:{pre:'seq/r',n:121,mstep:2},a:{pre:'seq/a',n:65,mstep:2},b:{pre:'seq/b',n:56,mstep:2}},progress:()=>sp,
+ plan:(p,W,H)=>{const L=life(),por=W/H<.9;let s,ox,oy,fe;
+  if(por){s=1+L.z;ox=L.x+L.j;oy=Math.min(.16,Math.max(.04,((H*.6)-(H/2))/H))+L.j;fe=60}
   // desktop: carro um pouco à direita para o texto não cobrir os faróis
-  const s=1.07,mx=(Math.max(W/1280,H/720)*1280*s-W)/2/W;return{layers:[{set,f:+f.toFixed(4),s,ox:+Math.min(mx,.09).toFixed(4),oy:.015,feather:0}]}},
+  else{s=1.07+L.z;const mx=(Math.max(W/1280,H/720)*1280*s-W)/2/W;ox=Math.min(mx,.09+L.x+L.j);oy=.015+L.j;fe=0}
+  return{layers:layersAt(p).map(l=>({...l,f:+l.f.toFixed(4),a:l.a==null?1:+l.a.toFixed(3),s:+s.toFixed(4),ox:+ox.toFixed(4),oy:+oy.toFixed(4),feather:fe}))}},
  after:p=>dom(p)});
 
 /* ---------- números: pontos de destaque e contadores ---------- */
