@@ -31,26 +31,26 @@ window.Seq=function(cfg){
    const t=()=>setTimeout(go,3000);document.readyState==='complete'?t():addEventListener('load',t)}}
  function pick(k,f){const s=sets[k];if(!s)return null;let i=Math.round(Math.max(0,Math.min(1,f))*(s.n-1));for(let d=0;d<s.n;d++){for(const j of [i-d,i+d]){const im=s.arr[j];if(im&&im.complete&&im.naturalWidth)return im}}return null}
  function size(){dpr=/[?&]rec/.test(location.search)?1:Math.min(devicePixelRatio||1,cfg.dprMax||1.5);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);lastKey='';draw()}
- function draw(){if(!W)return;const p=cfg.progress();const st=cfg.plan(p,W,H);const key=JSON.stringify(st.layers);if(key===lastKey&&!st.force){cfg.after&&cfg.after(p,lastGeo,W,H,lastGeos);return}lastKey=key;
-  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalAlpha=1;if(cfg.bg===null)ctx.clearRect(0,0,W,H);else{ctx.fillStyle=cfg.bg||'#000';ctx.fillRect(0,0,W,H)}let geo=null;const geos={};
-  st.layers.forEach(L=>{const S=sets[L.set];if(!S)return;const fi=Math.max(0,Math.min(1,L.f))*(S.n-1),i0=Math.floor(fi),fr=fi-i0;
+ function draw(){if(!W)return;const p=cfg.progress(),now=performance.now();if(p!==lastP){lastP=p;movedAt=now}const still=now-movedAt>140;const st=cfg.plan(p,W,H);const key=JSON.stringify(st.layers)+still;if(key===lastKey&&!st.force){cfg.after&&cfg.after(p,lastGeo,W,H,lastGeos);return}lastKey=key;
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalAlpha=1;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';if(cfg.bg===null)ctx.clearRect(0,0,W,H);else{ctx.fillStyle=cfg.bg||'#000';ctx.fillRect(0,0,W,H)}let geo=null;const geos={};
+  st.layers.forEach(L=>{const S=sets[L.set];if(!S)return;let fi=Math.max(0,Math.min(1,L.f))*(S.n-1);if(still)fi=Math.round(fi);const i0=Math.floor(fi),fr=fi-i0;
    const im=pick(L.set,S.n>1?i0/(S.n-1):0);if(!im)return;const iw=im.naturalWidth,ih=im.naturalHeight;
    const base=L.fit==='contain'?Math.min(W/iw,H/ih):W/H<.9?(W*(cfg.portraitW||2))/iw:Math.max(W/iw,H/ih);const sc=base*(L.s||1),dw=iw*sc,dh=ih*sc,x=(W-dw)/2+(L.ox||0)*W,y=(H-dh)/2+(L.oy||0)*H;
    const A=L.a==null?1:L.a;ctx.globalAlpha=A;ctx.drawImage(im,x,y,dw,dh);
-   // mistura com o quadro seguinte: o scroll lento não "pula" de quadro em quadro
+   // mistura com o quadro seguinte só enquanto rola (o scroll lento não "pula"); parado, fica o quadro nítido, sem fantasma
    if(cfg.blend&&fr>.03){const im2=S.arr[Math.min(S.n-1,i0+1)];if(im2&&im2!==im&&im2.complete&&im2.naturalWidth){ctx.globalAlpha=A*fr;ctx.drawImage(im2,x,y,dw,dh)}}
    if(L.feather){const fz=L.feather,bg=cfg.bg||'#000';const g=(x0,y0,x1,y1)=>{const gr=ctx.createLinearGradient(x0,y0,x1,y1);gr.addColorStop(0,bg);gr.addColorStop(1,bg+'00');return gr};
     ctx.fillStyle=g(x,0,x+fz,0);ctx.fillRect(x-1,y,fz,dh);ctx.fillStyle=g(x+dw,0,x+dw-fz,0);ctx.fillRect(x+dw-fz,y,fz+1,dh);
     ctx.fillStyle=g(0,y,0,y+fz);ctx.fillRect(x,y-1,dw,fz);ctx.fillStyle=g(0,y+dh,0,y+dh-fz);ctx.fillRect(x,y+dh-fz,dw,fz+1)}
    geo={x,y,dw,dh,set:L.set};geos[L.id||L.set]=geo});
   ctx.globalAlpha=1;lastGeo=geo;lastGeos=geos;window.__seqGeo=geo;window.__seqGeos=geos;window.__seqP=p;cfg.after&&cfg.after(p,geo,W,H,geos)}
- let lastGeo=null,lastGeos={};
+ let lastGeo=null,lastGeos={},lastP=-1,movedAt=0;
  // o tamanho vem do próprio canvas (ResizeObserver), não do evento resize: a seção fixada pelo ScrollTrigger
  // só ganha a largura nova depois do refresh dele, e ler antes deixava o desenho esticado
  if(window.ResizeObserver)new ResizeObserver(()=>{if(cv.clientWidth!==W||cv.clientHeight!==H)size()}).observe(cv);
  addEventListener('resize',size);addEventListener('orientationchange',()=>setTimeout(size,300));
  window.ScrollTrigger&&ScrollTrigger.addEventListener&&ScrollTrigger.addEventListener('refresh',size);size();
- (function loop(){if(window.__vt==null)draw();requestAnimationFrame(loop)})();
+ (function loop(){requestAnimationFrame(loop);if(window.__vt==null){try{draw()}catch(e){}}})();
  window.__step=()=>{lastKey='';draw()};
  return {draw,size,port:P0}};
 })();

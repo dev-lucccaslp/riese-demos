@@ -21,12 +21,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="preload" href="seq/h001.webp" as="image">
-<link rel="stylesheet" href="css/style.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=10">
 </head>
 <body id="topo">
 
 <div class="loader" aria-hidden="true">
- <video class="ld-horse" muted playsinline preload="auto" src="video/cavalo.mp4"></video>
+ <video class="ld-horse" muted playsinline preload="auto" data-src="video/cavalo.mp4" data-src-hd="video/cavalo-hd.mp4"></video>
  <div class="ld-logo"><img src="img/ford.svg" alt="" width="264" height="95"><span>Mustang · Dark Horse</span></div>
  <div class="ld-meta"><span>Conceito não oficial · Pista Sul Performance</span><span><b data-pct>000</b>%</span></div>
 </div>
@@ -115,7 +115,7 @@
  <div class="or-pin">
   <div class="or-wheel"><img src="img/roda.webp" alt="" width="1920" height="1072"></div>
   <div class="or-video">
-   <video data-orla muted loop playsinline preload="none" poster="img/rua.webp" aria-label="Mustang Dark Horse andando na orla do Guaíba ao entardecer"><source src="video/orla.mp4" type="video/mp4"></video>
+   <video data-orla muted loop playsinline preload="none" poster="img/rua.webp" aria-label="Mustang Dark Horse andando na orla do Guaíba ao entardecer"><source src="video/orla.mp4" data-hd="video/orla-hd.mp4" type="video/mp4"></video>
   </div>
   <div class="or-shade" aria-hidden="true"></div>
   <div class="or-copy wrap">
@@ -138,22 +138,37 @@
  </div>
  <div class="rc-ui wrap">
   <div class="rc-gauge">
-   <svg class="gauge" viewBox="0 0 240 150" aria-hidden="true"><path class="g-bg" d="M24 132A100 100 0 0 1 216 132" pathLength="100"/><path class="g-val" d="M24 132A100 100 0 0 1 216 132" pathLength="100"/><path class="g-red" d="M198 78A100 100 0 0 1 216 132" pathLength="100"/></svg>
+   <svg class="gauge" viewBox="0 0 240 150" aria-hidden="true"><path class="g-bg" d="M24 132A100 100 0 0 1 216 132" pathLength="100"/><path class="g-val" d="M24 132A100 100 0 0 1 216 132" pathLength="100"/><path class="g-red" d="M24 132A100 100 0 0 1 216 132" pathLength="100" stroke-dasharray="0 81.4 1 1.2 1 1.2 1 1.2 1 1.2 1 1.2 1 1.2 1 1.2 1 1.2 1 1.2 0 200"/><path class="g-band" d="M197.08 85.79A107 107 0 0 1 222.72 130.04"/></svg>
    <div class="g-read"><b data-grpm>0</b><small>rpm</small></div>
   </div>
   <div class="rc-act">
-   <p>Toque para ouvir o V8 acelerar e o escape estalar. Aumente o volume.</p>
-   <button class="hold" data-rev><span>Acelerar</span></button>
+   <p>Segure o pedal para subir o giro até o limitador. Solte e ouça o escape estalar. Aumente o volume.</p>
+   <button class="pedal" data-rev aria-label="Acelerador: segure para acelerar, solte para ouvir o escape">
+    <span class="pd-plate" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="pd-lab"><b data-pdl>Segure</b><small>o pedal</small></span>
+   </button>
   </div>
  </div>
 </section>
 
 <!-- CENA 5 · Por dentro -->
-<section class="inside" aria-label="Por dentro">
- <div class="in-img"><img src="img/interior.webp" alt="Interior do Mustang Dark Horse visto pela porta do passageiro" loading="lazy" width="1920" height="1072"></div>
- <div class="in-copy wrap">
-  <span class="kicker rv">Por dentro</span>
-  <h2 class="rv" style="--d:.08s">Você senta baixo.<br><b>O resto é estrada.</b></h2>
+<section class="inside" id="cabine" aria-label="Por dentro">
+ <div class="in-pin">
+  <canvas id="seq3" aria-hidden="true"></canvas>
+  <img class="in-fallback" src="img/interior.webp" alt="Interior do Mustang Dark Horse visto pela janela do motorista: volante, painel digital e câmbio manual" width="1920" height="1072" loading="lazy">
+  <div class="in-shade" aria-hidden="true"></div>
+  <div class="in-ui wrap">
+   <div class="in-copy">
+    <span class="kicker">Por dentro</span>
+    <h2>Você senta baixo.<br><b>O resto é estrada.</b></h2>
+   </div>
+   <ol class="in-steps">
+    <li><b>01</b><span>Painel digital de 12,4"</span><small>O conta-giros acende junto com o motor.</small></li>
+    <li><b>02</b><span>Volante de base reta</span><small>O cavalo no centro e os comandos na mão.</small></li>
+    <li><b>03</b><span>Câmbio manual de 6 marchas</span><small>Três pedais, como tem que ser.</small></li>
+    <li><b>04</b><span>Costura azul</span><small>Nos bancos e no volante: a assinatura do Dark Horse.</small></li>
+   </ol>
+  </div>
  </div>
 </section>
 
@@ -199,9 +214,9 @@
 </footer>
 <a class="wa" href="https://wa.me/5551995640090?text=Ol%C3%A1!%20Vi%20o%20site%20demonstra%C3%A7%C3%A3o%20do%20Mustang%20e%20quero%20um%20site%20assim." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9 3 3.3 8.7 3.3 15.7c0 2.25.6 4.45 1.72 6.38L3.2 29l7.1-1.86a12.7 12.7 0 0 0 5.74 1.38c7.02 0 12.75-5.7 12.75-12.72C28.79 8.7 23.07 3 16.04 3zm5.8 15.38c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.34-.5-2.55-1.58-.94-.84-1.58-1.88-1.76-2.2-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.71-.97-2.34-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.14-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37z"/></svg></a>
 
-<script src="js/seq.js?v=6"></script>
+<script src="js/seq.js?v=10"></script>
 <script src="js/gsap.min.js"></script><script src="js/ScrollTrigger.min.js"></script><script src="js/lenis.min.js"></script>
-<script src="js/engine.js?v=6"></script>
-<script src="js/main.js?v=6"></script>
+<script src="js/engine.js?v=10"></script>
+<script src="js/main.js?v=10"></script>
 </body>
 </html>
