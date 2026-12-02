@@ -336,41 +336,57 @@
     });
   })();
 
-  /* ---------- "Quem monta": o vídeo do traje roda com o scroll (a máscara sobe) ---------- */
-  (function maskSeq() {
+  /* ---------- "Quem monta": o simbionte sobe do peito, cobre o corpo e fecha a máscara conforme a página rola ---------- */
+  (function symbiote() {
     const fig = $('.ab-ph'), cv = $('.ab-seq');
-    const N = cv ? +cv.dataset.n || 0 : 0;
-    if (!N) return;
-    const pre = cv.dataset.pre, ctx = cv.getContext('2d'), ims = [];
-    let p = RM ? 1 : 0, last = null, started = false;
-    const ok = im => im && im.complete && im.naturalWidth;
-    function draw(force) {
-      const i = Math.round(p * (N - 1));
-      let im = ims[i];
-      for (let d = 1; !ok(im) && d < N; d++) im = ok(ims[i - d]) ? ims[i - d] : ims[i + d];
-      if (!ok(im) || (im === last && !force)) return;
-      last = im;
-      const s = Math.max(cv.width / im.naturalWidth, cv.height / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s;
-      ctx.drawImage(im, (cv.width - w) / 2, (cv.height - h) / 2, w, h);
-      fig.classList.add('seq-on');
-    }
-    function size() {
-      const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
-      cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
-      ctx.imageSmoothingQuality = 'high';
-      draw(true);
-    }
+    if (!fig || !cv || !cv.dataset.map) return;
+    const srcs = [cv.dataset.base, cv.dataset.ven, cv.dataset.map];
+    let px = null, p = 0, lastP = -1, started = false, W = 0, H = 0, ctx = null, out = null, raf = 0;
     function start() {
       if (started) return; started = true;
-      // primeiro quadro, último e o resto em ordem de importância (1 a cada 8, depois 4, 2, 1)
-      const order = [], seen = new Set();
-      [0, N - 1].concat(...[8, 4, 2, 1].map(st => Array.from({ length: Math.ceil(N / st) }, (_, k) => k * st))).forEach(i => { if (i < N && !seen.has(i)) { seen.add(i); order.push(i); } });
-      order.forEach(i => { const im = new Image(); im.decoding = 'async'; im.onload = () => draw(true); im.src = pre + String(i + 1).padStart(3, '0') + '.webp'; ims[i] = im; });
-      size();
+      Promise.all(srcs.map(s => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = s; })))
+        .then(([b, v, m]) => {
+          W = m.naturalWidth; H = m.naturalHeight; cv.width = W; cv.height = H;
+          const oc = document.createElement('canvas'); oc.width = W; oc.height = H;
+          const o = oc.getContext('2d', { willReadFrequently: true });
+          const get = im => { o.clearRect(0, 0, W, H); o.drawImage(im, 0, 0, W, H); return o.getImageData(0, 0, W, H).data; };
+          px = { b: get(b), v: get(v), m: get(m) };
+          ctx = cv.getContext('2d'); out = ctx.createImageData(W, H);
+          render(true); fig.classList.add('seq-on');
+        }).catch(() => {});
     }
-    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { start(); o.disconnect(); } }, { rootMargin: '120% 0px' }).observe(fig);
-    if (window.ResizeObserver) new ResizeObserver(() => started && size()).observe(cv);
-    if (!RM) ScrollTrigger.create({ trigger: fig, start: 'top 80%', end: 'bottom 40%', onUpdate: s => { p = s.progress; draw(); } });
+    // mapa: 0 = primeiro a ser coberto, 252 = centro do rosto (o último), 255 = nunca (fundo)
+    function render(force) {
+      if (!px || (!force && Math.abs(p - lastP) < .0015)) return;
+      lastP = p;
+      const thr = p * 262, B = px.b, V = px.v, Mp = px.m, O = out.data;
+      for (let i = 0, n = W * H * 4; i < n; i += 4) {
+        const t = Mp[i];
+        let e = (thr - t) / 8;
+        if (t === 255 || e <= 0) { O[i] = B[i]; O[i + 1] = B[i + 1]; O[i + 2] = B[i + 2]; O[i + 3] = 255; continue; }
+        if (e >= 1) { O[i] = V[i]; O[i + 1] = V[i + 1]; O[i + 2] = V[i + 2]; O[i + 3] = 255; continue; }
+        e = e * e * (3 - 2 * e);
+        // a frente do simbionte é escura e tem uma linha de brilho, como líquido escorrendo por cima
+        const f = 1 - Math.sin(Math.PI * e) * .45, k = 1 - e, d = e - .38, h = Math.exp(-(d * d) / .012) * 60;
+        O[i] = (B[i] * k + V[i] * e) * f + h; O[i + 1] = (B[i + 1] * k + V[i + 1] * e) * f + h; O[i + 2] = (B[i + 2] * k + V[i + 2] * e) * f + h * 1.08; O[i + 3] = 255;
+      }
+      ctx.putImageData(out, 0, 0);
+    }
+    const req = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; render(); }); };
+    new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { start(); ob.disconnect(); } }, { rootMargin: '120% 0px' }).observe(fig);
+    // botão da aranha na foto (igual ao do topo): veste ou tira o simbionte inteiro; enquanto vale o clique, o scroll não mexe
+    let manual = false, tw = null;
+    const sb = fig.querySelector('.spider-btn');
+    if (sb) sb.addEventListener('click', e => {
+      e.stopPropagation(); start(); manual = true;
+      const on = p < .5, o = { v: p };
+      tw && tw.kill();
+      tw = gsap.to(o, { v: on ? 1 : 0, duration: RM ? .01 : 2.4, ease: 'power1.inOut', onUpdate: () => { p = o.v; req(); } });
+      sb.lastElementChild.textContent = on ? 'tirar o simbionte' : 'vestir o simbionte';
+      sb.setAttribute('aria-label', on ? 'Tirar o simbionte' : 'Vestir o simbionte');
+      talk('designer', on ? 'Designer · simbionte ligado' : 'Designer · simbionte desligado');
+    });
+    if (!RM) ScrollTrigger.create({ trigger: fig, start: 'top 88%', end: 'top 12%', onUpdate: s => { if (!manual) { p = s.progress; req(); } }, onToggle: s => { if (!s.isActive && !(tw && tw.isActive())) manual = false; } });
   })();
 
   /* ---------- agentes anotando as seções ---------- */
