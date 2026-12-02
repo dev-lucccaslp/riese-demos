@@ -56,7 +56,7 @@
 
   /* ---------- abertura ---------- */
   let introDone = false;
-  const heroImgs = $$('.h-ph img');
+  const heroImgs = $$('.h-ph img').filter(i => !i.closest('.h-lens'));
   let ready = false;
   const readyP = Promise.race([
     Promise.all(heroImgs.map(i => i.decode ? i.decode().catch(() => {}) : Promise.resolve())),
@@ -202,6 +202,176 @@
     gsap.to('.h-ph', { yPercent: 7, scale: 1.05, ease: 'none', scrollTrigger: { ...st } });
     gsap.to('.h-copy > *', { y: -70, opacity: .15, ease: 'none', stagger: .02, scrollTrigger: { ...st } });
   }
+
+  /* ---------- topo: o traje cobre o corpo, a teia aparece no fundo, a aranha anda na palavra ---------- */
+  (function heroFx() {
+    const hint = $('.lens-hint');
+    if (!hint) return;
+    const touch = matchMedia('(hover: none)').matches;
+    hint.textContent = touch ? 'toque em mim' : 'passe o mouse em mim';
+    const point = e => { const r = hero.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    const full = () => Math.hypot(hero.clientWidth, hero.clientHeight) * 1.08;
+    const R = () => Math.round(Math.max(120, Math.min(210, Math.min(innerWidth, innerHeight * 1.6) * .14)));
+    const WR = () => Math.round(Math.max(160, Math.min(300, Math.min(innerWidth, innerHeight * 1.6) * .2)));
+    // S = lente do traje (segue o mouse em cima de você); W = teia (segue o mouse no fundo)
+    const S = { x: -999, y: -999, tx: -999, ty: -999, r: 0, tr: 0 }, W = { x: -999, y: -999, tx: -999, ty: -999, r: 0, tr: 0 };
+    const ring = $('.lens-ring');
+    let used = false, sTimer = 0, wTimer = 0, spT = 0, over = '';
+    const first = () => { if (!used) { used = true; hint.classList.add('gone'); } };
+
+    // quem está debaixo do mouse: você (pelo recorte das duas fotos), a palavra ou o fundo
+    const cutImgs = [...document.querySelectorAll('.h-unlens img, .h-lens.l-cut img')];
+    let hitData = null, hitW = 0, hitH = 0;
+    const hitCv = document.createElement('canvas');
+    function buildHit() {
+      const ims = cutImgs.filter(i => i.complete && i.naturalWidth);
+      if (!ims.length) return;
+      hitW = 320; hitH = Math.round(hitW * ims[0].naturalHeight / ims[0].naturalWidth);
+      hitCv.width = hitW; hitCv.height = hitH;
+      const c = hitCv.getContext('2d', { willReadFrequently: true });
+      c.clearRect(0, 0, hitW, hitH);
+      ims.forEach(i => c.drawImage(i, 0, 0, hitW, hitH));
+      try { hitData = c.getImageData(0, 0, hitW, hitH).data; } catch (e) { hitData = null; }
+    }
+    cutImgs.forEach(i => { if (i.complete) buildHit(); i.addEventListener('load', buildHit); });
+    function onPerson(x, y) {
+      if (!hitData) return false;
+      const img = cutImgs[0], r = img.getBoundingClientRect(), hr = hero.getBoundingClientRect();
+      const nw = img.naturalWidth, nh = img.naturalHeight, s = Math.max(r.width / nw, r.height / nh);
+      const [px, py] = getComputedStyle(img).objectPosition.split(' ').map(v => parseFloat(v) / 100);
+      const ox = r.left - hr.left + (r.width - nw * s) * (isNaN(px) ? .5 : px), oy = r.top - hr.top + (r.height - nh * s) * (isNaN(py) ? .5 : py);
+      const ix = Math.floor((x - ox) / (nw * s) * hitW), iy = Math.floor((y - oy) / (nh * s) * hitH);
+      if (ix < 0 || iy < 0 || ix >= hitW || iy >= hitH) return false;
+      return hitData[(iy * hitW + ix) * 4 + 3] > 110;
+    }
+    const wordEl = $('.h-word span');
+    const onWord = (x, y) => {
+      const r = wordEl.getBoundingClientRect(), hr = hero.getBoundingClientRect();
+      return x > r.left - hr.left + 6 && x < r.right - hr.left - 6 && y > r.top - hr.top + r.height * .08 && y < r.bottom - hr.top - r.height * .06;
+    };
+
+    // aranha
+    const spider = $('.h-spider');
+    let sx = 0, sy = 0, stx = 0, sty = 0, ang = -Math.PI / 2, sOn = false, walking = false, fr = 0, lastFr = 0;
+    const spImg = spider ? spider.firstElementChild : null;
+    const spiderTo = (x, y) => { if (!spider) return; if (!sOn) { sx = x; sy = y; } stx = x; sty = y; sOn = true; spider.classList.add('on'); };
+    const spiderOff = () => { if (spider && sOn) { sOn = false; spider.classList.remove('on'); } };
+
+    function suitOn(x, y, k) { if (morph) return; S.tx = x; S.ty = y; if (S.r < 4) { S.x = x; S.y = y; } S.tr = R() * (k || 1); }
+    function suitOff(x, y) { if (morph) return; if (x != null) { S.tx = x; S.ty = y; } S.tr = 0; }
+
+    // aranha piscando no canto: clicou, o traje se espalha a partir dela e te cobre; depois a lente mostra você de camiseta
+    const btn = $('.spider-btn');
+    let inv = false, morph = false;
+    if (btn) btn.addEventListener('click', e => {
+      e.stopPropagation();
+      if (morph) return;
+      const r = btn.getBoundingClientRect(), hr = hero.getBoundingClientRect();
+      morph = true;
+      S.x = S.tx = r.left - hr.left + r.width / 2; S.y = S.ty = r.top - hr.top + r.height / 2;
+      S.r = Math.max(S.r, 1); S.tr = full();
+      first();
+    });
+    function morphDone() {
+      inv = !inv;
+      hero.classList.toggle('inv', inv);
+      S.r = 0; S.tr = 0; morph = false;
+      btn.setAttribute('aria-label', inv ? 'Tirar o traje do Homem-Aranha' : 'Vestir o traje do Homem-Aranha');
+      btn.lastElementChild.textContent = inv ? 'tirar o traje' : 'vestir o traje';
+      talk('designer', inv ? 'Designer · modo aranha ligado' : 'Designer · de volta à camiseta');
+    }
+    function webAt(x, y) { W.tx = x; W.ty = y; if (W.r < 4) { W.x = x; W.y = y; } W.tr = WR(); }
+
+    function move(x, y) {
+      if (onWord(x, y)) { over = 'word'; spiderTo(x, y); suitOff(x, y); W.tr = 0; return; }
+      spiderOff();
+      if (onPerson(x, y)) { suitOn(x, y); over = 'person'; W.tr = 0; first(); return; }
+      over = 'bg'; suitOff(x, y); webAt(x, y); first();
+    }
+    if (!touch) {
+      hero.addEventListener('pointermove', e => {
+        if (body.classList.contains('intro') || e.pointerType === 'touch') return;
+        const [x, y] = point(e); move(x, y);
+      });
+      hero.addEventListener('pointerleave', () => { over = ''; suitOff(); W.tr = 0; spiderOff(); });
+    } else {
+      // no celular, um toque faz o mesmo e volta sozinho depois de alguns segundos
+      hero.addEventListener('pointerdown', e => {
+        if (body.classList.contains('intro') || e.target.closest('a,button')) return;
+        const [x, y] = point(e);
+        clearTimeout(sTimer); clearTimeout(wTimer); clearTimeout(spT);
+        if (onWord(x, y)) { const r = wordEl.getBoundingClientRect(), hr = hero.getBoundingClientRect(); if (!sOn) spiderTo(r.left - hr.left + 24, y); spiderTo(x, y); spT = setTimeout(spiderOff, 3000); return; }
+        if (onPerson(x, y)) { suitOn(x, y, 1.1); first(); sTimer = setTimeout(() => suitOff(), 2800); return; }
+        webAt(x, y); first(); wTimer = setTimeout(() => { W.tr = 0; }, 2600);
+      });
+    }
+
+    const setV = (n, v) => hero.style.setProperty(n, v.toFixed(1) + 'px');
+    gsap.ticker.add(() => {
+      if (spider && sOn) {
+        const dx = stx - sx, dy = sty - sy, d = Math.hypot(dx, dy);
+        sx += dx * .09; sy += dy * .09;
+        if (d > 2) { let t = Math.atan2(dy, dx) - ang; t = Math.atan2(Math.sin(t), Math.cos(t)); ang += t * .18; }
+        const w = d > 2.5;
+        if (w !== walking) { walking = w; spider.classList.toggle('walk', w); }
+        // quadros do vídeo da aranha real: as patas só andam enquanto ela anda
+        if (w) {
+          fr = (fr + Math.min(.7, .25 + d / 60)) % 24;
+          const f = Math.floor(fr);
+          if (f !== lastFr) { lastFr = f; spImg.style.backgroundPosition = `${(f % 6) * 20}% ${Math.floor(f / 6) * (100 / 3)}%`; }
+        }
+        spider.style.transform = `translate(${sx.toFixed(1)}px,${sy.toFixed(1)}px) rotate(${(ang + Math.PI / 2).toFixed(3)}rad)`;
+      }
+      const fast = RM ? 1 : 0;
+      S.x += (S.tx - S.x) * (fast || .2); S.y += (S.ty - S.y) * (fast || .2);
+      S.r += (S.tr - S.r) * (fast || .14);
+      if (morph && S.r > S.tr * .985) morphDone();
+      if (S.tr === 0 && S.r < .6) S.r = 0;
+      W.x += (W.tx - W.x) * (fast || .22); W.y += (W.ty - W.y) * (fast || .22);
+      W.r += (W.tr - W.r) * (fast || .12);
+      if (W.tr === 0 && W.r < .6) W.r = 0;
+      setV('--sx', S.x); setV('--sy', S.y); setV('--sr', S.r);
+      setV('--wx', W.x); setV('--wy', W.y); setV('--wr', W.r);
+      if (ring) ring.style.opacity = S.r > 1 ? 1 : 0;
+    });
+  })();
+
+  /* ---------- "Quem monta": o vídeo do traje roda com o scroll (a máscara sobe) ---------- */
+  (function maskSeq() {
+    const fig = $('.ab-ph'), cv = $('.ab-seq');
+    const N = cv ? +cv.dataset.n || 0 : 0;
+    if (!N) return;
+    const pre = cv.dataset.pre, ctx = cv.getContext('2d'), ims = [];
+    let p = RM ? 1 : 0, last = null, started = false;
+    const ok = im => im && im.complete && im.naturalWidth;
+    function draw(force) {
+      const i = Math.round(p * (N - 1));
+      let im = ims[i];
+      for (let d = 1; !ok(im) && d < N; d++) im = ok(ims[i - d]) ? ims[i - d] : ims[i + d];
+      if (!ok(im) || (im === last && !force)) return;
+      last = im;
+      const s = Math.max(cv.width / im.naturalWidth, cv.height / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s;
+      ctx.drawImage(im, (cv.width - w) / 2, (cv.height - h) / 2, w, h);
+      fig.classList.add('seq-on');
+    }
+    function size() {
+      const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+      cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+      ctx.imageSmoothingQuality = 'high';
+      draw(true);
+    }
+    function start() {
+      if (started) return; started = true;
+      // primeiro quadro, último e o resto em ordem de importância (1 a cada 8, depois 4, 2, 1)
+      const order = [], seen = new Set();
+      [0, N - 1].concat(...[8, 4, 2, 1].map(st => Array.from({ length: Math.ceil(N / st) }, (_, k) => k * st))).forEach(i => { if (i < N && !seen.has(i)) { seen.add(i); order.push(i); } });
+      order.forEach(i => { const im = new Image(); im.decoding = 'async'; im.onload = () => draw(true); im.src = pre + String(i + 1).padStart(3, '0') + '.webp'; ims[i] = im; });
+      size();
+    }
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { start(); o.disconnect(); } }, { rootMargin: '120% 0px' }).observe(fig);
+    if (window.ResizeObserver) new ResizeObserver(() => started && size()).observe(cv);
+    if (!RM) ScrollTrigger.create({ trigger: fig, start: 'top 80%', end: 'bottom 40%', onUpdate: s => { p = s.progress; draw(); } });
+  })();
 
   /* ---------- agentes anotando as seções ---------- */
   function annotate(h) {

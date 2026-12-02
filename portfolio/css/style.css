@@ -1,10 +1,10 @@
-/* Portfólio Lucas Lessa — "montado por agentes".
+/* Portfólio Lucas Lessa — "montado por agentes". (dev: tema vermelho em teste)
    Escuro (o fundo é a cor da borda da foto), laranja só no que importa, títulos condensados. */
 :root{
   --bg:#121418;--bg2:#171a1f;--bg3:#0e1013;
   --ink:#ece7df;--soft:#c4beb5;--mute:#8d8a85;--dim:#5d5d60;
   --line:rgba(236,231,223,.12);--line2:rgba(236,231,223,.2);
-  --acc:#ff5a1f;--acc2:#ff7a45;--wf:#4d8dff;
+  --acc:#f2283a;--acc2:#ff5363;--wf:#4d8dff;
   --sans:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
   --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
   --pad:clamp(20px,5vw,80px);
@@ -15,7 +15,7 @@ html{-webkit-text-size-adjust:100%;scrollbar-color:#3a3d44 var(--bg);scrollbar-w
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;font-stretch:100%;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-::selection{background:var(--acc);color:#140904}
+::selection{background:var(--acc);color:#16070a}
 ::-webkit-scrollbar{width:10px}
 ::-webkit-scrollbar-track{background:var(--bg)}
 ::-webkit-scrollbar-thumb{background:#33363c;border:3px solid var(--bg);border-radius:10px}
@@ -25,7 +25,7 @@ a{color:inherit}
 h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0}
 ol,ul{padding:0;list-style:none}
 b{font-weight:inherit}
-.skip{position:absolute;left:-999px;top:8px;z-index:99;background:var(--acc);color:#140904;padding:8px 12px}
+.skip{position:absolute;left:-999px;top:8px;z-index:99;background:var(--acc);color:#16070a;padding:8px 12px}
 .skip:focus{left:8px}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 
@@ -38,7 +38,7 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
 h2{font-size:clamp(54px,8.6vw,148px);font-weight:800;font-stretch:62%;line-height:.86;text-transform:uppercase;letter-spacing:-.005em;margin:.28em 0 .32em}
 h1 b,h2 b{color:var(--acc)}
 
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:#140904;text-decoration:none;font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:14px 20px;border-radius:4px;transition:background .2s,transform .2s}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:#16070a;text-decoration:none;font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:14px 20px;border-radius:4px;transition:background .2s,transform .2s}
 .btn:hover{background:var(--acc2)}
 .btn:active{transform:translateY(1px)}
 .btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
@@ -54,7 +54,7 @@ h1 b,h2 b{color:var(--acc)}
 .links a{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--soft);transition:color .2s}
 .links a:hover{color:var(--ink)}
 .nav-cta{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:9px 14px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line2);transition:box-shadow .2s,background .2s}
-.nav-cta:hover{background:var(--acc);color:#140904;box-shadow:none}
+.nav-cta:hover{background:var(--acc);color:#16070a;box-shadow:none}
 
 /* ---------- hero ---------- */
 .hero{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;background:var(--bg)}
@@ -67,9 +67,36 @@ h1 b,h2 b{color:var(--acc)}
 .h-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,20,24,.9) 0%,rgba(18,20,24,.5) 30%,rgba(18,20,24,0) 52%)}
 /* a palavra fica atrás da cabeça, como o nome de uma revista: o topo das letras aparece inteiro e dá para ler */
 .h-word{position:absolute;left:calc(var(--pad) - .02em);top:calc(56px + 2.4vh);font-size:min(21.4vw,31vh);font-weight:800;font-stretch:62%;line-height:.8;letter-spacing:-.012em;color:var(--acc);white-space:nowrap;pointer-events:none;user-select:none}
-.h-word span{display:inline-block;background:linear-gradient(180deg,#ff6a2c 0%,#ff5a1f 55%,#e2420f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h-word span{display:inline-block;background:linear-gradient(180deg,#ff4656 0%,#f2283a 55%,#b40f1f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .h-ph,.h-word,.h-cut{will-change:transform}
 .h-subj{position:absolute;pointer-events:none}
+/* lente: o círculo que segue o mouse mostra a outra foto; a palavra continua atrás da cabeça nas duas */
+.h-lens,.h-unlens{position:absolute;inset:0;pointer-events:none}
+.h-lens{-webkit-mask-image:radial-gradient(circle var(--sr,0px) at var(--sx,50%) var(--sy,50%),#000 0,#000 95%,transparent 100%);mask-image:radial-gradient(circle var(--sr,0px) at var(--sx,50%) var(--sy,50%),#000 0,#000 95%,transparent 100%)}
+.h-unlens{-webkit-mask-image:radial-gradient(circle var(--sr,0px) at var(--sx,50%) var(--sy,50%),transparent 0,transparent 95%,#000 100%);mask-image:radial-gradient(circle var(--sr,0px) at var(--sx,50%) var(--sy,50%),transparent 0,transparent 95%,#000 100%)}
+.lens-ring{position:absolute;left:var(--sx,-999px);top:var(--sy,-999px);width:calc(var(--sr,0px)*2);height:calc(var(--sr,0px)*2);opacity:0;transition:opacity .25s;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:4;box-shadow:0 0 0 1.5px rgba(242,40,58,.85),0 0 26px 2px rgba(242,40,58,.35),inset 0 0 22px rgba(242,40,58,.25)}
+/* teia real (foto em fundo preto) somada à tela: só os fios aparecem, e só em volta do mouse no fundo */
+.h-weblens{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(circle var(--wr,0px) at var(--wx,50%) var(--wy,50%),#000 0,#000 45%,transparent 100%);mask-image:radial-gradient(circle var(--wr,0px) at var(--wx,50%) var(--wy,50%),#000 0,#000 45%,transparent 100%)}
+.h-teia{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+/* aranha que anda sobre ORQUESTRA seguindo o mouse (passa atrás da cabeça) */
+.h-spider{position:absolute;left:0;top:0;width:clamp(78px,7.5vw,124px);height:clamp(78px,7.5vw,124px);margin:calc(clamp(78px,7.5vw,124px)/-2) 0 0 calc(clamp(78px,7.5vw,124px)/-2);pointer-events:none;opacity:0;transition:opacity .35s;will-change:transform}
+.h-spider.on{opacity:1}
+.h-spider i{display:block;width:100%;height:100%;background:url(../img/aranha-sprite.webp) 0 0/600% 400% no-repeat;filter:drop-shadow(0 8px 6px rgba(0,0,0,.5))}
+/* modo aranha: com a classe .inv as máscaras trocam de lado (o traje vira a foto e a lente mostra você de camiseta) */
+.hero.inv .h-lens{-webkit-mask-image:radial-gradient(circle var(--sr,0px) at var(--sx,50%) var(--sy,50%),transparent 0,transparent 95%,#000 100%);mask-image:radial-gradient(circle var(--sr,0px) at var(--sx,50%) var(--sy,50%),transparent 0,transparent 95%,#000 100%)}
+.hero.inv .h-unlens{-webkit-mask-image:radial-gradient(circle var(--sr,0px) at var(--sx,50%) var(--sy,50%),#000 0,#000 95%,transparent 100%);mask-image:radial-gradient(circle var(--sr,0px) at var(--sx,50%) var(--sy,50%),#000 0,#000 95%,transparent 100%)}
+.spider-btn{position:absolute;z-index:7;left:var(--pad);bottom:12px;width:50px;height:50px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;transition:opacity .4s}
+.spider-btn i{position:absolute;inset:0;background:url(../img/aranha-sprite.webp) 0 0/600% 400% no-repeat;animation:sblink 1.7s ease-in-out infinite,slegs .55s steps(6) infinite}
+@keyframes sblink{0%,100%{opacity:.5;filter:invert(.92) drop-shadow(0 0 0 rgba(242,40,58,0))}50%{opacity:1;filter:invert(.92) drop-shadow(0 0 10px rgba(242,40,58,.95))}}
+@keyframes slegs{to{background-position-x:120%}}
+.spider-btn span{position:absolute;left:58px;top:50%;transform:translateY(-50%);white-space:nowrap;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);opacity:0;transition:opacity .25s}
+.spider-btn:hover span,.spider-btn:focus-visible span{opacity:1}
+body.intro .spider-btn{opacity:0;pointer-events:none}
+.lens-hint{position:absolute;z-index:6;right:var(--pad);bottom:78px;display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);transition:opacity .5s}
+.lens-hint::before{content:"";width:14px;height:14px;border-radius:50%;border:1px solid var(--acc);box-shadow:0 0 0 4px rgba(242,40,58,.15);animation:ping 1.8s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(242,40,58,.45)}100%{box-shadow:0 0 0 12px rgba(242,40,58,0)}}
+.lens-hint.gone{opacity:0}
+body.intro .lens-hint{opacity:0}
 .h-copy{position:absolute;left:var(--pad);bottom:clamp(36px,8vh,96px);width:min(540px,40vw);z-index:5}
 .eyebrow{color:var(--soft);display:flex;align-items:center;gap:10px}
 .eyebrow::before{content:"";width:22px;height:1px;background:var(--acc)}
@@ -89,7 +116,7 @@ body:not(.intro) .wf,body:not(.intro) .scan,body:not(.intro) .approve,body:not(.
 .wfb .sk{position:absolute;left:10px;height:10px;border-radius:2px;background:rgba(236,231,223,.1);transform-origin:left center}
 .wfb svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .wfb svg line{stroke:var(--wf);stroke-width:1;opacity:.35;vector-effect:non-scaling-stroke}
-.scan{position:absolute;left:0;right:0;top:var(--scan);height:1px;z-index:9;background:var(--acc);box-shadow:0 0 18px 3px rgba(255,90,31,.55),0 0 60px 10px rgba(255,90,31,.18);opacity:0}
+.scan{position:absolute;left:0;right:0;top:var(--scan);height:1px;z-index:9;background:var(--acc);box-shadow:0 0 18px 3px rgba(242,40,58,.55),0 0 60px 10px rgba(242,40,58,.18);opacity:0}
 .approve{position:absolute;z-index:10;right:var(--pad);bottom:34px;display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:#1d2128;border:1px solid var(--line2);border-radius:6px;padding:11px 15px;cursor:default;opacity:0}
 .approve::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--wf)}
 .approve.ok{background:#14261d;border-color:#2f7d58}
@@ -180,15 +207,15 @@ body:not(.intro) .wf,body:not(.intro) .scan,body:not(.intro) .approve,body:not(.
 /* conversa do Nexus */
 .chat{display:flex;flex-direction:column;height:390px;background:linear-gradient(180deg,#0e1013,#111318)}
 .chat-top{display:flex;align-items:center;gap:12px;padding:14px 18px;box-shadow:0 1px 0 var(--line)}
-.chat-top>i{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a55,#ff5a1f 55%,#b8360b);display:block;flex:none}
+.chat-top>i{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff6b78,#f2283a 55%,#8e0b17);display:block;flex:none}
 .chat-top b{display:block;font-size:15px;font-weight:600}
 .chat-top span{display:block;font-family:var(--mono);font-size:11px;color:#36d399}
 .chat-body{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:16px 18px 18px;overflow:hidden}
 .m{max-width:82%;font-size:14.5px;line-height:1.42;padding:9px 13px;border-radius:14px}
 .m.in{align-self:flex-start;background:#23272e;border-bottom-left-radius:4px}
-.m.out{align-self:flex-end;background:#2a1a12;box-shadow:inset 0 0 0 1px rgba(255,90,31,.28);border-bottom-right-radius:4px}
+.m.out{align-self:flex-end;background:#2a1418;box-shadow:inset 0 0 0 1px rgba(242,40,58,.28);border-bottom-right-radius:4px}
 .m.sys{align-self:center;max-width:100%;font-family:var(--mono);font-size:11px;padding:5px 10px;border-radius:6px;color:#8fb6ff;background:rgba(77,141,255,.08);box-shadow:inset 0 0 0 1px rgba(77,141,255,.22)}
-.m.sys.tool{color:#ffb98f;background:rgba(255,90,31,.07);box-shadow:inset 0 0 0 1px rgba(255,90,31,.2)}
+.m.sys.tool{color:#ff9ba4;background:rgba(242,40,58,.07);box-shadow:inset 0 0 0 1px rgba(242,40,58,.2)}
 .m.sys em{font-style:normal;color:var(--soft);margin-left:6px}
 .m.typing{display:flex;gap:4px;padding:12px 14px}
 .m.typing i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:dot 1s infinite}
@@ -207,8 +234,8 @@ body:not(.intro) .wf,body:not(.intro) .scan,body:not(.intro) .approve,body:not(.
 .sql pre{margin:0;font-family:var(--mono);font-size:13px;line-height:1.6;color:var(--soft);white-space:pre-wrap}
 .sql pre em{font-style:normal;color:var(--acc2)}
 .bars{display:flex;flex-direction:column;gap:6px}
-.bars span{position:relative;height:22px;width:calc(var(--v)*100%);background:linear-gradient(90deg,rgba(255,90,31,.85),rgba(255,90,31,.35));border-radius:3px;transform-origin:left;transform:scaleX(var(--k,1));transition:transform 1s cubic-bezier(.2,.7,.2,1)}
-.bars b{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:11px;color:#140904;font-weight:500}
+.bars span{position:relative;height:22px;width:calc(var(--v)*100%);background:linear-gradient(90deg,rgba(242,40,58,.85),rgba(242,40,58,.35));border-radius:3px;transform-origin:left;transform:scaleX(var(--k,1));transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.bars b{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:11px;color:#16070a;font-weight:500}
 .audit{font-family:var(--mono);font-size:11px;color:#36d399}
 .audit::before{content:"● ";}
 
@@ -233,15 +260,18 @@ body:not(.intro) .wf,body:not(.intro) .scan,body:not(.intro) .approve,body:not(.
 .fl-svg .n .t1{font-family:var(--sans);font-size:15px;font-weight:600;fill:var(--ink)}
 .fl-svg .n .t2{font-family:var(--mono);font-size:10.5px;fill:var(--mute)}
 .fl-svg .n.off{opacity:.45}
-.fl-svg .n.done rect{stroke:rgba(255,90,31,.45)}
-.fl-svg .n.on rect{fill:#24160f;stroke:var(--acc)}
+.fl-svg .n.done rect{stroke:rgba(242,40,58,.45)}
+.fl-svg .n.on rect{fill:#271217;stroke:var(--acc)}
 .fl-svg .loop-t{font-family:var(--mono);font-size:10px;fill:var(--mute);letter-spacing:.06em}
-.packet{fill:var(--acc);filter:drop-shadow(0 0 8px rgba(255,90,31,.9))}
+.packet{fill:var(--acc);filter:drop-shadow(0 0 8px rgba(242,40,58,.9))}
 
 /* ---------- sobre ---------- */
 .about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,110px);align-items:center}
-.ab-ph{border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.ab-ph{position:relative;border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
 .ab-ph img{width:100%;height:auto;aspect-ratio:900/1117;object-fit:cover}
+/* a foto vira a sequência do vídeo (traje do Venom, máscara subindo) guiada pelo scroll */
+.ab-seq{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s;background:var(--bg3)}
+.ab-ph.seq-on .ab-seq{opacity:1}
 .ab-text .big{font-size:clamp(22px,2.1vw,30px);line-height:1.3;font-weight:500;margin-bottom:18px;max-width:640px}
 .ab-text>p:not(.big):not(.kicker){color:var(--soft);max-width:600px}
 .stack{margin-top:40px;border-top:1px solid var(--line)}
@@ -277,9 +307,9 @@ body:not(.intro) .wf,body:not(.intro) .scan,body:not(.intro) .approve,body:not(.
   .tabs{justify-content:flex-start;padding-bottom:0}
   .ab-ph{max-width:460px}
   /* fluxo: o desenho fica preso no topo e os passos rolam embaixo */
-  .fl-art{order:-1;top:60px;height:44vh;height:44svh;z-index:2;background:var(--bg);margin:0 calc(var(--pad)*-1);padding:8px var(--pad) 10px;box-shadow:0 1px 0 var(--line)}
+  .fl-art{order:-1;top:58px;width:auto;height:min(calc((100vw - 20px)*1.1 + 18px),56vh);height:min(calc((100vw - 20px)*1.1 + 18px),56svh);z-index:2;background:var(--bg);margin:0 calc(var(--pad)*-1);padding:8px 10px 10px;box-shadow:0 1px 0 var(--line)}
   .fl-text{display:contents}
-  .flow .fl-pin{display:flex;flex-direction:column}
+  .flow .fl-pin{display:flex;flex-direction:column;align-items:stretch}
   .flow .fl-pin>.fl-text>.kicker,.flow .fl-pin>.fl-text>h2{order:-2}
   .fl-steps li{padding-bottom:26vh}
   .fl-steps li:last-child{padding-bottom:12vh}
@@ -297,6 +327,8 @@ body:not(.intro) .wf,body:not(.intro) .scan,body:not(.intro) .approve,body:not(.
   h1{font-size:clamp(38px,10.4vw,64px);margin:16px 0}
   .lead{font-size:17px}
   .approve{bottom:18px}
+  .lens-hint{bottom:auto;top:calc(71svh - 34px);right:var(--pad)}
+  .spider-btn{bottom:auto;top:calc(71vh - 60px);top:calc(71svh - 60px)}
   .skip-intro{bottom:24px}
 }
 @media (max-width:560px){

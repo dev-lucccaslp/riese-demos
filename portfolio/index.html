@@ -12,13 +12,13 @@
 <meta property="og:image" content="https://dev-lucccaslp.github.io/riese-demos/portfolio/img/og.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121418'/%3E%3Cpath d='M9 7v18h14' stroke='%23FF5A1F' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121418'/%3E%3Cpath d='M9 7v18h14' stroke='%23F2283A' stroke-width='4' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/hero.webp" media="(min-aspect-ratio: 9/10)">
-<link rel="preload" as="image" href="img/hero-m.webp" media="(max-aspect-ratio: 9/10)">
-<link rel="stylesheet" href="css/style.css?v=5">
+<link rel="preload" as="image" href="img/hero.webp?v=5" media="(min-aspect-ratio: 9/10)">
+<link rel="preload" as="image" href="img/hero-m.webp?v=5" media="(max-aspect-ratio: 9/10)">
+<link rel="stylesheet" href="css/style.css?v=17">
 </head>
 <body class="intro">
 
@@ -38,15 +38,31 @@
 <header class="hero" id="topo">
   <div class="h-final">
     <picture class="h-ph">
-      <source media="(max-aspect-ratio: 9/10)" srcset="img/hero-m.webp">
-      <img src="img/hero.webp" width="1920" height="1072" alt="Lucas Lessa, de terno azul, sorrindo para a câmera" fetchpriority="high">
+      <source media="(max-aspect-ratio: 9/10)" srcset="img/hero-m.webp?v=5">
+      <img src="img/hero.webp?v=5" width="1920" height="1072" alt="Lucas Lessa, de camiseta preta, sorrindo para a câmera" fetchpriority="high">
     </picture>
+    <div class="h-lens" aria-hidden="true">
+      <picture class="h-ph">
+        <source media="(max-aspect-ratio: 9/10)" srcset="img/heroalt-m.webp?v=5">
+        <img src="img/heroalt.webp?v=5" width="1920" height="1072" alt="" loading="lazy">
+      </picture>
+    </div>
+    <div class="h-weblens" aria-hidden="true"><img class="h-teia" src="img/teia.webp?v=2" alt="" onerror="this.parentNode.style.display='none'"></div>
     <div class="h-shade"></div>
     <div class="h-word" aria-hidden="true" data-wf="palavra · 280px"><span>ORQUESTRA</span></div>
-    <picture class="h-ph h-cut" aria-hidden="true">
-      <source media="(max-aspect-ratio: 9/10)" srcset="img/hero-m-recorte.webp">
-      <img src="img/hero-recorte.webp" width="1920" height="1072" alt="">
-    </picture>
+    <div class="h-spider" aria-hidden="true"><i></i></div>
+    <div class="h-unlens" aria-hidden="true">
+      <picture class="h-ph h-cut">
+        <source media="(max-aspect-ratio: 9/10)" srcset="img/hero-m-recorte.webp?v=5">
+        <img src="img/hero-recorte.webp?v=5" width="1920" height="1072" alt="">
+      </picture>
+    </div>
+    <div class="h-lens l-cut" aria-hidden="true">
+      <picture class="h-ph h-cut">
+        <source media="(max-aspect-ratio: 9/10)" srcset="img/heroalt-m-recorte.webp?v=5">
+        <img src="img/heroalt-recorte.webp?v=5" width="1920" height="1072" alt="" loading="lazy">
+      </picture>
+    </div>
     <div class="h-subj" aria-hidden="true" data-wf="retrato.webp"></div>
     <div class="h-copy">
       <p class="eyebrow" data-wf="eyebrow">Engenharia de IA · Orquestração de agentes</p>
@@ -58,8 +74,11 @@
       </div>
     </div>
   </div>
+  <div class="lens-ring" aria-hidden="true"></div>
+  <button class="spider-btn" type="button" aria-label="Vestir o traje do Homem-Aranha"><i></i><span>vestir o traje</span></button>
   <div class="wf" aria-hidden="true"></div>
   <div class="scan" aria-hidden="true"></div>
+  <p class="lens-hint" aria-hidden="true">passe o mouse em mim</p>
   <button class="approve" type="button" aria-hidden="true" tabindex="-1"><span>Publicar layout</span></button>
   <p class="skip-intro" aria-hidden="true">toque para pular</p>
 </header>
@@ -319,7 +338,7 @@
 </section>
 
 <section class="sec about" id="sobre">
-  <figure class="ab-ph"><img src="img/retrato.webp" alt="Retrato de Lucas Lessa" loading="lazy" width="900" height="1117"></figure>
+  <figure class="ab-ph"><img src="img/retrato.webp" alt="Retrato de Lucas Lessa" loading="lazy" width="900" height="1117"><canvas class="ab-seq" data-pre="seq/venom/v" data-n="0" aria-hidden="true"></canvas></figure>
   <div class="ab-text">
     <p class="kicker">04 / Quem monta</p>
     <h2 data-agent="designer" data-say="Designer · ajustou o retrato">Lucas<br>Lessa<b>.</b></h2>
@@ -361,6 +380,6 @@
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
 <script src="js/lenis.min.js"></script>
-<script src="js/main.js?v=4"></script>
+<script src="js/main.js?v=16"></script>
 </body>
 </html>
