@@ -8,7 +8,9 @@ d.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa(a.dataset.wa?'1x '+a.datas
 
 /* ---------- abertura curta: a marca se desenha e some ---------- */
 const L=d.querySelector('.loader');let delay=0;
-if(L){if(RM){L.remove()}else{delay=1500;Promise.race([d.fonts?d.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,500))]).then(()=>L.classList.add('go'));
+// ?p=0.99 abre o hero já naquele ponto, sem a abertura (usado para tirar o print do portfólio)
+const SHOT=parseFloat(new URLSearchParams(location.search).get('p'));
+if(L){if(RM||SHOT>=0){L.remove()}else{delay=1500;Promise.race([d.fonts?d.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,500))]).then(()=>L.classList.add('go'));
  setTimeout(()=>{L.classList.add('out');h.classList.add('loaded')},1500);setTimeout(()=>L.remove(),2300)}}
 
 /* ---------- cabeçalho, menu, botão flutuante ---------- */
@@ -98,7 +100,7 @@ function dom(p){const c=io(seg(p,.03,.11));copy.style.opacity=(1-c).toFixed(3);c
 window.Seq&&Seq({canvas:'#seq',bg:'#cfdb5e',first:PORT?'p':'P',dprMax:1.75,
  // celular usa os mesmos quadros (1,5×, mais nítidos), carregando 1 a cada 2
  sets:{P:{file:'seq/plate.webp?v=1',n:1,only:'land'},p:{file:'seq/plate.webp?v=1',n:1,only:'port'},O:{pre:'seq/d/o',n:N,only:'land',q:'?v=2'},o:{pre:'seq/d/o',n:N,mstep:2,only:'port',q:'?v=2'}},
- progress:()=>S1.v,
+ progress:()=>SHOT>=0?Math.min(1,SHOT):S1.v,
  plan:(p,W,H,port)=>{const g=geo(p,W,H),k=g.k,f=seg(p,P0,P1);
   return{key:[p.toFixed(4),W,H],layers:[
    {set:port?'p':'P',f:0,r:[g.fx-640*k,g.fy-520*k,2560*k,1760*k]},
