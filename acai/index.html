@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orla Açaí — açaí batido na hora na Orla do Guaíba</title>
+<meta name="description" content="Açaí grosso, batido na hora, num quiosque na Orla do Guaíba em Porto Alegre. Monte o seu copo e peça pelo WhatsApp.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Orla Açaí">
+<meta property="og:description" content="Açaí batido na hora, de frente pro Guaíba. Site demonstrativo criado por Riese IT.">
+<meta property="og:url" content="https://dev-lucccaslp.github.io/riese-demos/acai/">
+<meta property="og:image" content="https://dev-lucccaslp.github.io/riese-demos/acai/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2b0d2f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%232b0d2f'/%3E%3Cpath d='M14 38c6-6 12-6 18 0s12 6 18 0' stroke='%23c9dc4f' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='24' r='7' fill='%23f6d470'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="seq/plate.webp?v=1" as="image">
+<link rel="stylesheet" href="css/style.css?v=2">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div class="loader" aria-hidden="true"><svg viewBox="0 0 1000 220"><text x="500" y="150" text-anchor="middle">orla açaí</text></svg><b></b></div>
+
+<header class="hdr">
+ <div class="wrap">
+  <a href="#topo" class="logo" aria-label="Orla Açaí, voltar ao início"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="15" r="6"/><path d="M5 27c5-5 10-5 15 0s10 5 15 0"/></svg><span><b>orla</b><i>açaí</i></span></a>
+  <nav class="nav" id="nav" aria-label="Principal"><a href="#sabores">Sabores</a><a href="#cardapio">Monte o seu</a><a href="#sobre">A casa</a><a href="#galeria">Galeria</a><a href="#onde">Onde estamos</a></nav>
+  <a class="btn btn-dark hdr-cta" data-wa href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir no WhatsApp</a>
+  <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+ </div>
+</header>
+
+<main id="topo">
+<!-- HERO: o copo enche com o scroll (vídeo → quadros num canvas) e a palavra fica atrás do copo -->
+<section class="hero" id="hero" aria-label="Açaí sendo despejado no copo e montado com coberturas">
+ <div class="hero-stage"><canvas id="seq" aria-hidden="true"></canvas><img class="hero-fallback" src="seq/plate.webp?v=1" alt=""></div>
+ <div class="hero-copy">
+  <span class="kicker">Quiosque 07 · Orla do Guaíba</span>
+  <h1>O açaí<br><em>da orla.</em></h1>
+  <p>Polpa grossa do Pará, batida na hora, de colher em pé. Monta do teu jeito e leva pra ver o pôr do sol no Guaíba.</p>
+  <div class="cta"><a class="btn btn-dark" href="#cardapio">Monte o seu</a><a class="btn btn-line" data-wa href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a></div>
+ </div>
+ <ol class="hero-steps" aria-hidden="true">
+  <li><b>01</b><span>Açaí puro<small>polpa do Pará, sem xarope</small></span></li>
+  <li><b>02</b><span>Granola da casa<small>tostada aqui, de manhã</small></span></li>
+  <li><b>03</b><span>Banana e morango<small>fruta do dia, cortada na hora</small></span></li>
+  <li><b>04</b><span>Leite condensado<small>o fio que todo mundo pede</small></span></li>
+ </ol>
+ <div class="hero-end" aria-hidden="true"><h2>Pronto<br>pra <em>colher.</em></h2><a class="btn btn-dark" href="#sabores" tabindex="-1">Ver os sabores</a></div>
+ <div class="hero-hud" aria-hidden="true"><span class="hud-n">01</span><div class="bar"><i></i></div><span class="hud-cue">role devagar</span></div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="mq" data-mq="-1"><span>Tradicional</span><i>✦</i><span>Tropical</span><i>✦</i><span>Ninho com Nutella</span><i>✦</i><span>Monte o seu</span><i>✦</i><span>Tradicional</span><i>✦</i><span>Tropical</span><i>✦</i><span>Ninho com Nutella</span><i>✦</i><span>Monte o seu</span></div></div>
+
+<!-- SABORES: carrossel arrastável (fundo muda de cor por produto, palavra gigante atrás do copo, ingredientes em parallax) -->
+<section class="flv" id="sabores" data-flv aria-roledescription="carrossel" aria-label="Os três mais pedidos: arraste para trocar">
+ <div class="flv-stage">
+  <div class="flv-bgs" aria-hidden="true">
+   <div class="flv-bgp s1"><img src="img/s-trad-bg.webp?v=1" srcset="img/s-trad-bg-m.webp?v=1 1280w, img/s-trad-bg.webp?v=1 1920w" sizes="118vw" alt="" draggable="false"></div>
+   <div class="flv-bgp s2"><img src="img/s-trop-bg.webp?v=1" srcset="img/s-trop-bg-m.webp?v=1 1280w, img/s-trop-bg.webp?v=1 1920w" sizes="118vw" alt="" draggable="false" loading="lazy"></div>
+   <div class="flv-bgp s3"><img src="img/s-ninho-bg.webp?v=1" srcset="img/s-ninho-bg-m.webp?v=1 1280w, img/s-ninho-bg.webp?v=1 1920w" sizes="118vw" alt="" draggable="false" loading="lazy"></div>
+  </div>
+  <div class="flv-words" aria-hidden="true"><div class="flv-word"><span>Tradicional</span></div><div class="flv-word"><span>Tropical</span></div><div class="flv-word"><span>Ninho</span></div></div>
+  <div class="flv-ings mid" aria-hidden="true"></div>
+  <div class="flv-item s1" data-bg="#c7ce81" data-ing='[["img/i/banana-a.webp",6,14,150,"m",-18,8,10],["img/i/granola-a.webp",44,10,120,"m",12,70,6],["img/i/banana-c.webp",88,70,210,"f",24,86,58],["img/i/granola-c.webp",50,78,90,"m",-8,12,62],["img/i/granola-b.webp",80,8,150,"f",30,90,24]]'><img src="img/s-trad-fg.webp?v=1" srcset="img/s-trad-fg-m.webp?v=1 1280w, img/s-trad-fg.webp?v=1 1920w" sizes="118vw" alt="Copo de açaí tradicional com banana, granola e leite condensado" draggable="false"></div>
+  <div class="flv-item s2" data-bg="#92c8e0" data-ing='[["img/i/manga-a.webp",8,16,120,"m",14,8,12],["img/i/kiwi-a.webp",44,12,150,"m",-12,72,6],["img/i/abacaxi-b.webp",90,30,200,"f",-20,88,30],["img/i/coco-a.webp",52,40,90,"m",30,16,58],["img/i/manga-c.webp",36,76,100,"f",-24,80,60],["img/i/kiwi-b.webp",94,6,110,"m",16,94,8]]'><img src="img/s-trop-fg.webp?v=1" srcset="img/s-trop-fg-m.webp?v=1 1280w, img/s-trop-fg.webp?v=1 1920w" sizes="118vw" alt="Tigela de açaí tropical com manga, kiwi, abacaxi, coco tostado e maracujá" draggable="false" loading="lazy"></div>
+  <div class="flv-item s3" data-bg="#f3c97e" data-ing='[["img/i/morango-folha-a.webp",6,12,150,"m",-14,8,10],["img/i/avela-a.webp",46,14,80,"m",10,70,8],["img/i/morango-b.webp",90,64,200,"f",22,88,56],["img/i/avela-c.webp",52,74,90,"f",-20,14,60],["img/i/morango-a.webp",86,10,120,"m",18,92,22]]'><img src="img/s-ninho-fg.webp?v=1" srcset="img/s-ninho-fg-m.webp?v=1 1280w, img/s-ninho-fg.webp?v=1 1920w" sizes="118vw" alt="Copo de açaí com creme de avelã, leite em pó e morangos" draggable="false" loading="lazy"></div>
+  <div class="flv-ings fg" aria-hidden="true"></div>
+ </div>
+ <div class="flv-ui">
+  <div class="flv-top"><span class="kicker">Os três mais pedidos</span><span class="flv-hint">← arraste →</span></div>
+  <div class="flv-card">
+   <div class="flv-infos" aria-live="polite">
+    <div class="flv-info"><b>01 / 03</b><h3>Tradicional</h3><p>Açaí, banana, granola da casa e um fio de leite condensado. O que a orla inteira pede.</p><div class="row"><span class="pr"><small>500 ml</small>R$ 22</span><a class="btn btn-lima" data-wa="Tradicional 500 ml" href="#" target="_blank" rel="noopener" tabindex="-1">Quero esse</a></div></div>
+    <div class="flv-info"><b>02 / 03</b><h3>Tropical</h3><p>Manga, kiwi, abacaxi, coco tostado e polpa de maracujá por cima. Na tigela.</p><div class="row"><span class="pr"><small>tigela</small>R$ 26</span><a class="btn btn-lima" data-wa="Tropical na tigela" href="#" target="_blank" rel="noopener" tabindex="-1">Quero esse</a></div></div>
+    <div class="flv-info"><b>03 / 03</b><h3>Ninho com Nutella</h3><p>Creme de avelã escorrendo no copo, leite em pó e morango. O pedido de domingo.</p><div class="row"><span class="pr"><small>500 ml</small>R$ 28</span><a class="btn btn-lima" data-wa="Ninho com Nutella 500 ml" href="#" target="_blank" rel="noopener" tabindex="-1">Quero esse</a></div></div>
+   </div>
+   <div class="flv-nav"><button class="flv-prev" type="button" aria-label="Sabor anterior">←</button><div class="flv-dots"><button type="button" aria-label="Tradicional"></button><button type="button" aria-label="Tropical"></button><button type="button" aria-label="Ninho com Nutella"></button></div><button class="flv-next" type="button" aria-label="Próximo sabor">→</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- CARDÁPIO: monte o seu copo (vira mensagem pronta no WhatsApp) + os da casa -->
+<section class="menu" id="cardapio">
+ <div class="wrap">
+  <div class="menu-head"><span class="kicker rv">Cardápio</span><h2 class="rv">Monte <em>o seu.</em></h2><p class="rv">Escolhe o tamanho, a base e até três complementos (já inclusos). O pedido sai pronto no WhatsApp.</p></div>
+  <div class="builder">
+   <form class="opts" id="monte" onsubmit="return false">
+    <fieldset class="rv"><legend><b>1</b> Tamanho</legend>
+     <div class="chips">
+      <label><input type="radio" name="tam" value="300 ml" data-p="15"><span>300 ml<small>R$ 15</small></span></label>
+      <label><input type="radio" name="tam" value="500 ml" data-p="21" checked><span>500 ml<small>R$ 21</small></span></label>
+      <label><input type="radio" name="tam" value="700 ml" data-p="27"><span>700 ml<small>R$ 27</small></span></label>
+      <label><input type="radio" name="tam" value="Tigela 1 L" data-p="39"><span>Tigela 1 L<small>R$ 39</small></span></label>
+     </div>
+    </fieldset>
+    <fieldset class="rv"><legend><b>2</b> Base</legend>
+     <div class="chips">
+      <label><input type="radio" name="base" value="Açaí puro" checked><span>Açaí puro</span></label>
+      <label><input type="radio" name="base" value="Açaí com banana"><span>Açaí com banana</span></label>
+      <label><input type="radio" name="base" value="Meio açaí, meio cupuaçu"><span>Meio a meio cupuaçu</span></label>
+     </div>
+    </fieldset>
+    <fieldset class="rv"><legend><b>3</b> Complementos <small id="comp-n">3 inclusos · extra R$ 3</small></legend>
+     <div class="chips sm">
+      <label><input type="checkbox" name="comp" value="Granola" checked><span>Granola</span></label>
+      <label><input type="checkbox" name="comp" value="Banana" checked><span>Banana</span></label>
+      <label><input type="checkbox" name="comp" value="Morango"><span>Morango</span></label>
+      <label><input type="checkbox" name="comp" value="Leite condensado" checked><span>Leite condensado</span></label>
+      <label><input type="checkbox" name="comp" value="Leite em pó"><span>Leite em pó</span></label>
+      <label><input type="checkbox" name="comp" value="Paçoca"><span>Paçoca</span></label>
+      <label><input type="checkbox" name="comp" value="Kiwi"><span>Kiwi</span></label>
+      <label><input type="checkbox" name="comp" value="Manga"><span>Manga</span></label>
+      <label><input type="checkbox" name="comp" value="Coco tostado"><span>Coco tostado</span></label>
+      <label><input type="checkbox" name="comp" value="Mel"><span>Mel</span></label>
+      <label><input type="checkbox" name="comp" value="Amendoim"><span>Amendoim</span></label>
+      <label><input type="checkbox" name="comp" value="Confete de chocolate"><span>Confete de chocolate</span></label>
+     </div>
+    </fieldset>
+    <fieldset class="rv"><legend><b>4</b> Cobertura especial <small>+ R$ 5</small></legend>
+     <div class="chips">
+      <label><input type="radio" name="cob" value="" data-p="0" checked><span>Sem</span></label>
+      <label><input type="radio" name="cob" value="Creme de avelã" data-p="5"><span>Creme de avelã</span></label>
+      <label><input type="radio" name="cob" value="Doce de leite" data-p="5"><span>Doce de leite</span></label>
+      <label><input type="radio" name="cob" value="Pasta de amendoim" data-p="5"><span>Pasta de amendoim</span></label>
+     </div>
+    </fieldset>
+   </form>
+   <aside class="ticket rv" aria-live="polite">
+    <div class="tk-top"><span>Orla Açaí</span><span>Comanda</span></div>
+    <ul id="tk-list"></ul>
+    <div class="tk-total"><span>Total</span><b id="tk-total">R$ 21,00</b></div>
+    <a class="btn btn-wa" id="tk-go" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir esse no WhatsApp</a>
+    <p class="tk-note">Retirada no quiosque ou delivery até 4 km.</p>
+   </aside>
+  </div>
+
+  <div class="house">
+   <h3 class="rv">Os da casa</h3>
+   <ul class="house-list">
+    <li class="rv"><div><b>Tradicional</b><p>Açaí, banana, granola e leite condensado.</p></div><span>500 ml</span><em>22</em></li>
+    <li class="rv"><div><b>Tropical</b><p>Manga, kiwi, abacaxi, coco tostado e maracujá.</p></div><span>tigela</span><em>26</em></li>
+    <li class="rv"><div><b>Ninho com Nutella</b><p>Creme de avelã, leite em pó e morango.</p></div><span>500 ml</span><em>28</em></li>
+    <li class="rv"><div><b>Fit da Orla</b><p>Sem leite condensado: banana, aveia, mel e whey de baunilha.</p></div><span>500 ml</span><em>24</em></li>
+    <li class="rv"><div><b>Paçoquita</b><p>Paçoca, amendoim torrado e leite condensado.</p></div><span>500 ml</span><em>24</em></li>
+    <li class="rv"><div><b>Smoothie de açaí</b><p>Batido com banana e leite, de canudo.</p></div><span>400 ml</span><em>18</em></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<!-- A CASA -->
+<section class="about" id="sobre">
+ <div class="wrap about-grid">
+  <figure class="about-ph rv"><img src="img/dona.webp?v=1" alt="Bia, dona da Orla Açaí, segurando um copo de açaí com banana e granola no balcão do quiosque" loading="lazy" width="1208" height="1500"><figcaption>Bia Moraes, dona e batedora oficial <small>(personagem fictícia)</small></figcaption></figure>
+  <div class="about-txt">
+   <span class="kicker rv">A casa</span>
+   <h2 class="rv">Da polpa ao copo, <em>sem atalho.</em></h2>
+   <p class="lead rv">A Orla Açaí nasceu num quiosque de 9 m² na beira do Guaíba, em 2019. A polpa vem congelada direto de uma cooperativa do Pará e é batida na hora, com pouca água e nada de xarope.</p>
+   <ol class="diffs">
+    <li class="rv"><b>01</b><div><h3>Grosso de verdade</h3><p>Colher em pé ou a gente bate de novo. Sem xarope de guaraná, sem corante.</p></div></li>
+    <li class="rv"><b>02</b><div><h3>Granola feita aqui</h3><p>Aveia, castanha e mel, tostados toda manhã antes de abrir.</p></div></li>
+    <li class="rv"><b>03</b><div><h3>Fruta do dia</h3><p>Banana, morango e manga do Mercado Público, cortados na frente do cliente.</p></div></li>
+    <li class="rv"><b>04</b><div><h3>Copo de vidro na orla</h3><p>Toma aqui no quiosque e devolve o copo. No delivery, embalagem compostável.</p></div></li>
+   </ol>
+   <div class="nums rv"><div><b data-count="38">38</b><span>mil copos em 2025</span></div><div><b>4,9</b><span>no Google</span></div><div><b>7</b><span>verões na orla</span></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- GALERIA -->
+<section class="gal" id="galeria">
+ <div class="wrap">
+  <div class="gal-head"><span class="kicker rv">Galeria</span><h2 class="rv">Fim de tarde <em>no quiosque.</em></h2></div>
+  <div class="gal-grid">
+   <figure class="g1 rv"><img src="img/g-quiosque.webp?v=1" alt="Quiosque de madeira da Orla Açaí na orla, ao pôr do sol" loading="lazy"></figure>
+   <figure class="g2 rv"><img src="img/g-servindo.webp?v=1" alt="Bia servindo açaí no copo com a colher de sorvete" loading="lazy"></figure>
+   <figure class="g3 rv"><img src="img/g-macro.webp?v=1" alt="Fio de leite condensado caindo sobre o açaí com granola e banana" loading="lazy"></figure>
+   <figure class="g4 rv"><img src="img/g-trio.webp?v=1" alt="Três açaís vistos de cima numa mesa de madeira ao sol" loading="lazy"></figure>
+   <figure class="g5 rv"><img src="img/g-orla.webp?v=1" alt="Copo de açaí na mureta da orla com o Guaíba e o pôr do sol atrás" loading="lazy"></figure>
+  </div>
+ </div>
+</section>
+
+<!-- DEPOIMENTOS (fictícios) -->
+<section class="quotes" id="depoimentos">
+ <div class="wrap">
+  <div class="q-head"><h2 class="rv">Quem prova, <em>volta.</em></h2><p class="rv q-note">Depoimentos fictícios, criados para esta demonstração.</p></div>
+  <div class="q-list">
+   <blockquote class="q rv"><p>“Corro na orla todo sábado e termino sempre no quiosque. O de 300 com granola é o meu prêmio.”</p><footer><b>Marina S.</b> · corre na orla</footer></blockquote>
+   <blockquote class="q rv"><p>“Montei pelo site, mandei no WhatsApp e quando cheguei já estava no balcão. Grosso do jeito certo.”</p><footer><b>Tiago R.</b> · Menino Deus</footer></blockquote>
+   <blockquote class="q rv"><p>“O Ninho com Nutella é perigoso. Pedimos um pra dividir e saímos com dois.”</p><footer><b>Lu e Caio</b> · Cidade Baixa</footer></blockquote>
+  </div>
+ </div>
+</section>
+
+<!-- ONDE -->
+<section class="where" id="onde">
+ <div class="wrap where-grid">
+  <div class="where-info">
+   <span class="kicker rv">Onde estamos</span>
+   <h2 class="rv">Na beira <em>do Guaíba.</em></h2>
+   <address class="rv">Quiosque 07 · Orla do Guaíba, Trecho 1<br>Av. Edvaldo Pereira Paiva, s/n · Praia de Belas<br>Porto Alegre · RS <small>(endereço fictício)</small></address>
+   <p class="status rv" data-hours='{"0":[["10:00","20:30"]],"2":[["11:00","20:00"]],"3":[["11:00","20:00"]],"4":[["11:00","20:00"]],"5":[["11:00","21:00"]],"6":[["10:00","21:00"]]}'><i></i><b>Horários</b></p>
+   <table class="hours rv"><tr data-day="1"><td>Segunda</td><td>Fechado</td></tr><tr data-day="2,3,4"><td>Terça a quinta</td><td>11h – 20h</td></tr><tr data-day="5"><td>Sexta</td><td>11h – 21h</td></tr><tr data-day="6"><td>Sábado</td><td>10h – 21h</td></tr><tr data-day="0"><td>Domingo</td><td>10h – 20h30</td></tr></table>
+   <div class="where-cta rv"><a class="btn btn-lima" data-wa href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>(51) 99564-0090</a><a class="btn btn-line-l" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram @orla.acai (perfil de exemplo)"><svg aria-hidden="true"><use href="#i-ig"/></svg>@orla.acai</a></div>
+  </div>
+  <div class="map rv"><iframe title="Mapa da Orla do Guaíba, onde fica o quiosque" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-51.2420%2C-30.0470%2C-51.2270%2C-30.0360&amp;layer=mapnik&amp;marker=-30.0418%2C-51.2347"></iframe></div>
+ </div>
+</section>
+</main>
+
+<footer class="ft">
+ <div class="ft-big" aria-hidden="true"><div class="mq" data-mq="1"><span>orla açaí</span><i>✦</i><span>batido na hora</span><i>✦</i><span>orla açaí</span><i>✦</i><span>batido na hora</span></div></div>
+ <div class="wrap ft-row">
+  <a href="#topo" class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="15" r="6"/><path d="M5 27c5-5 10-5 15 0s10 5 15 0"/></svg><span><b>orla</b><i>açaí</i></span></a>
+  <nav aria-label="Rodapé"><a href="#sabores">Sabores</a><a href="#cardapio">Cardápio</a><a href="#onde">Onde estamos</a><a data-wa href="#" target="_blank" rel="noopener">WhatsApp</a></nav>
+ </div>
+ <div class="wrap ft-legal"><span>© <span data-y>2026</span> Orla Açaí · Negócio fictício para demonstração · Preços, números e depoimentos ilustrativos.</span><a class="riese" href="https://www.rieseit.com.br" target="_blank" rel="noopener">Site demonstrativo criado por Riese IT</a></div>
+</footer>
+
+<a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16.04 3C9 3 3.3 8.7 3.3 15.7c0 2.25.6 4.45 1.72 6.38L3.2 29l7.1-1.86a12.7 12.7 0 0 0 5.74 1.38c7.02 0 12.75-5.7 12.75-12.72C28.79 8.7 23.07 3 16.04 3zm0 23.3a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-4.21 1.1 1.12-4.1-.25-.42a10.5 10.5 0 0 1-1.62-5.6c0-5.83 4.75-10.57 10.6-10.57 2.83 0 5.48 1.1 7.48 3.1a10.5 10.5 0 0 1 3.1 7.48c0 5.84-4.75 10.58-10.58 10.58zm5.8-7.92c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.18.21-.37.24-.69.08-.32-.16-1.34-.5-2.55-1.58-.94-.84-1.58-1.88-1.76-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.71-.98-2.35-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.07 1.3 3.28c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.14-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37z"/></symbol>
+ <symbol id="i-ig" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M7 2.8h10A4.2 4.2 0 0 1 21.2 7v10a4.2 4.2 0 0 1-4.2 4.2H7A4.2 4.2 0 0 1 2.8 17V7A4.2 4.2 0 0 1 7 2.8z"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></symbol>
+</svg>
+
+<script src="js/gsap.min.js"></script><script src="js/ScrollTrigger.min.js"></script><script src="js/Draggable.min.js"></script><script src="js/lenis.min.js"></script>
+<script src="js/seq.js?v=2"></script>
+<script src="js/main.js?v=3"></script>
+<script src="js/sabores.js?v=2"></script>
+</body>
+</html>
