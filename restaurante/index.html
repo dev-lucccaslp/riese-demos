@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brasa Lenta — parrilla & bar na Cidade Baixa</title>
+<meta name="description" content="Cortes na brasa de lenha, sal grosso e tempo. Parrilla & bar na Cidade Baixa, Porto Alegre. Reserve sua mesa pelo WhatsApp.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Brasa Lenta · parrilla & bar">
+<meta property="og:description" content="Fogo baixo, tempo longo. Site demonstrativo criado por Riese IT.">
+<meta property="og:url" content="https://dev-lucccaslp.github.io/riese-demos/restaurante/">
+<meta property="og:image" content="https://dev-lucccaslp.github.io/riese-demos/restaurante/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121110">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121110'/%3E%3Cpath d='M32 12c4 9 13 13 13 25a13 13 0 0 1-26 0c0-7 4-10 6-15 1 5 4 7 6 7-1-6-2-11 1-17z' fill='%23e2541c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="seq/f/f001.webp?v=1" as="image">
+<link rel="stylesheet" href="css/style.css?v=1">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div class="loader" aria-hidden="true"><span class="ld-ember"></span><b>Brasa Lenta</b></div>
+
+<header class="hdr">
+ <div class="hdr-in">
+  <nav class="nav nav-l" aria-label="Seções"><a href="#cortes">Cortes</a><a href="#carta">A carta</a><a href="#parrillero">O parrillero</a></nav>
+  <a href="#topo" class="logo" aria-label="Brasa Lenta, voltar ao início"><b>Brasa Lenta</b><small>parrilla &amp; bar · Cidade Baixa</small></a>
+  <nav class="nav nav-r" aria-label="Visita"><a href="#salao">O salão</a><a href="#reserva">Onde fica</a><a class="hdr-cta" href="#reserva">Reservar mesa</a></nav>
+  <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+ </div>
+ <div class="menu" id="menu"><a href="#cortes">Cortes</a><a href="#carta">A carta</a><a href="#parrillero">O parrillero</a><a href="#salao">O salão</a><a href="#reserva">Reservar mesa</a></div>
+</header>
+
+<main id="topo">
+<!-- HERO: a picanha sela na brasa com o scroll; a palavra BRASA brilha atrás da fumaça -->
+<section class="hero" id="hero" aria-label="Picanha selando na grelha sobre a brasa">
+ <div class="hero-stage"><canvas id="seq" aria-hidden="true"></canvas><img class="hero-fallback" src="seq/f/f001.webp?v=1" alt=""></div>
+ <div class="hero-copy">
+  <p class="kicker">Parrilla &amp; bar · desde 2016</p>
+  <h1>Fogo baixo,<br><em>tempo longo.</em></h1>
+  <p class="lead">Cortes na brasa de lenha, sal grosso e o tempo que a carne pede. De terça a domingo, a partir das 19h.</p>
+  <div class="cta"><a class="btn btn-ember" href="#reserva">Reservar mesa</a><a class="btn btn-ghost" href="#carta">Ver a carta</a></div>
+ </div>
+ <ol class="hero-lines" aria-hidden="true">
+  <li><i>I.</i>Sal grosso.<br>Mais nada.</li>
+  <li><i>II.</i>Lenha de acácia,<br>brasa baixa.</li>
+  <li><i>III.</i>Selou.<br>Agora descansa.</li>
+ </ol>
+ <div class="hero-end" aria-hidden="true"><p class="kicker">Terça a domingo · 19h</p><h2>A mesa<br><em>está posta.</em></h2><a class="btn btn-ember" href="#reserva" tabindex="-1">Reservar mesa</a></div>
+ <div class="hero-temp" aria-hidden="true"><span>brasa</span><div class="therm"><i></i></div><b data-temp>180°</b></div>
+</section>
+
+<!-- CORTES: faixa horizontal de fotos em luz baixa, brasa que segue o mouse -->
+<section class="cuts" id="cortes" data-hscroll>
+ <div class="cuts-pin">
+  <div class="cuts-head"><p class="kicker rv">Da parrilla</p><h2 class="rv">Os cortes<br><em>da casa.</em></h2><p class="rv">Cinco que saem toda noite. Arraste para o lado.</p></div>
+  <div class="cuts-view"><div class="cuts-track">
+   <article class="cut" data-n="01"><div class="cut-ph"><img src="img/c-picanha.webp?v=1" alt="Picanha fatiada ao ponto sobre tábua escura, com sal grosso" loading="lazy"></div><div class="cut-tx"><h3>Picanha</h3><p>Capa de gordura dourada, fatiada na tábua na frente da mesa. 400 g, serve dois.</p><span class="pr"><small>R$</small>129</span></div></article>
+   <article class="cut" data-n="02"><div class="cut-ph"><img src="img/c-costela.webp?v=1" alt="Costela defumada por 12 horas com casca escura de pimenta" loading="lazy"></div><div class="cut-tx"><h3>Costela 12 h</h3><p>Defumada na lenha a noite inteira. Desmancha no garfo. 500 g.</p><span class="pr"><small>R$</small>98</span></div></article>
+   <article class="cut" data-n="03"><div class="cut-ph"><img src="img/c-ancho.webp?v=1" alt="Bife ancho grelhado com crosta, sobre chapa de ferro" loading="lazy"></div><div class="cut-tx"><h3>Ancho</h3><p>Marmoreio alto e crosta de ferro fundido. 350 g, ao ponto da casa.</p><span class="pr"><small>R$</small>112</span></div></article>
+   <article class="cut" data-n="04"><div class="cut-ph"><img src="img/c-provoleta.webp?v=1" alt="Provoleta derretida na frigideira de ferro com orégano" loading="lazy"></div><div class="cut-tx"><h3>Provoleta</h3><p>Provolone na frigideira de ferro, orégano e pimenta calabresa.</p><span class="pr"><small>R$</small>42</span></div></article>
+   <article class="cut" data-n="05"><div class="cut-ph"><img src="img/c-drink.webp?v=1" alt="Drink de bergamota com gelo picado, rodela de citrus e alecrim" loading="lazy"></div><div class="cut-tx"><h3>Drink de bergamota</h3><p>Bergamota da serra, cachaça envelhecida em amburana e alecrim.</p><span class="pr"><small>R$</small>34</span></div></article>
+  </div></div>
+  <div class="cuts-bar" aria-hidden="true"><i></i></div>
+ </div>
+</section>
+
+<!-- A CARTA: cardápio impresso -->
+<section class="carta" id="carta">
+ <div class="paper">
+  <header class="carta-head rv"><p class="kicker">Brasa Lenta · Cidade Baixa</p><h2>A carta</h2><p>Preços por porção. Cortes servidos com sal grosso e chimichurri da casa.</p></header>
+  <div class="carta-cols">
+   <div class="carta-sec rv"><h3>Para começar</h3>
+    <p class="item"><b>Provoleta</b><i></i><span>42</span><small>provolone, orégano, calabresa</small></p>
+    <p class="item"><b>Linguiça de pernil</b><i></i><span>36</span><small>artesanal, feita aqui, com mostarda escura</small></p>
+    <p class="item"><b>Empanadas de carne</b><i></i><span>38</span><small>três unidades, faca na ponta</small></p>
+    <p class="item"><b>Pão de alho na brasa</b><i></i><span>22</span><small>pão de campanha, manteiga de ervas</small></p>
+   </div>
+   <div class="carta-sec rv"><h3>Na brasa</h3>
+    <p class="item"><b>Picanha</b><i></i><span>129</span><small>400 g · serve dois</small></p>
+    <p class="item"><b>Ancho</b><i></i><span>112</span><small>350 g · ao ponto da casa</small></p>
+    <p class="item"><b>Costela 12 h</b><i></i><span>98</span><small>500 g · defumada na lenha</small></p>
+    <p class="item"><b>Vazio</b><i></i><span>94</span><small>fraldinha, 400 g</small></p>
+    <p class="item"><b>Galeto na brasa</b><i></i><span>68</span><small>marinado em limão e alho</small></p>
+   </div>
+   <div class="carta-sec rv"><h3>Para acompanhar</h3>
+    <p class="item"><b>Farofa de ovos</b><i></i><span>18</span></p>
+    <p class="item"><b>Vinagrete</b><i></i><span>14</span></p>
+    <p class="item"><b>Batata rústica na brasa</b><i></i><span>24</span></p>
+    <p class="item"><b>Arroz carreteiro</b><i></i><span>28</span></p>
+    <p class="item"><b>Salada da horta</b><i></i><span>22</span></p>
+   </div>
+   <div class="carta-sec rv"><h3>Para beber</h3>
+    <p class="item"><b>Drink de bergamota</b><i></i><span>34</span><small>cachaça em amburana, alecrim</small></p>
+    <p class="item"><b>Negroni da casa</b><i></i><span>38</span></p>
+    <p class="item"><b>Chope artesanal</b><i></i><span>16</span><small>300 ml, cervejaria de Porto Alegre</small></p>
+    <p class="item"><b>Taça de Malbec</b><i></i><span>32</span></p>
+    <p class="item"><b>Água com gás</b><i></i><span>8</span></p>
+   </div>
+  </div>
+  <p class="carta-foot rv">Couvert não obrigatório · Taxa de serviço opcional · Preços ilustrativos</p>
+ </div>
+</section>
+
+<!-- O PARRILLERO -->
+<section class="pm" id="parrillero">
+ <div class="pm-grid">
+  <figure class="pm-ph pm-a rv"><img src="img/parrillero.webp?v=1" alt="Márcio, o parrillero, de braços cruzados em frente à parrilla acesa" loading="lazy"></figure>
+  <div class="pm-tx">
+   <p class="kicker rv">O parrillero</p>
+   <h2 class="rv">Acende às 16h.<br><em>Abre às 19h.</em></h2>
+   <p class="rv">Márcio Andrade começou assando para a família aos domingos, em Viamão. Hoje acende a parrilla três horas antes de abrir a porta, para a brasa chegar no ponto certo: baixa, constante, sem chama.<small> (personagem fictício)</small></p>
+   <ol class="rules">
+    <li class="rv"><b>Lenha de acácia</b><span>Queima devagar e não amarga a carne.</span></li>
+    <li class="rv"><b>Sal grosso e só</b><span>O resto quem dá é o fogo.</span></li>
+    <li class="rv"><b>Cinco minutos de descanso</b><span>Antes de ir para a tábua, sempre.</span></li>
+   </ol>
+  </div>
+  <figure class="pm-ph pm-b rv"><img src="img/fatiando.webp?v=1" alt="Márcio fatiando a picanha na tábua com faca e garfo" loading="lazy"></figure>
+ </div>
+</section>
+
+<!-- O SALÃO (galeria) -->
+<section class="hall" id="salao">
+ <div class="hall-head"><p class="kicker rv">O salão</p><h2 class="rv">Tijolo, lâmpada baixa<br><em>e a parrilla no fundo.</em></h2></div>
+ <div class="hall-grid">
+  <figure class="h1 rv"><img src="img/salao.webp?v=1" alt="Salão com paredes de tijolo, lâmpadas penduradas e a parrilla ao fundo" loading="lazy"></figure>
+  <figure class="h2 rv"><img src="img/prato.webp?v=1" alt="Prato com picanha fatiada, farofa, vinagrete e cebola na brasa, visto de cima" loading="lazy"></figure>
+  <figure class="h3 rv"><img src="img/fachada.webp?v=1" alt="Fachada do Brasa Lenta à noite numa esquina da Cidade Baixa" loading="lazy"></figure>
+ </div>
+</section>
+
+<!-- DEPOIMENTOS (fictícios) -->
+<section class="words">
+ <div class="words-in">
+  <blockquote class="w rv"><p>“A costela desmancha antes do garfo chegar. Voltei na semana seguinte com meu pai.”</p><footer>Rafael M. · Petrópolis</footer></blockquote>
+  <blockquote class="w rv"><p>“Reservei pelo site, mandei no WhatsApp e a mesa perto da parrilla estava separada.”</p><footer>Júlia e Ana · Cidade Baixa</footer></blockquote>
+  <blockquote class="w rv"><p>“O drink de bergamota sozinho já vale a noite.”</p><footer>Diego P. · Bom Fim</footer></blockquote>
+  <p class="words-note rv">Depoimentos fictícios, criados para esta demonstração.</p>
+ </div>
+</section>
+
+<!-- RESERVA + ONDE -->
+<section class="book" id="reserva">
+ <div class="book-grid">
+  <div class="book-form rv">
+   <p class="kicker">Reserva</p>
+   <h2>Guarde<br><em>sua mesa.</em></h2>
+   <form id="reserva-form" onsubmit="return false">
+    <fieldset><legend>Dia</legend><div class="days" id="days"></div></fieldset>
+    <fieldset><legend>Horário</legend><div class="times">
+     <label><input type="radio" name="hora" value="19h00"><span>19h</span></label><label><input type="radio" name="hora" value="19h30"><span>19h30</span></label><label><input type="radio" name="hora" value="20h00" checked><span>20h</span></label><label><input type="radio" name="hora" value="20h30"><span>20h30</span></label><label><input type="radio" name="hora" value="21h00"><span>21h</span></label><label><input type="radio" name="hora" value="21h30"><span>21h30</span></label><label><input type="radio" name="hora" value="22h00"><span>22h</span></label>
+    </div></fieldset>
+    <fieldset class="row2"><div><legend>Pessoas</legend><div class="stepper"><button type="button" data-step="-1" aria-label="Menos uma pessoa">−</button><output id="pax">2</output><button type="button" data-step="1" aria-label="Mais uma pessoa">+</button></div></div>
+     <div><legend>Ocasião <small>(opcional)</small></legend><select id="ocasiao"><option value="">Sem ocasião</option><option>Aniversário</option><option>Encontro</option><option>Reunião de trabalho</option><option>Família</option></select></div></fieldset>
+    <a class="btn btn-ember btn-wide" id="book-go" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Reservar pelo WhatsApp</span></a>
+    <p class="book-note" id="book-sum">Grupos acima de 12 pessoas: fale com a gente.</p>
+   </form>
+  </div>
+  <div class="book-where rv">
+   <div class="map"><iframe title="Mapa da Cidade Baixa, onde fica o restaurante" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-51.2280%2C-30.0450%2C-51.2140%2C-30.0360&amp;layer=mapnik&amp;marker=-30.0405%2C-51.2208"></iframe></div>
+   <address>Rua da República, 410 · Cidade Baixa<br>Porto Alegre · RS <small>(endereço fictício)</small></address>
+   <p class="status" data-hours='{"0":[["12:00","17:00"]],"2":[["19:00","00:00"]],"3":[["19:00","00:00"]],"4":[["19:00","00:00"]],"5":[["19:00","01:00"]],"6":[["19:00","01:00"]]}'><i></i><b>Horários</b></p>
+   <table class="hours"><tr data-day="1"><td>Segunda</td><td>Fechado</td></tr><tr data-day="2,3,4"><td>Terça a quinta</td><td>19h – 00h</td></tr><tr data-day="5,6"><td>Sexta e sábado</td><td>19h – 01h</td></tr><tr data-day="0"><td>Domingo (almoço)</td><td>12h – 17h</td></tr></table>
+   <div class="where-links"><a data-wa href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>(51) 99564-0090</a><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram @brasalenta.poa (perfil de exemplo)"><svg aria-hidden="true"><use href="#i-ig"/></svg>@brasalenta.poa</a></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="ft">
+ <p class="ft-big" aria-hidden="true">Brasa Lenta</p>
+ <div class="ft-row"><span>© <span data-y>2026</span> Brasa Lenta · Negócio fictício para demonstração · Preços e depoimentos ilustrativos.</span><a class="riese" href="https://www.rieseit.com.br" target="_blank" rel="noopener">Site demonstrativo criado por Riese IT</a></div>
+</footer>
+
+<a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16.04 3C9 3 3.3 8.7 3.3 15.7c0 2.25.6 4.45 1.72 6.38L3.2 29l7.1-1.86a12.7 12.7 0 0 0 5.74 1.38c7.02 0 12.75-5.7 12.75-12.72C28.79 8.7 23.07 3 16.04 3zm0 23.3a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-4.21 1.1 1.12-4.1-.25-.42a10.5 10.5 0 0 1-1.62-5.6c0-5.83 4.75-10.57 10.6-10.57 2.83 0 5.48 1.1 7.48 3.1a10.5 10.5 0 0 1 3.1 7.48c0 5.84-4.75 10.58-10.58 10.58zm5.8-7.92c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.18.21-.37.24-.69.08-.32-.16-1.34-.5-2.55-1.58-.94-.84-1.58-1.88-1.76-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.71-.98-2.35-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.07 1.3 3.28c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.14-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37z"/></symbol>
+ <symbol id="i-ig" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M7 2.8h10A4.2 4.2 0 0 1 21.2 7v10a4.2 4.2 0 0 1-4.2 4.2H7A4.2 4.2 0 0 1 2.8 17V7A4.2 4.2 0 0 1 7 2.8z"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></symbol>
+</svg>
+
+<script src="js/gsap.min.js"></script><script src="js/ScrollTrigger.min.js"></script><script src="js/lenis.min.js"></script>
+<script src="js/seq.js?v=1"></script>
+<script src="js/main.js?v=1"></script>
+</body>
+</html>
