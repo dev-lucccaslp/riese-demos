@@ -434,25 +434,169 @@
   if (!RM) {
     ScrollTrigger.batch('.sk-list li, .num, .stack div', { start: 'top 92%', once: true,
       onEnter: els => gsap.from(els, { opacity: 0, y: 26, duration: .7, stagger: .06, ease: 'power3.out' }) });
-    ScrollTrigger.batch('.card', { start: 'top 92%', once: true,
-      onEnter: els => gsap.from(els, { opacity: 0, y: 44, duration: .8, stagger: .08, ease: 'power3.out', clearProps: 'transform' }) });
   }
 
-  /* ---------- filtro de projetos ---------- */
-  const cards = $$('.card'), tabs = $$('.tabs button');
+  /* ---------- projetos: carrossel que anda para os lados + filtro ----------
+     Abre nos principais; a aba troca a categoria. A faixa anda arrastando (mouse ou dedo), com a rolagem
+     lateral do trackpad, as setas, o trilho ou o teclado. Rolagem vertical nunca é presa. */
+  {
+  const car = $('.car'), track = $('.car .grid'), cards = $$('.car .card'), tabs = $$('.tabs button');
+  const ui = { n: $('.car-count b'), tot: $('.car-count span'), name: $('.car-count em'), ticks: $('.car-ticks'),
+    win: $('.car-win'), rail: $('.car-rail'), prev: $('.car-prev'), next: $('.car-next'), cur: $('.car-cursor') };
   const has = (c, f) => f === 'todos' || c.dataset.tags.split(' ').includes(f);
+  const pad2 = n => String(n).padStart(2, '0');
+  cards.forEach(c => {
+    const n = c.querySelector('.c-meta span'); if (n) c.dataset.n = n.textContent;
+    if (!c.querySelector('.c-media')) c.classList.add('plain');
+    c.querySelectorAll('img, a').forEach(e => { e.draggable = false; });
+  });
+  let vis = [], stops = [0], max = 0, view = 0, x = 0, tx = 0, cur = -1, dragging = false, skew = 0, dirty = true;
+  const clamp = v => Math.max(0, Math.min(max, v));
+  function measure() {
+    vis = cards.filter(c => !c.hidden);
+    const cs = getComputedStyle(car), pl = parseFloat(cs.paddingLeft), pr = parseFloat(cs.paddingRight);
+    view = car.clientWidth - pl - pr;
+    const tw = track.scrollWidth;
+    max = Math.max(0, tw - view);
+    stops = [];
+    vis.forEach(c => {
+      const v = Math.min(max, c.offsetLeft), l = stops.length - 1;
+      if (l < 0 || v - stops[l] > 140) stops.push(v);
+      else if (v === max && l > 0) stops[l] = max;   // último passo curto demais: vira o fim da faixa
+    });
+    if (!stops.length) stops = [0];
+    ui.ticks.textContent = '';
+    vis.forEach(c => { const t = document.createElement('b'); t.style.left = (c.offsetLeft / tw * 100) + '%'; ui.ticks.appendChild(t); });
+    ui.win.style.width = Math.min(100, view / tw * 100) + '%';
+    ui.tot.textContent = '/ ' + pad2(vis.length);
+    tx = clamp(tx); x = clamp(x); cur = -1; dirty = true;
+  }
+  const nearest = v => stops.reduce((bi, s, i) => Math.abs(s - v) < Math.abs(stops[bi] - v) ? i : bi, 0);
+  const goStop = i => { tx = stops[Math.max(0, Math.min(stops.length - 1, i))]; };
+  const step = d => goStop(nearest(tx) + d);
+
+  // desenho: a faixa persegue o alvo com inércia, inclina um pouco na velocidade e apaga o que está saindo da tela
+  const ease = (k, f) => 1 - Math.pow(1 - k, f);   // mesma velocidade em qualquer taxa de quadros
+  gsap.ticker.add((t, dms) => {
+    const f = Math.min(6, (dms || 16.7) / 16.7), px = x;
+    x = RM ? tx : x + (tx - x) * ease(dragging ? .4 : .11, f);
+    if (Math.abs(tx - x) < .05) x = tx;
+    const v = (x - px) / f;
+    skew += ((RM ? 0 : Math.max(-5, Math.min(5, -v * .16))) - skew) * ease(.18, f);
+    if (Math.abs(skew) < .005) skew = 0;
+    if (!dirty && Math.abs(v) < .01 && skew === 0) return;
+    dirty = false;
+    track.style.transform = `translate3d(${(-x).toFixed(2)}px,0,0) skewX(${skew.toFixed(2)}deg)`;
+    const W = car.clientWidth, pl = (W - view) / 2;
+    vis.forEach(c => {
+      const l = pl + c.offsetLeft - x, w = c.offsetWidth;
+      const seen = Math.max(0, Math.min(l + w, W) - Math.max(l, 0)) / w;
+      c.style.setProperty('--vis', (.28 + .72 * Math.min(1, seen * 1.15)).toFixed(3));
+      if (!RM && c.classList.contains('pic')) c.style.setProperty('--px', ((l + w / 2 - W / 2) / W * -34).toFixed(1) + 'px');
+    });
+    // trilho e contador
+    const k = max ? x / max : 0, ww = parseFloat(ui.win.style.width) || 100;
+    ui.win.style.left = (k * (100 - ww)) + '%';
+    let a = 0;
+    vis.forEach((c, i) => { if (Math.abs(c.offsetLeft - x) < Math.abs(vis[a].offsetLeft - x)) a = i; });
+    if (vis[a] && vis[a].offsetLeft > x + 40 && a > 0) a--;
+    if (max > 0 && x >= max - 12) a = vis.length - 1;   // no fim da faixa, o contador mostra o último
+    if (a !== cur && vis[a]) {
+      cur = a; ui.n.textContent = pad2(a + 1); ui.name.textContent = vis[a].querySelector('h3').textContent;
+      [...ui.ticks.children].forEach((t, i) => t.classList.toggle('on', i === a));
+    }
+    ui.prev.disabled = tx <= 1; ui.next.disabled = tx >= max - 1;
+  });
+
+  // arrastar (o clique num link só vale se não arrastou)
+  let pid = null, sx = 0, sv = 0, moved = 0, lx = 0, lt = 0, vel = 0;
+  const rubber = v => v < 0 ? v * .3 : v > max ? max + (v - max) * .3 : v;
+  car.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    pid = e.pointerId; sx = lx = e.clientX; sv = tx; moved = 0; vel = 0; lt = performance.now(); dragging = true;
+    ui.cur.classList.add('down');
+  });
+  window.addEventListener('pointermove', e => {
+    if (!dragging || e.pointerId !== pid) return;
+    const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx));
+    if (moved > 6 && !car.hasPointerCapture(pid)) { car.setPointerCapture(pid); car.classList.add('grab'); }
+    tx = rubber(sv - dx);
+    const now = performance.now(), dt = Math.max(1, now - lt);
+    vel = vel * .6 + ((e.clientX - lx) / dt) * .4; lx = e.clientX; lt = now;
+  });
+  const release = e => {
+    if (!dragging || (e && e.pointerId !== pid)) return;
+    dragging = false; car.classList.remove('grab'); ui.cur.classList.remove('down');
+    if (moved > 6) goStop(nearest(clamp(tx - vel * 260))); else tx = clamp(tx);
+  };
+  window.addEventListener('pointerup', release);
+  window.addEventListener('pointercancel', release);
+  car.addEventListener('click', e => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
+  car.addEventListener('dragstart', e => e.preventDefault());
+
+  // trackpad: só o movimento lateral mexe na faixa; o vertical segue para a página
+  let wt = 0;
+  car.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) * 1.1) return;
+    e.preventDefault(); tx = clamp(tx + e.deltaX);
+    clearTimeout(wt); wt = setTimeout(() => goStop(nearest(tx)), 170);
+  }, { passive: false });
+
+  car.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { step(1); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); }
+    else if (e.key === 'Home') { goStop(0); e.preventDefault(); }
+    else if (e.key === 'End') { goStop(stops.length - 1); e.preventDefault(); }
+  });
+  ui.prev.addEventListener('click', () => step(-1));
+  ui.next.addEventListener('click', () => step(1));
+
+  // trilho: clicar ou arrastar leva a faixa até ali
+  const railTo = e => { const r = ui.rail.getBoundingClientRect(); tx = clamp(((e.clientX - r.left) / r.width - .02) / .96 * max); };
+  ui.rail.addEventListener('pointerdown', e => {
+    ui.rail.setPointerCapture(e.pointerId); railTo(e);
+    const mv = ev => railTo(ev);
+    const up = () => { ui.rail.removeEventListener('pointermove', mv); goStop(nearest(tx)); };
+    ui.rail.addEventListener('pointermove', mv); ui.rail.addEventListener('pointerup', up, { once: true });
+  });
+
+  // cursor "arraste" (só com mouse); vira "abrir" em cima de link
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !RM) {
+    car.classList.add('drag-ok');
+    const lab = ui.cur.querySelector('span');
+    let mx = 0, my = 0, cx = 0, cy = 0, inC = false;
+    car.addEventListener('pointerenter', e => { inC = true; cx = mx = e.clientX; cy = my = e.clientY; ui.cur.classList.add('on'); });
+    car.addEventListener('pointerleave', () => { inC = false; ui.cur.classList.remove('on', 'down'); });
+    car.addEventListener('pointermove', e => {
+      mx = e.clientX; my = e.clientY;
+      const link = !!e.target.closest('a') && !(dragging && moved > 6);
+      if (link !== ui.cur.classList.contains('link')) { ui.cur.classList.toggle('link', link); lab.textContent = link ? 'Abrir' : 'Arraste'; }
+    });
+    gsap.ticker.add((t, dms) => { if (!inC) return; const k = ease(.3, Math.min(6, (dms || 16.7) / 16.7)); cx += (mx - cx) * k; cy += (my - cy) * k; ui.cur.style.translate = `${cx.toFixed(1)}px ${cy.toFixed(1)}px`; });
+  }
+
+  function filtrar(f, anim) {
+    tabs.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
+    cards.forEach(c => { c.hidden = !has(c, f); });
+    x = tx = 0; measure();
+    if (anim && !RM) gsap.fromTo(vis.slice(0, 4), { x: 70, opacity: 0 }, { x: 0, opacity: 1, duration: .6, stagger: .06, ease: 'power3.out', clearProps: 'transform,opacity' });
+    ScrollTrigger.refresh();
+  }
   tabs.forEach(b => {
-    const f = b.dataset.f;
-    b.querySelector('i').textContent = cards.filter(c => has(c, f)).length;
+    b.querySelector('i').textContent = cards.filter(c => has(c, b.dataset.f)).length;
     b.addEventListener('click', () => {
-      tabs.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-      const show = [];
-      cards.forEach(c => { const on = has(c, f); c.hidden = !on; if (on) show.push(c); });
-      if (!RM) gsap.fromTo(show, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .5, stagger: .04, ease: 'power2.out', clearProps: 'transform' });
-      ScrollTrigger.refresh();
-      talk('dev', 'Dev · ' + show.length + ' em ' + b.firstChild.textContent.trim().toLowerCase());
+      filtrar(b.dataset.f, true);
+      talk('dev', 'Dev · ' + vis.length + ' em ' + b.firstChild.textContent.trim().toLowerCase());
     });
   });
+  filtrar('principais', false);
+  let rz = 0;
+  addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(measure, 120); });
+  addEventListener('load', measure);
+  if (document.fonts) document.fonts.ready.then(measure);
+  if (!RM) ScrollTrigger.create({ trigger: car, start: 'top 88%', once: true,
+    onEnter: () => gsap.fromTo(vis.slice(0, 4), { x: 120, opacity: 0 }, { x: 0, opacity: 1, duration: .9, stagger: .08, ease: 'power3.out', clearProps: 'transform,opacity' }) });
+  }
 
   /* ---------- conversa de exemplo do Nexus ---------- */
   const chat = $('.chat-body');

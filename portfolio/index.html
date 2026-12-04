@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/hero.webp?v=5" media="(min-aspect-ratio: 9/10)">
 <link rel="preload" as="image" href="img/hero-m.webp?v=5" media="(max-aspect-ratio: 9/10)">
-<link rel="stylesheet" href="css/style.css?v=22">
+<link rel="stylesheet" href="css/style.css?v=24">
 </head>
 <body class="intro">
 
@@ -120,18 +120,20 @@
       <h2 data-agent="dev" data-say="Dev · 19 projetos no ar">Trabalho que<br>roda sozinho<b>.</b></h2>
     </div>
     <div class="tabs" role="toolbar" aria-label="Filtrar projetos">
-      <button type="button" aria-pressed="true" data-f="todos">Todos <i></i></button>
+      <button type="button" aria-pressed="true" data-f="principais">Principais <i></i></button>
       <button type="button" aria-pressed="false" data-f="agentes">Agentes <i></i></button>
       <button type="button" aria-pressed="false" data-f="producao">Em produção <i></i></button>
       <button type="button" aria-pressed="false" data-f="automacao">Automação <i></i></button>
       <button type="button" aria-pressed="false" data-f="produtos">Produtos <i></i></button>
       <button type="button" aria-pressed="false" data-f="sites">Sites <i></i></button>
+      <button type="button" aria-pressed="false" data-f="todos">Todos <i></i></button>
     </div>
   </div>
 
+  <div class="car" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Projetos: arraste para os lados ou use as setas">
   <div class="grid">
 
-    <article class="card big" data-tags="agentes producao">
+    <article class="card big" data-tags="agentes producao principais">
       <div class="c-media chat" aria-hidden="true">
         <div class="chat-top"><i></i><div><b>Clara</b><span>consultora virtual · online</span></div></div>
         <div class="chat-body"></div>
@@ -146,7 +148,7 @@
       </div>
     </article>
 
-    <article class="card tall" data-tags="agentes produtos">
+    <article class="card tall" data-tags="agentes produtos principais">
       <div class="c-media vid">
         <video src="video/orbion.mp4" poster="img/orbion.webp" muted loop playsinline preload="none" aria-label="Orbion.ai: o time de agentes montando uma tela de login"></video>
       </div>
@@ -160,7 +162,7 @@
       </div>
     </article>
 
-    <article class="card wide" data-tags="producao">
+    <article class="card wide" data-tags="producao principais">
       <div class="c-media sql" aria-hidden="true">
         <p class="q"><i>pergunta</i>Quantos carros cada loja vendeu em novembro?</p>
         <pre><i>sql · só leitura</i><code><em>SELECT</em> loja, <em>COUNT</em>(*) <em>AS</em> vendas
@@ -179,7 +181,7 @@
       </div>
     </article>
 
-    <article class="card" data-tags="producao agentes">
+    <article class="card" data-tags="producao agentes principais">
       <div class="c-body">
         <p class="c-meta"><span>04</span>Avaliação contínua</p>
         <h3>Supervisor</h3>
@@ -239,7 +241,7 @@
       </div>
     </article>
 
-    <article class="card" data-tags="produtos agentes">
+    <article class="card" data-tags="produtos agentes principais">
       <div class="c-body">
         <p class="c-meta"><span>10</span>Plataforma · 313 testes</p>
         <h3>Riese AI</h3>
@@ -249,31 +251,10 @@
       </div>
     </article>
 
-    <article class="card" data-tags="sites produtos">
-      <div class="c-body">
-        <p class="c-meta"><span>11</span>Minha empresa</p>
-        <h3>Riese IT</h3>
-        <p class="c-sub">Processos e automações com IA</p>
-        <p>Onde eu levo agentes, automações e sites para outras empresas.</p>
-        <a class="c-link" href="https://rieseit.com.br" target="_blank" rel="noopener">rieseit.com.br</a>
-      </div>
-    </article>
-
-    <article class="card" data-tags="sites">
-      <div class="c-body">
-        <p class="c-meta"><span>12</span>Demonstrações</p>
-        <h3>Lancheria e Barbearia</h3>
-        <p class="c-sub">Sites de negócio local</p>
-        <p>Cardápio e agenda com pedido direto no WhatsApp, feitos para mostrar o padrão antes de vender.</p>
-        <a class="c-link" href="https://dev-lucccaslp.github.io/riese-demos/lancheria/" target="_blank" rel="noopener">Lancheria</a>
-        <a class="c-link" href="https://dev-lucccaslp.github.io/riese-demos/barbearia/" target="_blank" rel="noopener">Barbearia</a>
-      </div>
-    </article>
-
     <article class="card wide pic" data-tags="sites">
       <a class="c-media" href="https://dev-lucccaslp.github.io/riese-demos/acai/" target="_blank" rel="noopener"><img src="img/acai.webp?v=1" alt="Site da Orla Açaí: copo de açaí cheio com a palavra AÇAÍ atrás" loading="lazy" width="1200" height="630"></a>
       <div class="c-body">
-        <p class="c-meta"><span>13</span>Site de demonstração</p>
+        <p class="c-meta"><span>11</span>Site de demonstração</p>
         <h3>Orla Açaí</h3>
         <p class="c-sub">Açaiteria na Orla do Guaíba</p>
         <p>O copo enche com o scroll e a palavra fica atrás dele. Carrossel de sabores com fotos reais e um montador de pedido que sai pronto no WhatsApp. Fotos e vídeo gerados por IA, recortes sem halo feitos em código.</p>
@@ -285,7 +266,7 @@
     <article class="card half pic" data-tags="sites">
       <a class="c-media" href="https://dev-lucccaslp.github.io/riese-demos/restaurante/" target="_blank" rel="noopener"><img src="img/brasa-lenta.webp?v=1" alt="Site da Brasa Lenta: picanha selada na grelha com a palavra BRASA atrás" loading="lazy" width="1200" height="630"></a>
       <div class="c-body">
-        <p class="c-meta"><span>14</span>Parrilla</p>
+        <p class="c-meta"><span>12</span>Parrilla</p>
         <h3>Brasa Lenta</h3>
         <p>A picanha sela na brasa com o scroll. Cortes em faixa horizontal, carta impressa e reserva de mesa que sai pronta no WhatsApp.</p>
         <a class="c-link" href="https://dev-lucccaslp.github.io/riese-demos/restaurante/" target="_blank" rel="noopener">Abrir o site</a>
@@ -295,7 +276,7 @@
     <article class="card half pic" data-tags="sites">
       <a class="c-media" href="https://dev-lucccaslp.github.io/riese-demos/loja/" target="_blank" rel="noopener"><img src="img/solado.webp?v=1" alt="Site da Solado: tênis branco montado sobre fundo verde-musgo" loading="lazy" width="1200" height="630"></a>
       <div class="c-body">
-        <p class="c-meta"><span>15</span>Loja de calçados</p>
+        <p class="c-meta"><span>13</span>Loja de calçados</p>
         <h3>Solado</h3>
         <p>O tênis se monta peça por peça no scroll. Lookbook com cores e números esgotados, e um guia que converte o pé em cm para o número.</p>
         <a class="c-link" href="https://dev-lucccaslp.github.io/riese-demos/loja/" target="_blank" rel="noopener">Abrir o site</a>
@@ -305,7 +286,7 @@
     <article class="card half pic" data-tags="sites">
       <a class="c-media" href="https://dev-lucccaslp.github.io/riese-demos/padaria/" target="_blank" rel="noopener"><img src="img/fermento.webp?v=1" alt="Site da Fermento: pão assado saindo do forno de lastro" loading="lazy" width="1200" height="630"></a>
       <div class="c-body">
-        <p class="c-meta"><span>16</span>Padaria de bairro</p>
+        <p class="c-meta"><span>14</span>Padaria de bairro</p>
         <h3>Fermento</h3>
         <p>A massa vira pão no forno enquanto o relógio da fornada corre. A página mostra o que está saindo agora pela hora do celular.</p>
         <a class="c-link" href="https://dev-lucccaslp.github.io/riese-demos/padaria/" target="_blank" rel="noopener">Abrir o site</a>
@@ -315,17 +296,17 @@
     <article class="card half pic" data-tags="sites">
       <a class="c-media" href="https://dev-lucccaslp.github.io/riese-demos/oficina/" target="_blank" rel="noopener"><img src="img/torque-box.webp?v=1" alt="Site da Torque Box: freio montado com cotas de ficha técnica sobre fundo amarelo" loading="lazy" width="1200" height="630"></a>
       <div class="c-body">
-        <p class="c-meta"><span>17</span>Oficina mecânica</p>
+        <p class="c-meta"><span>15</span>Oficina mecânica</p>
         <h3>Torque Box</h3>
         <p>Pinça e pastilhas encaixam no disco e viram uma ficha técnica com cotas. Checklist por serviço e orçamento rápido para o WhatsApp.</p>
         <a class="c-link" href="https://dev-lucccaslp.github.io/riese-demos/oficina/" target="_blank" rel="noopener">Abrir o site</a>
       </div>
     </article>
 
-    <article class="card half pic" data-tags="sites">
+    <article class="card half pic" data-tags="sites principais">
       <a class="c-media" href="https://dev-lucccaslp.github.io/riese-demos/mustang/" target="_blank" rel="noopener"><img src="img/mustang.webp" alt="Site do Mustang Dark Horse" loading="lazy" width="1200" height="630"></a>
       <div class="c-body">
-        <p class="c-meta"><span>18</span>Site em cenas</p>
+        <p class="c-meta"><span>16</span>Site em cenas</p>
         <h3>Mustang Dark Horse</h3>
         <p>Ignição com o som gravado do motor, pedal que acelera de verdade, quadros que andam com o scroll e o interior do carro.</p>
         <a class="c-link" href="https://dev-lucccaslp.github.io/riese-demos/mustang/" target="_blank" rel="noopener">Abrir o site</a>
@@ -335,14 +316,45 @@
     <article class="card half pic" data-tags="sites">
       <a class="c-media" href="https://dev-lucccaslp.github.io/riese-demos/axyz-lab/" target="_blank" rel="noopener"><img src="img/axyz-lab.webp" alt="Site da AXYZ Lab" loading="lazy" width="1200" height="630"></a>
       <div class="c-body">
-        <p class="c-meta"><span>19</span>Impressão 3D</p>
+        <p class="c-meta"><span>17</span>Impressão 3D</p>
         <h3>AXYZ Lab</h3>
         <p>Peças que se montam no scroll, com fotos e vídeos de estúdio gerados por IA a partir de uma direção de arte.</p>
         <a class="c-link" href="https://dev-lucccaslp.github.io/riese-demos/axyz-lab/" target="_blank" rel="noopener">Abrir o site</a>
       </div>
     </article>
 
+    <article class="card" data-tags="sites produtos">
+      <div class="c-body">
+        <p class="c-meta"><span>18</span>Minha empresa</p>
+        <h3>Riese IT</h3>
+        <p class="c-sub">Processos e automações com IA</p>
+        <p>Onde eu levo agentes, automações e sites para outras empresas.</p>
+        <a class="c-link" href="https://rieseit.com.br" target="_blank" rel="noopener">rieseit.com.br</a>
+      </div>
+    </article>
+
+    <article class="card" data-tags="sites">
+      <div class="c-body">
+        <p class="c-meta"><span>19</span>Demonstrações</p>
+        <h3>Lancheria e Barbearia</h3>
+        <p class="c-sub">Sites de negócio local</p>
+        <p>Cardápio e agenda com pedido direto no WhatsApp, feitos para mostrar o padrão antes de vender.</p>
+        <a class="c-link" href="https://dev-lucccaslp.github.io/riese-demos/lancheria/" target="_blank" rel="noopener">Lancheria</a>
+        <a class="c-link" href="https://dev-lucccaslp.github.io/riese-demos/barbearia/" target="_blank" rel="noopener">Barbearia</a>
+      </div>
+    </article>
+
   </div>
+  </div>
+  <div class="car-ui">
+    <p class="car-count" aria-live="polite"><b>01</b><span>/ 06</span><em>Nexus</em></p>
+    <div class="car-rail" aria-hidden="true"><div class="car-ticks"></div><i class="car-win"></i></div>
+    <div class="car-nav">
+      <button type="button" class="car-prev" aria-label="Projeto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="car-next" aria-label="Próximo projeto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <div class="car-cursor" aria-hidden="true"><span>Arraste</span></div>
 </section>
 
 <section class="sec flow" id="fluxo">
@@ -440,6 +452,6 @@
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
 <script src="js/lenis.min.js"></script>
-<script src="js/main.js?v=22"></script>
+<script src="js/main.js?v=25"></script>
 </body>
 </html>

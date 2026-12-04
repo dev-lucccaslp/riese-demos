@@ -169,7 +169,7 @@ body:not(.intro) .wf,body:not(.intro) .scan,body:not(.intro) .approve,body:not(.
 .sk-list li:hover p{color:var(--soft)}
 
 .sec-head.row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;max-width:620px;justify-content:flex-end;padding-bottom:1.6em}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;max-width:880px;justify-content:flex-end;padding-bottom:1.6em}
 .tabs button{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);background:none;border:0;box-shadow:inset 0 0 0 1px var(--line2);border-radius:999px;padding:9px 13px;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
 .tabs button i{font-style:normal;color:var(--dim);margin-left:4px}
 .tabs button:hover{box-shadow:inset 0 0 0 1px var(--ink);color:var(--ink)}
@@ -376,3 +376,62 @@ body:not(.intro) .wf,body:not(.intro) .scan,body:not(.intro) .approve,body:not(.
 .foot .soc.sm:hover{box-shadow:none}
 .ct-row .soc{width:56px;height:56px}
 .ct-row .soc svg{width:22px;height:22px}
+
+/* ---------- projetos: carrossel que anda para os lados ----------
+   A faixa começa no alinhamento da página e vaza até a borda direita da tela.
+   Arrastar (mouse ou dedo), rolagem lateral do trackpad, setas e teclado; a rolagem vertical segue livre. */
+.car{position:relative;margin:34px calc(var(--pad)*-1) 0;padding:0 var(--pad);overflow:hidden;touch-action:pan-y;outline:none}
+.car:focus-visible{box-shadow:inset 0 0 0 2px var(--acc)}
+.car .grid{position:relative;display:flex;align-items:stretch;gap:16px;margin:0;width:max-content;transform-origin:50% 100%;will-change:transform}
+.car .card{flex:0 0 auto;width:380px;position:relative;opacity:var(--vis,1);-webkit-user-select:none;user-select:none}
+.car .card img,.car .card video{-webkit-user-drag:none}
+.car .card.big,.car .card.tall,.car .card.wide{width:880px;flex-direction:row}
+.car .card.big>.c-media,.car .card.tall>.c-media,.car .card.wide>.c-media{flex:0 0 50%}
+.car .card.big .chat{height:auto;min-height:420px}
+.car .card.tall .c-media.vid video{height:100%;aspect-ratio:auto}
+.car .card.half,.car .card.wide.pic{width:580px}
+.car .card.wide.pic{flex-direction:column}
+.car .card.wide.pic>.c-media{flex:none}
+.car .c-media img{transform:translate3d(var(--px,0px),0,0) scale(1.12);transition:none}
+.car .card.pic:hover .c-media img{transform:translate3d(var(--px,0px),0,0) scale(1.12)}
+.car.grab .card{cursor:grabbing}
+/* card só de texto: o número do projeto vira marca d'água vazada embaixo */
+.car .card.plain::after{content:attr(data-n);position:absolute;right:-4px;bottom:-.24em;font-size:230px;font-weight:800;font-stretch:66%;line-height:1;color:transparent;-webkit-text-stroke:1px var(--line2);pointer-events:none}
+.car .card.plain .c-body{position:relative;z-index:1}
+
+.car-ui{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:30px;margin-top:26px}
+.car-count{display:flex;align-items:baseline;gap:8px;margin:0;min-width:250px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.car-count b{font-family:var(--sans);font-size:44px;font-weight:800;font-stretch:66%;letter-spacing:0;line-height:1;color:var(--ink)}
+.car-count em{font-style:normal;color:var(--soft);margin-left:10px;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.car-rail{position:relative;height:36px;cursor:pointer;touch-action:none}
+.car-rail::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line2)}
+.car-ticks{position:absolute;inset:0}
+.car-ticks b{position:absolute;top:50%;width:1px;height:12px;margin-top:-6px;background:var(--line2);transition:height .3s,margin .3s,background .3s}
+.car-ticks b.on{height:22px;margin-top:-11px;background:var(--ink)}
+.car-win{position:absolute;top:50%;left:0;width:20%;height:3px;margin-top:-1px;border-radius:2px;background:var(--acc)}
+.car-nav{display:flex;gap:8px}
+.car-nav button{display:grid;place-items:center;width:50px;height:50px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2);cursor:pointer;transition:background .2s,color .2s,box-shadow .2s,opacity .2s}
+.car-nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.car-nav button:hover:not(:disabled){background:var(--ink);color:#121418;box-shadow:none}
+.car-nav button:disabled{opacity:.28;cursor:default}
+/* cursor de arrastar (só com mouse) */
+.car-cursor{position:fixed;left:0;top:0;z-index:60;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:var(--acc);color:#16070a;display:grid;place-items:center;pointer-events:none;transform:scale(0);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.car-cursor span{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+.car-cursor span::before{content:"← "}.car-cursor span::after{content:" →"}
+.car-cursor.link span::before{content:""}.car-cursor.link span::after{content:" ↗"}
+.car-cursor.on{transform:scale(1)}.car-cursor.on.down{transform:scale(.8)}
+@media (hover:hover) and (pointer:fine){.car.drag-ok,.car.drag-ok a,.car.drag-ok button{cursor:none}}
+@media (max-width:900px){
+  .car .grid{align-items:flex-start}
+  .car .card,.car .card.half,.car .card.wide.pic,.car .card.big,.car .card.tall,.car .card.wide{width:min(80vw,460px)}
+  .car .card.big,.car .card.tall,.car .card.wide{flex-direction:column}
+  .car .grid{gap:12px}
+  .car .card.big>.c-media,.car .card.tall>.c-media,.car .card.wide>.c-media{flex:none}
+  .car .card.big .chat{height:330px;min-height:0}
+  .car .card.tall .c-media.vid video{height:auto;aspect-ratio:1280/798}
+  .car .card.plain::after{font-size:170px}
+  .car-ui{grid-template-columns:minmax(0,1fr) auto;gap:14px 16px;margin-top:20px}
+  .car-rail{grid-column:1/-1;order:3}
+  .car-count{min-width:0}
+  .car-count b{font-size:36px}
+}
