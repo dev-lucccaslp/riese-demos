@@ -1,0 +1,27 @@
+*{box-sizing:border-box}body{margin:0}button{font:inherit}
+/* Riese Agents product identity */
+:root{--ra-paper:#eef1f8;--ra-ink:#171d2b;--ra-muted:#515f77;--ra-cobalt:#264387;--ra-line:#cdd5e5;--ra-white:#f7f9ff}
+.ra-access,.ra-shell{font-family:Geist,system-ui,sans-serif;color:var(--ra-ink);background:var(--ra-paper);min-height:100dvh}
+.ra-access{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+.ra-access-side{display:grid;grid-template-rows:auto 1fr auto;padding:clamp(18px,4vw,55px);min-height:100dvh}
+.ra-mark{align-self:start;color:var(--ra-ink);text-decoration:none;font-size:1.42rem;font-weight:770;letter-spacing:-.055em}
+.ra-mark span{font-weight:520}.ra-mark:focus-visible,.ra-back:focus-visible,.ra-providers button:focus-visible,.ra-exit:focus-visible{outline:2px solid var(--ra-cobalt);outline-offset:4px}
+.ra-entry{width:min(100%,430px);align-self:center;justify-self:center;padding:30px 0}
+.ra-entry h1,.ra-workspace h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.02;letter-spacing:-.065em;font-weight:720;margin:0}
+.ra-entry p,.ra-workspace p{color:var(--ra-muted);font-size:1rem;line-height:1.6;max-width:46ch;margin:14px 0}
+.ra-providers{display:grid;gap:8px;margin-top:23px}
+.ra-providers button{appearance:none;display:grid;grid-template-columns:23px minmax(0,1fr) auto;align-items:center;gap:10px;text-align:left;min-height:52px;padding:9px 13px;color:var(--ra-ink);background:var(--ra-white);border:1px solid var(--ra-line);font-weight:650;border-radius:6px}
+.ra-providers button:enabled:hover{border-color:var(--ra-cobalt);background:white}.ra-providers button:disabled{opacity:.75;cursor:not-allowed}.ra-providers button small{color:var(--ra-muted);font-size:.68rem}
+.ra-providers svg{width:21px;height:21px}.g-blue{fill:#4285f4}.g-green{fill:#34a853}.g-yellow{fill:#fbbc05}.g-red{fill:#ea4335}
+.ra-availability{font-size:.8rem!important}.ra-error{border-left:2px solid var(--ra-cobalt);padding-left:8px}
+.ra-back,.ra-exit{color:var(--ra-cobalt);font-size:.85rem;text-underline-offset:4px}
+.ra-access-note{min-height:100%;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;padding:clamp(22px,5vw,70px);background:var(--ra-cobalt);color:var(--ra-white)}
+.ra-access-note>div:not(.ra-grid){position:relative;z-index:1}.ra-access-note p,.ra-code{font-family:monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.09em}
+.ra-access-note h2{font-size:clamp(2.3rem,4.75vw,4.7rem);max-width:13ch;letter-spacing:-.065em;line-height:.98;font-weight:650;margin:12px 0 13px}
+.ra-access-note span{color:#d0dcf5}.ra-grid{position:absolute;inset:5% 0 auto 0;height:64%;display:flex;align-items:center;justify-content:center;gap:6%;opacity:.65;transform:skewY(-13deg)}
+.ra-grid i{height:56%;width:19%;border:1px solid #e3ebff;border-radius:3px;background:linear-gradient(180deg,transparent,#e9efff22);box-shadow:inset 0 0 0 8px #dfeaff1c, 12px 10px 0 #192f6390}
+.ra-grid i:nth-child(2){height:73%;background:#e5edff28}.ra-grid i:nth-child(3){height:39%}
+.ra-head{display:flex;justify-content:space-between;align-items:center;padding:20px clamp(17px,7vw,90px);border-bottom:1px solid var(--ra-line)}
+.ra-exit{border:1px solid var(--ra-line);padding:7px 12px;background:transparent;border-radius:6px;cursor:pointer}
+.ra-workspace{padding:clamp(30px,7vw,95px)}.ra-workspace aside{max-width:47ch;padding:11px 13px;border:1px solid var(--ra-line);font-size:.87rem}
+@media(max-width:730px){.ra-access{grid-template-columns:1fr}.ra-access-side{min-height:76dvh}.ra-access-note{min-height:320px}.ra-grid{inset:0 0 auto auto;width:52%;height:65%}.ra-providers button{gap:7px}.ra-providers button small{font-size:.64rem}}
