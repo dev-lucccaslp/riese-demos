@@ -32,7 +32,7 @@
    "marca": "NPX",
    "titulo": "Gerenciamento de combustíveis",
    "resumo": "Monitoramento em tempo real, alarmes e relatórios dos tanques.",
-   "foto": "",
+   "foto": "img/linha-gerenciamento.webp",
    "thumb": "",
    "destaque": "Monitoramento em tempo real, alarmes e relatórios dos tanques."
   },
@@ -41,7 +41,7 @@
    "marca": "NPX",
    "titulo": "Solução ARLA 32",
    "resumo": "Do tanque ao abastecimento de ARLA 32, com projeto executivo.",
-   "foto": "",
+   "foto": "img/linha-arla.webp",
    "thumb": "",
    "destaque": "Do tanque ao abastecimento de ARLA 32, com projeto executivo."
   },
@@ -50,7 +50,7 @@
    "marca": "Sul Filtros",
    "titulo": "Filtragem de combustível",
    "resumo": "Filtros para manter a qualidade do combustível até o bico.",
-   "foto": "",
+   "foto": "img/linha-filtros.webp",
    "thumb": "",
    "destaque": "Filtros para manter a qualidade do combustível até o bico."
   },
@@ -59,8 +59,8 @@
    "marca": "Group WMP",
    "titulo": "Equipamentos de pista e oficina",
    "resumo": "Aferição, unidades de abastecimento, calibrador, medidores e recarga elétrica.",
-   "foto": "",
-   "thumb": "img/thumb-abastecimento.webp",
+   "foto": "img/linha-equipamentos.webp",
+   "thumb": "",
    "destaque": "Do aferidor ao wallbox: equipamentos de pista e de oficina."
   },
   {
@@ -77,7 +77,7 @@
    "marca": "Lepam e Kärcher",
    "titulo": "Lavagem e limpeza",
    "resumo": "Pórticos de lavagem, aspiradores, lavadoras e lavadoras de piso.",
-   "foto": "",
+   "foto": "img/linha-lavagem.webp",
    "thumb": "",
    "destaque": "Pórticos touchless Lepam e linha profissional Kärcher."
   }
