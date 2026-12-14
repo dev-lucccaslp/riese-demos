@@ -1,0 +1,635 @@
+{
+ "linhas": [
+  {
+   "id": "tanques",
+   "marca": "Petroaço São João",
+   "titulo": "Tanques de combustível",
+   "resumo": "Armazenamento subterrâneo e aéreo para postos, frotas e indústrias.",
+   "foto": "img/linha-tanques.webp",
+   "thumb": "img/thumb-tanques.webp",
+   "destaque": "Tanques jaquetados de 10.000 a 60.000 litros."
+  },
+  {
+   "id": "bombas",
+   "marca": "Wayne",
+   "titulo": "Bombas de abastecimento",
+   "resumo": "Linhas Helix e 3G, bombas de ARLA e locação sob consulta.",
+   "foto": "img/linha-abastecimento.webp",
+   "thumb": "",
+   "destaque": "Linha Helix e linha 3G, com bombas de ARLA 32. Locação de bombas sob consulta."
+  },
+  {
+   "id": "automacao",
+   "marca": "Solutions / ProGauge",
+   "titulo": "Automação e medição",
+   "resumo": "Consoles, sondas e sensores para medir estoque e detectar vazamento.",
+   "foto": "img/linha-automacao.webp",
+   "thumb": "img/thumb-automacao.webp",
+   "destaque": "Maglink LX4: até 16 sondas e 32 sensores no mesmo console."
+  },
+  {
+   "id": "gerenciamento",
+   "marca": "NPX",
+   "titulo": "Gerenciamento de combustíveis",
+   "resumo": "Monitoramento em tempo real, alarmes e relatórios dos tanques.",
+   "foto": "",
+   "thumb": "",
+   "destaque": "Monitoramento em tempo real, alarmes e relatórios dos tanques."
+  },
+  {
+   "id": "arla",
+   "marca": "NPX",
+   "titulo": "Solução ARLA 32",
+   "resumo": "Do tanque ao abastecimento de ARLA 32, com projeto executivo.",
+   "foto": "",
+   "thumb": "",
+   "destaque": "Do tanque ao abastecimento de ARLA 32, com projeto executivo."
+  },
+  {
+   "id": "filtros",
+   "marca": "Sul Filtros",
+   "titulo": "Filtragem de combustível",
+   "resumo": "Filtros para manter a qualidade do combustível até o bico.",
+   "foto": "",
+   "thumb": "",
+   "destaque": "Filtros para manter a qualidade do combustível até o bico."
+  },
+  {
+   "id": "equipamentos",
+   "marca": "Group WMP",
+   "titulo": "Equipamentos de pista e oficina",
+   "resumo": "Aferição, unidades de abastecimento, calibrador, medidores e recarga elétrica.",
+   "foto": "",
+   "thumb": "img/thumb-abastecimento.webp",
+   "destaque": "Do aferidor ao wallbox: equipamentos de pista e de oficina."
+  },
+  {
+   "id": "demarcacao",
+   "marca": "Tope Urbano",
+   "titulo": "Demarcação instantânea",
+   "resumo": "Kits autoinstaláveis que substituem a pintura de piso.",
+   "foto": "img/linha-demarcacao.webp",
+   "thumb": "img/thumb-demarcacao.webp",
+   "destaque": "Kits autoinstaláveis com gabarito 1:1 e guia passo a passo."
+  },
+  {
+   "id": "lavagem",
+   "marca": "Lepam e Kärcher",
+   "titulo": "Lavagem e limpeza",
+   "resumo": "Pórticos de lavagem, aspiradores, lavadoras e lavadoras de piso.",
+   "foto": "",
+   "thumb": "",
+   "destaque": "Pórticos touchless Lepam e linha profissional Kärcher."
+  }
+ ],
+ "produtos": [
+  {
+   "cod": "",
+   "linha": "tanques",
+   "nome": "Tanque jaquetado",
+   "spec": "Parede dupla em aço carbono e fibra de vidro, com espaço para monitoramento eletrônico de vazamentos. De 10.000 a 60.000 litros, pleno ou compartimentado (bi, tri e quadripartido).",
+   "marca": "Petroaço São João",
+   "id": "TQ-01",
+   "foto": "img/p/TQ-01.webp",
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "tanques",
+   "nome": "Tanque aéreo",
+   "spec": "Armazenamento acima do solo.",
+   "marca": "Petroaço São João",
+   "id": "TQ-02",
+   "foto": "img/p/TQ-02.webp",
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "tanques",
+   "nome": "Linha SASC",
+   "spec": "Componentes do Sistema de Armazenamento Subterrâneo de Combustíveis.",
+   "marca": "Petroaço São João",
+   "id": "TQ-03",
+   "foto": "img/p/TQ-03.webp",
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "bombas",
+   "nome": "Helix H1000",
+   "spec": "Simples, dual ou dupla · vazões de 40 e 120 L/min",
+   "marca": "Wayne",
+   "id": "BB-01",
+   "foto": "img/p/BB-01.webp",
+   "cmp": {
+    "Configuração": "Simples, dual ou dupla",
+    "Abastecimentos simultâneos": "—",
+    "Vazão": "40 / 120 L/min"
+   },
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "bombas",
+   "nome": "Helix H2000",
+   "spec": "Dual ou quádrupla · 2 ou 4 abastecimentos simultâneos · 40 e 120 L/min",
+   "marca": "Wayne",
+   "id": "BB-02",
+   "foto": "img/p/BB-02.webp",
+   "cmp": {
+    "Configuração": "Dual ou quádrupla",
+    "Abastecimentos simultâneos": "2 ou 4",
+    "Vazão": "40 / 120 L/min"
+   },
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "bombas",
+   "nome": "Helix H4000",
+   "spec": "Dual ou quádrupla · 2 ou 4 abastecimentos simultâneos · 40 e 70 L/min",
+   "marca": "Wayne",
+   "id": "BB-03",
+   "foto": "img/p/BB-03.webp",
+   "cmp": {
+    "Configuração": "Dual ou quádrupla",
+    "Abastecimentos simultâneos": "2 ou 4",
+    "Vazão": "40 / 70 L/min"
+   },
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "bombas",
+   "nome": "Helix H5000",
+   "spec": "Quádrupla, sêxtupla ou óctupla · 2 ou 4 abastecimentos simultâneos · 40 e 70 L/min",
+   "marca": "Wayne",
+   "id": "BB-04",
+   "foto": "img/p/BB-04.webp",
+   "cmp": {
+    "Configuração": "Quádrupla, sêxtupla ou óctupla",
+    "Abastecimentos simultâneos": "2 ou 4",
+    "Vazão": "40 / 70 L/min"
+   },
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "bombas",
+   "nome": "Helix H6000",
+   "spec": "Quádrupla a déctupla · 2 ou 4 abastecimentos simultâneos · 40 e 130 L/min · segundo o fabricante, a única bomba do mercado com 5 produtos.",
+   "marca": "Wayne",
+   "id": "BB-05",
+   "foto": "img/p/BB-05.webp",
+   "cmp": {
+    "Configuração": "Quádrupla a déctupla",
+    "Abastecimentos simultâneos": "2 ou 4",
+    "Vazão": "40 / 130 L/min"
+   },
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "bombas",
+   "nome": "3G Global Century",
+   "spec": "Simples, dual, dupla ou quádrupla · 2 ou 4 abastecimentos simultâneos · 40 e 120 L/min",
+   "marca": "Wayne",
+   "id": "BB-06",
+   "foto": "img/p/BB-06.webp",
+   "cmp": {
+    "Configuração": "Simples, dual, dupla ou quádrupla",
+    "Abastecimentos simultâneos": "2 ou 4",
+    "Vazão": "40 / 120 L/min"
+   },
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "bombas",
+   "nome": "3G Global Vista",
+   "spec": "Quádrupla, sêxtupla ou óctupla · 2 ou 4 abastecimentos simultâneos · 40 e 70 L/min",
+   "marca": "Wayne",
+   "id": "BB-07",
+   "foto": "img/p/BB-07.webp",
+   "cmp": {
+    "Configuração": "Quádrupla, sêxtupla ou óctupla",
+    "Abastecimentos simultâneos": "2 ou 4",
+    "Vazão": "40 / 70 L/min"
+   },
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "bombas",
+   "nome": "ARLA H1000",
+   "spec": "Bomba para ARLA 32",
+   "marca": "Wayne",
+   "id": "BB-08",
+   "foto": "img/p/BB-08.webp",
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "bombas",
+   "nome": "ARLA E123",
+   "spec": "Bomba para ARLA 32",
+   "marca": "Wayne",
+   "id": "BB-09",
+   "foto": "img/p/BB-09.webp",
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "bombas",
+   "nome": "Locação de bombas",
+   "spec": "Sob consulta",
+   "marca": "Wayne",
+   "id": "BB-10",
+   "foto": "img/p/BB-10.webp"
+  },
+  {
+   "cod": "",
+   "linha": "automacao",
+   "nome": "Maglink LX4",
+   "spec": "Até 16 sondas e 32 sensores, 4 saídas de relé, software de reconciliação e envio de e-mail.",
+   "marca": "Solutions / ProGauge",
+   "id": "AU-01",
+   "foto": "img/p/AU-01.webp",
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "automacao",
+   "nome": "Maglink LX Plus",
+   "spec": "Compatível com sondas OPW.",
+   "marca": "Solutions / ProGauge",
+   "id": "AU-02",
+   "foto": "img/p/AU-02.webp",
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "automacao",
+   "nome": "Servidor de automação Synergy",
+   "spec": "",
+   "marca": "Solutions / ProGauge",
+   "id": "AU-03",
+   "foto": "img/p/AU-03.webp",
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "automacao",
+   "nome": "Sondas magnetostritivas",
+   "spec": "RS485, detecção de água, versões com e sem fio.",
+   "marca": "Solutions / ProGauge",
+   "id": "AU-04",
+   "foto": "img/p/AU-04.webp",
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "automacao",
+   "nome": "Sensores de vazamento DFS",
+   "spec": "",
+   "marca": "Solutions / ProGauge",
+   "id": "AU-05",
+   "foto": "img/p/AU-05.webp",
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "gerenciamento",
+   "nome": "Gerenciamento de combustíveis NPX",
+   "spec": "Monitoramento em tempo real, alarmes inteligentes, dashboards, gestão de tanques e relatórios. Compatível com todos os ATG.",
+   "marca": "NPX",
+   "id": "GC-01",
+   "foto": "img/p/GC-01.webp"
+  },
+  {
+   "cod": "",
+   "linha": "arla",
+   "nome": "Painel de controle automático",
+   "spec": "",
+   "marca": "NPX",
+   "id": "AR-01",
+   "foto": "img/p/AR-01.webp",
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "arla",
+   "nome": "Tanque ARLA tripla parede",
+   "spec": "Revestimento em epóxi fenólico.",
+   "marca": "NPX",
+   "id": "AR-02",
+   "foto": "img/p/AR-02.webp",
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "arla",
+   "nome": "Sistema de abastecimento ARLA 32",
+   "spec": "",
+   "marca": "NPX",
+   "id": "AR-03",
+   "foto": "img/p/AR-03.webp",
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "arla",
+   "nome": "Projetos executivos",
+   "spec": "",
+   "marca": "NPX",
+   "id": "AR-04",
+   "foto": "img/p/AR-04.webp"
+  },
+  {
+   "cod": "",
+   "linha": "filtros",
+   "nome": "Filtros para combustíveis",
+   "spec": "",
+   "marca": "Sul Filtros",
+   "id": "FT-01",
+   "foto": "img/p/FT-01.webp",
+   "gen": true
+  },
+  {
+   "cod": "9004",
+   "linha": "equipamentos",
+   "nome": "9004 · Aferidor",
+   "spec": "",
+   "marca": "Group WMP",
+   "id": "EQ-01",
+   "foto": "img/p/EQ-01.webp",
+   "gen": true
+  },
+  {
+   "cod": "9800-ET",
+   "linha": "equipamentos",
+   "nome": "9800-ET · Unidade de abastecimento",
+   "spec": "",
+   "marca": "Group WMP",
+   "id": "EQ-02",
+   "foto": "img/p/EQ-02.webp",
+   "gen": true
+  },
+  {
+   "cod": "9026-G7",
+   "linha": "equipamentos",
+   "nome": "9026-G7 · Unidade de abastecimento",
+   "spec": "",
+   "marca": "Group WMP",
+   "id": "EQ-03",
+   "foto": "img/p/EQ-03.webp",
+   "gen": true
+  },
+  {
+   "cod": "0159",
+   "linha": "equipamentos",
+   "nome": "0159 · Calibrador de ar eletrônico",
+   "spec": "Até 175 lbs.",
+   "marca": "Group WMP",
+   "id": "EQ-04",
+   "foto": "img/p/EQ-04.webp",
+   "gen": true
+  },
+  {
+   "cod": "2120W-UR",
+   "linha": "equipamentos",
+   "nome": "2120W-UR · Medidor digital",
+   "spec": "",
+   "marca": "Group WMP",
+   "id": "EQ-05",
+   "foto": "img/p/EQ-05.webp",
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "equipamentos",
+   "nome": "Adaptadores de energia",
+   "spec": "",
+   "marca": "Group WMP",
+   "id": "EQ-06",
+   "foto": "img/p/EQ-06.webp",
+   "gen": true
+  },
+  {
+   "cod": "2100-CCC04",
+   "linha": "equipamentos",
+   "nome": "2100-CCC04 · Módulo de abastecimento",
+   "spec": "",
+   "marca": "Group WMP",
+   "id": "EQ-07",
+   "foto": "img/p/EQ-07.webp",
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "equipamentos",
+   "nome": "Wallbox",
+   "spec": "Carregador para veículos elétricos.",
+   "marca": "Group WMP",
+   "id": "EQ-08",
+   "foto": "img/p/EQ-08.webp",
+   "gen": true
+  },
+  {
+   "cod": "3017",
+   "linha": "equipamentos",
+   "nome": "3017 · Carretel automático blindado",
+   "spec": "",
+   "marca": "Group WMP",
+   "id": "EQ-09",
+   "foto": "img/p/EQ-09.webp"
+  },
+  {
+   "cod": "",
+   "linha": "equipamentos",
+   "nome": "Carregador elétrico portátil",
+   "spec": "",
+   "marca": "Group WMP",
+   "id": "EQ-10",
+   "foto": "img/p/EQ-10.webp"
+  },
+  {
+   "cod": "",
+   "linha": "equipamentos",
+   "nome": "Elevador pantográfico tesoura",
+   "spec": "Capacidade de 3,5 t.",
+   "marca": "Group WMP",
+   "id": "EQ-11",
+   "foto": "img/p/EQ-11.webp"
+  },
+  {
+   "cod": "",
+   "linha": "demarcacao",
+   "nome": "Pontos demarcadores",
+   "spec": "",
+   "marca": "Tope Urbano",
+   "id": "DM-01",
+   "foto": "img/p/DM-01.webp",
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "demarcacao",
+   "nome": "Placas demarcadoras",
+   "spec": "",
+   "marca": "Tope Urbano",
+   "id": "DM-02",
+   "foto": "img/p/DM-02.webp",
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "demarcacao",
+   "nome": "Topes de estacionamento",
+   "spec": "",
+   "marca": "Tope Urbano",
+   "id": "DM-03",
+   "foto": "img/p/DM-03.webp",
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "demarcacao",
+   "nome": "Lombadas",
+   "spec": "",
+   "marca": "Tope Urbano",
+   "id": "DM-04",
+   "foto": "img/p/DM-04.webp",
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "demarcacao",
+   "nome": "Postes delineadores",
+   "spec": "",
+   "marca": "Tope Urbano",
+   "id": "DM-05",
+   "foto": "img/p/DM-05.webp",
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "demarcacao",
+   "nome": "Kit autoinstalável",
+   "spec": "Produtos, parafusos e buchas, gabaritos em escala 1:1 e guia passo a passo. Para postos, indústrias e galpões, estacionamentos, áreas públicas e logística.",
+   "marca": "Tope Urbano",
+   "id": "DM-06",
+   "foto": "img/p/DM-06.webp",
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "lavagem",
+   "nome": "Lepam CWL-100",
+   "spec": "Pórtico de lavagem touchless",
+   "marca": "Lepam",
+   "id": "LV-01",
+   "foto": "img/p/LV-01.webp",
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "lavagem",
+   "nome": "Lepam CWL-200",
+   "spec": "Pórtico de lavagem touchless",
+   "marca": "Lepam",
+   "id": "LV-02",
+   "foto": "img/p/LV-02.webp",
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "lavagem",
+   "nome": "Lepam CWL-001",
+   "spec": "Lavagem com rolos",
+   "marca": "Lepam",
+   "id": "LV-03",
+   "foto": "img/p/LV-03.webp",
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "lavagem",
+   "nome": "Produtos de lavagem Lepam",
+   "spec": "",
+   "marca": "Lepam",
+   "id": "LV-04",
+   "foto": "img/p/LV-04.webp",
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "lavagem",
+   "nome": "Kärcher NT 3100",
+   "spec": "Aspirador",
+   "marca": "Kärcher",
+   "id": "LV-05",
+   "foto": "img/p/LV-05.webp",
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "lavagem",
+   "nome": "Kärcher WDL 1",
+   "spec": "",
+   "marca": "Kärcher",
+   "id": "LV-06",
+   "foto": "img/p/LV-06.webp",
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "lavagem",
+   "nome": "Kärcher HD 585 Profi",
+   "spec": "Lavadora de alta pressão",
+   "marca": "Kärcher",
+   "id": "LV-07",
+   "foto": "img/p/LV-07.webp",
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "lavagem",
+   "nome": "Kärcher K4",
+   "spec": "Lavadora de alta pressão",
+   "marca": "Kärcher",
+   "id": "LV-08",
+   "foto": "img/p/LV-08.webp",
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "lavagem",
+   "nome": "Kärcher HD 7/16 Maxi",
+   "spec": "Lavadora de alta pressão",
+   "marca": "Kärcher",
+   "id": "LV-09",
+   "foto": "img/p/LV-09.webp"
+  },
+  {
+   "cod": "",
+   "linha": "lavagem",
+   "nome": "Kärcher BR 30/4 C",
+   "spec": "Lavadora de piso",
+   "marca": "Kärcher",
+   "id": "LV-10",
+   "foto": "img/p/LV-10.webp",
+   "gen": true
+  },
+  {
+   "cod": "",
+   "linha": "lavagem",
+   "nome": "Kärcher BD 50/50 C Plus",
+   "spec": "Lavadora de piso",
+   "marca": "Kärcher",
+   "id": "LV-11",
+   "foto": "img/p/LV-11.webp",
+   "gen": true
+  }
+ ]
+}

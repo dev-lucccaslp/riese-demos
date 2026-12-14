@@ -1,0 +1,157 @@
+[
+ {
+  "id": "tanques",
+  "marca": "Petroaço São João",
+  "titulo": "Tanques de combustível",
+  "resumo": "Armazenamento subterrâneo e aéreo para postos, frotas e indústrias.",
+  "foto": "img/linha-tanques.webp",
+  "itens": [
+   {
+    "cod": "PSJ-JAQ",
+    "nome": "Tanque jaquetado",
+    "desc": "Parede dupla em aço carbono e fibra de vidro, com espaço para monitoramento eletrônico de vazamentos. De 10.000 a 60.000 litros, pleno ou compartimentado (bi, tri e quadripartido)."
+   },
+   {
+    "cod": "PSJ-AER",
+    "nome": "Tanque aéreo",
+    "desc": "Armazenamento acima do solo para frotas, obras, agronegócio e indústria."
+   },
+   {
+    "cod": "PSJ-SASC",
+    "nome": "Linha SASC",
+    "desc": "Componentes do Sistema de Armazenamento Subterrâneo de Combustíveis."
+   }
+  ],
+  "thumb": "img/thumb-tanques.webp"
+ },
+ {
+  "id": "automacao",
+  "marca": "ProGauge",
+  "titulo": "Automação e monitoramento de tanques",
+  "resumo": "Medição de estoque e detecção de vazamento em tempo real.",
+  "foto": "img/linha-automacao.webp",
+  "itens": [
+   {
+    "cod": "PG-LX4",
+    "nome": "Maglink LX4",
+    "desc": "Console de automação para até 16 sondas e 32 sensores, com 4 saídas de relé, software de reconciliação e envio de e-mail."
+   },
+   {
+    "cod": "PG-LXP",
+    "nome": "Maglink LX Plus",
+    "desc": "Console de automação da linha Maglink."
+   },
+   {
+    "cod": "PG-SYN",
+    "nome": "Servidor Synergy",
+    "desc": "Servidor para gestão das informações dos tanques."
+   },
+   {
+    "cod": "PG-SND",
+    "nome": "Sondas magnetostritivas",
+    "desc": "Sondas de medição de nível instaladas nos tanques."
+   },
+   {
+    "cod": "PG-SNS",
+    "nome": "Sensores de vazamento",
+    "desc": "Sensores para detecção de vazamento no tanque e nas áreas de contenção."
+   }
+  ],
+  "thumb": "img/thumb-automacao.webp"
+ },
+ {
+  "id": "filtros",
+  "marca": "Sul Filtros",
+  "titulo": "Filtragem de combustível",
+  "resumo": "Filtros para manter a qualidade do combustível entregue ao cliente.",
+  "foto": "img/linha-filtros.webp",
+  "itens": [
+   {
+    "cod": "SF-FIL",
+    "nome": "Filtros Sul Filtros",
+    "desc": "Linha de filtros para combustíveis."
+   }
+  ],
+  "thumb": ""
+ },
+ {
+  "id": "abastecimento",
+  "marca": "Group WMP",
+  "titulo": "Abastecimento e pista",
+  "resumo": "Equipamentos de pista, aferição e recarga elétrica.",
+  "foto": "img/linha-abastecimento.webp",
+  "itens": [
+   {
+    "cod": "WMP-AFE",
+    "nome": "Aferidor",
+    "desc": "Equipamento para aferição de volume."
+   },
+   {
+    "cod": "WMP-UNI",
+    "nome": "Unidades de abastecimento",
+    "desc": "Unidades para abastecimento de combustível."
+   },
+   {
+    "cod": "WMP-MOD",
+    "nome": "Módulo de abastecimento",
+    "desc": "Módulo de abastecimento."
+   },
+   {
+    "cod": "WMP-CAL",
+    "nome": "Calibrador de ar",
+    "desc": "Calibrador de pneus para a pista."
+   },
+   {
+    "cod": "WMP-MED",
+    "nome": "Medidor digital",
+    "desc": "Medidor digital."
+   },
+   {
+    "cod": "WMP-WBX",
+    "nome": "Wallbox",
+    "desc": "Carregador para veículos elétricos."
+   }
+  ],
+  "thumb": "img/thumb-abastecimento.webp"
+ },
+ {
+  "id": "demarcacao",
+  "marca": "Tope Urbano",
+  "titulo": "Demarcação instantânea",
+  "resumo": "Kits autoinstaláveis que substituem a pintura de piso.",
+  "foto": "img/linha-demarcacao.webp",
+  "itens": [
+   {
+    "cod": "TU-KIT",
+    "nome": "Kits de demarcação Tope Urbano",
+    "desc": "Demarcação de piso autoinstalável, sem pintura, para pátios de postos, estacionamentos e indústrias."
+   }
+  ],
+  "thumb": "img/thumb-demarcacao.webp"
+ },
+ {
+  "id": "limpeza",
+  "marca": "Kärcher",
+  "titulo": "Limpeza profissional",
+  "resumo": "Aspiradores, lavadoras e lavadoras de piso para pista, lavagem e conveniência.",
+  "foto": "",
+  "thumb": "",
+  "itens": [
+   {
+    "cod": "KA-ASP",
+    "nome": "Aspiradores NT 3100 e WDL 1",
+    "desc": "Aspiradores profissionais Kärcher."
+   },
+   {
+    "cod": "KA-LAV",
+    "nome": "Lavadoras HD 585, K4 e HD 7/16",
+    "desc": "Lavadoras de alta pressão Kärcher."
+   },
+   {
+    "cod": "KA-PISO",
+    "nome": "Lavadoras de piso BR 30/4 e BD 50/50",
+    "desc": "Equipamentos Kärcher para limpeza de pisos."
+   }
+  ]
+ }
+]
