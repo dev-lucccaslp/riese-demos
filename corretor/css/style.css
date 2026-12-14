@@ -191,3 +191,45 @@ footer{background:var(--ink);color:var(--cream);padding:44px 0 30px}
 .js .card.show .ph,.rec .card .ph{clip-path:inset(0 0 0 0)}
 /* passos de "vender" empilham ao rolar no computador */
 @media (min-width:861px){.steps li{position:sticky;top:110px;background:var(--bg2)}.steps li:nth-child(2){top:130px}.steps li:nth-child(3){top:150px}}
+
+/* ---- ficha do imóvel ---- */
+.card{cursor:pointer}
+.card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.card .ver{align-self:flex-start;border:0;background:none;padding:4px 0 0;cursor:pointer;font:600 13px/1 var(--sans);color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
+.ficha{padding:0;border:0;background:transparent;max-width:min(1080px,100% - 32px);width:100%;max-height:calc(100dvh - 32px);color:var(--ink)}
+.ficha::backdrop{background:#0b1310cc;backdrop-filter:blur(6px)}
+.ficha[open]{animation:fiIn .5s var(--ease)}
+@keyframes fiIn{from{opacity:0;transform:translateY(30px) scale(.98)}}
+.fi-in{position:relative;display:grid;grid-template-columns:1.25fr 1fr;background:var(--cream);border-radius:26px;overflow:hidden;max-height:calc(100dvh - 32px)}
+.fi-foto{position:relative;min-height:420px;background:#cfc6b8}
+.fi-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fi-foto .selo,.fi-foto .cod{position:absolute;top:16px;z-index:1;font:600 12px/1 var(--sans);padding:8px 12px;border-radius:999px}
+.fi-foto .selo{left:16px;background:#14211cd9;color:var(--cream)}.fi-foto .cod{right:16px;background:var(--cream);letter-spacing:.1em}
+.fi-nav{position:absolute;bottom:16px;width:44px;height:44px;border-radius:50%;border:0;background:#fbf8f3e6;font:400 26px/1 var(--sans);cursor:pointer;color:var(--ink)}
+.fi-prev{left:16px}.fi-next{left:68px}
+.fi-body{padding:34px 34px 28px;overflow:auto;display:flex;flex-direction:column;gap:14px}
+.fi-body small{font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.fi-body h3{font-size:clamp(28px,3vw,38px);line-height:1.08}
+.fi-preco{font:400 30px/1 var(--serif)}
+.fi-specs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0}
+.fi-specs div{background:var(--bg);border-radius:14px;padding:12px}
+.fi-specs dt{font-size:12px;color:var(--ink2)}.fi-specs dd{margin:4px 0 0;font:600 18px/1 var(--sans)}
+.fi-desc{color:var(--ink2)}
+.fi-dif{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.fi-dif li{padding:8px 12px;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:600}
+.fi-wa{background:#25d366;color:#fff;margin-top:6px}.fi-wa:hover{background:#1fb956}
+.fi-x{position:absolute;right:14px;top:14px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--cream);font:400 26px/1 var(--sans);cursor:pointer}
+.fi-in .fi-x{right:14px}
+@media (min-width:861px){.fi-x{left:auto}.fi-body{padding-top:40px}.fi-foto .cod{right:16px}.fi-in .fi-x{top:14px;right:14px}}
+@media (max-width:860px){
+ .ficha{max-width:100%;max-height:100dvh;height:100dvh;margin:0}
+ .ficha[open]{animation:fiUp .45s var(--ease)}
+ @keyframes fiUp{from{transform:translateY(40px);opacity:0}}
+ .fi-in{display:block;border-radius:0;height:100dvh;max-height:100dvh;overflow:auto}
+ .fi-foto{min-height:0;aspect-ratio:4/3}
+ .fi-body{overflow:visible;padding:22px 20px 30px}
+ .fi-specs{grid-template-columns:repeat(3,1fr)}
+ .fi-wa{position:sticky;bottom:14px;box-shadow:0 10px 30px #0004}
+ .fi-x{position:fixed;top:14px;right:14px;box-shadow:0 6px 20px #0005}
+ .fi-foto .cod{display:none}
+}

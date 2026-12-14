@@ -9,7 +9,11 @@
   "area": 142,
   "preco": 1890000,
   "foto": "img/imovel-1.webp",
-  "selo": "Vista livre"
+  "selo": "Vista livre",
+  "suites": 1,
+  "banheiros": 3,
+  "descricao": "Sala ampla integrada à sacada, com vista para o verde e luz da tarde. Cozinha com ilha, piso de madeira e ar-condicionado nos quartos. Prédio com portaria 24h.",
+  "diferenciais": "Sacada integrada;Portaria 24h;Ar-condicionado;Piso de madeira"
  },
  {
   "codigo": "AU-102",
@@ -21,7 +25,11 @@
   "area": 228,
   "preco": 2450000,
   "foto": "img/imovel-2.webp",
-  "selo": "Vista"
+  "selo": "Vista",
+  "suites": 2,
+  "banheiros": 4,
+  "descricao": "Cobertura de dois andares com living virado para o pôr do sol. Janelas do piso ao teto, lareira e terraço com churrasqueira no andar de cima.",
+  "diferenciais": "Terraço com churrasqueira;Vista para o pôr do sol;Lareira;3 vagas"
  },
  {
   "codigo": "AU-103",
@@ -33,7 +41,11 @@
   "area": 78,
   "preco": 690000,
   "foto": "img/imovel-3.webp",
-  "selo": "Reformado"
+  "selo": "Reformado",
+  "suites": 0,
+  "banheiros": 1,
+  "descricao": "Reformado por completo: cozinha integrada com bancada em pedra, armários sob medida e iluminação embutida. Perto de mercado, farmácia e linhas de ônibus.",
+  "diferenciais": "Reformado;Cozinha integrada;Armários sob medida"
  },
  {
   "codigo": "AU-104",
@@ -45,7 +57,11 @@
   "area": 196,
   "preco": 1150000,
   "foto": "img/imovel-4.webp",
-  "selo": "Piscina"
+  "selo": "Piscina",
+  "suites": 1,
+  "banheiros": 3,
+  "descricao": "Casa térrea com piscina, deck e jardim iluminado. Sala aberta para a área externa e espaço gourmet coberto. Rua tranquila e arborizada.",
+  "diferenciais": "Piscina;Espaço gourmet;Jardim;Rua tranquila"
  },
  {
   "codigo": "AU-105",
@@ -57,7 +73,11 @@
   "area": 84,
   "preco": 540000,
   "foto": "img/imovel-5.webp",
-  "selo": "Sol da manhã"
+  "selo": "Sol da manhã",
+  "suites": 1,
+  "banheiros": 2,
+  "descricao": "Apartamento de frente, com sol da manhã em todos os ambientes. Suíte com janela ampla e vista da cidade, dependência que serve de escritório.",
+  "diferenciais": "Sol da manhã;Suíte;Dependência/escritório"
  },
  {
   "codigo": "AU-106",
@@ -69,6 +89,10 @@
   "area": 152,
   "preco": 980000,
   "foto": "img/imovel-6.webp",
-  "selo": "Novo"
+  "selo": "Novo",
+  "suites": 1,
+  "banheiros": 2,
+  "descricao": "Sobrado novo, nunca habitado, com jardim na frente e garagem coberta. Acabamento em madeira e porcelanato, pé-direito alto na sala.",
+  "diferenciais": "Nunca habitado;Jardim;Garagem coberta;Pé-direito alto"
  }
 ]

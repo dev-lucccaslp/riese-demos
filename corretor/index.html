@@ -144,6 +144,24 @@
   <div class="legal"><span>Site demonstrativo criado por <a href="https://www.rieseit.com.br" target="_blank" rel="noopener">Riese IT</a>. Aurora Imóveis e Helena Prado são fictícias; imóveis e valores são ilustrativos.</span><span>Imagens geradas por IA.</span></div>
  </div>
 </footer>
+<!-- ficha do imóvel: abre ao tocar no card; link próprio (#AU-101) e o "voltar" do celular fecha -->
+<dialog class="ficha" data-ficha aria-labelledby="fi-t">
+ <div class="fi-in">
+  <button class="fi-x" data-fi-x aria-label="Fechar ficha">×</button>
+  <div class="fi-foto"><img data-fi-img alt=""><span class="selo" data-fi-selo></span><span class="cod" data-fi-cod></span>
+   <button class="fi-nav fi-prev" data-fi-prev aria-label="Imóvel anterior">‹</button><button class="fi-nav fi-next" data-fi-next aria-label="Próximo imóvel">›</button></div>
+  <div class="fi-body">
+   <small data-fi-sub></small>
+   <h3 id="fi-t" data-fi-t></h3>
+   <p class="fi-preco" data-fi-preco></p>
+   <dl class="fi-specs" data-fi-specs></dl>
+   <p class="fi-desc" data-fi-desc></p>
+   <ul class="fi-dif" data-fi-dif></ul>
+   <a class="btn fi-wa" data-fi-wa target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Quero visitar este imóvel</a>
+   <p class="nota">Imóvel e valores ilustrativos desta demonstração.</p>
+  </div>
+ </div>
+</dialog>
 <a class="wa" data-wa href="#contato" aria-label="Falar no WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
 
 <script src="js/seq.js?v=1"></script>

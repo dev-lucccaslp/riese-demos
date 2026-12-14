@@ -39,15 +39,17 @@ async function load(){
 
 const grid=d.querySelector('[data-grid]'),chips=d.querySelector('[data-chips]'),vazio=d.querySelector('[data-vazio]');
 const fB=d.querySelector('[data-f-bairro]'),fT=d.querySelector('[data-f-tipo]'),ctB=d.querySelector('[data-ct-bairro]');
-let ALL=[],tipo='',bairro='';
+let ALL=[],CUR=[],tipo='',bairro='';
+const waImv=i=>wa('Olá! Vi a demonstração do site de corretor (Aurora Imóveis), no imóvel '+i.codigo+' — '+i.titulo+'. Quero um site assim para o meu negócio.');
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');cio.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
-const card=i=>`<article class="card rv in">
+const card=i=>`<article class="card rv in" data-cod="${esc(i.codigo)}">
  <div class="ph"><span class="selo">${esc(i.selo||i.tipo)}</span><span class="cod">${esc(i.codigo)}</span><img src="${esc(i.foto)}" alt="${esc(i.titulo)}" loading="lazy" onerror="this.remove()"></div>
  <div class="card-b"><small>${esc(i.tipo)} · ${esc(i.bairro)}</small><h3>${esc(i.titulo)}</h3>
   <div class="specs"><span><svg><use href="#i-bed"/></svg>${esc(i.quartos)} ${+i.quartos===1?'quarto':'quartos'}</span>${+i.vagas?`<span><svg><use href="#i-car"/></svg>${esc(i.vagas)} ${+i.vagas===1?'vaga':'vagas'}</span>`:''}<span><svg><use href="#i-area"/></svg>${esc(i.area)} m²</span></div>
-  <div class="card-f"><span class="preco">${brl(i.preco)}</span><a class="btn" target="_blank" rel="noopener" href="${wa('Olá! Vi a demonstração do site de corretor (Aurora Imóveis), no imóvel '+i.codigo+' — '+i.titulo+'. Quero um site assim para o meu negócio.')}"><svg aria-hidden="true"><use href="#i-wa"/></svg>Quero visitar</a></div>
+  <div class="card-f"><span class="preco">${brl(i.preco)}</span><a class="btn" target="_blank" rel="noopener" href="${waImv(i)}"><svg aria-hidden="true"><use href="#i-wa"/></svg>Quero visitar</a></div>
+  <button type="button" class="ver" data-ver>Ver ficha completa</button>
  </div></article>`;
-function render(){const L=ALL.filter(i=>(!tipo||i.tipo===tipo)&&(!bairro||i.bairro===bairro));
+function render(){const L=ALL.filter(i=>(!tipo||i.tipo===tipo)&&(!bairro||i.bairro===bairro));CUR=L;
  grid.innerHTML=L.map(card).join('');vazio.hidden=!!L.length;
  [...grid.children].forEach((c,k)=>{c.style.setProperty('--cd',(k%3)*.08+'s');c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')});REC?c.classList.add('show'):cio.observe(c)});
  if(G)ScrollTrigger.refresh()}
@@ -107,5 +109,28 @@ if(G){gsap.registerPlugin(ScrollTrigger);
  gsap.from('.ft-giant',{yPercent:40,opacity:0,ease:'none',scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
  addEventListener('load',()=>ScrollTrigger.refresh())}
 
-setWa();load().then(L=>{ALL=L;setup()});
+
+/* ---------- ficha do imóvel (dialog nativo: Esc fecha, foco preso, link #AU-101 abre direto) ---------- */
+const dlg=d.querySelector('[data-ficha]'),$=k=>dlg.querySelector('[data-fi-'+k+']');let atual=null;
+function fill(i){atual=i;const im=$('img');im.src=i.foto;im.alt=i.titulo;$('selo').textContent=i.selo||i.tipo;$('cod').textContent=i.codigo;
+ $('sub').textContent=i.tipo+' · '+i.bairro;$('t').textContent=i.titulo;$('preco').textContent=brl(i.preco);
+ const sp=[['Quartos',i.quartos],['Suítes',i.suites],['Banheiros',i.banheiros],['Vagas',i.vagas],['Área',i.area+' m²'],['Código',i.codigo]].filter(x=>x[1]!==undefined&&x[1]!=='');
+ $('specs').innerHTML=sp.map(x=>'<div><dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd></div>').join('');
+ $('desc').textContent=i.descricao||'';$('desc').hidden=!i.descricao;
+ const dif=String(i.diferenciais||'').split(';').map(x=>x.trim()).filter(Boolean);$('dif').innerHTML=dif.map(x=>'<li>'+esc(x)+'</li>').join('');
+ $('wa').href=waImv(i);const n=(CUR.length?CUR:ALL).length;$('prev').hidden=$('next').hidden=n<2}
+function abre(cod,push=true){const i=ALL.find(x=>x.codigo===cod);if(!i)return;fill(i);
+ if(!dlg.open){dlg.showModal();lenis&&lenis.stop();h.style.overflow='hidden'}
+ if(push)history.pushState({ficha:cod},'','#'+cod);else history.replaceState({ficha:cod},'','#'+cod)}
+function fecha(){if(dlg.open)dlg.close()}
+dlg.addEventListener('close',()=>{lenis&&lenis.start();h.style.overflow='';if(history.state&&history.state.ficha)history.back()});
+addEventListener('popstate',()=>{if(dlg.open&&!(history.state&&history.state.ficha)){history.replaceState(null,'',location.pathname+location.search);dlg.close()}});
+dlg.addEventListener('click',e=>{if(e.target===dlg)fecha()});
+$('x').addEventListener('click',fecha);
+const passo=k=>{const L=CUR.length?CUR:ALL,j=(L.indexOf(atual)+k+L.length)%L.length;abre(L[j].codigo,false);dlg.querySelector('.fi-body').scrollTop=0;dlg.querySelector('.fi-in').scrollTop=0};
+$('prev').addEventListener('click',()=>passo(-1));$('next').addEventListener('click',()=>passo(1));
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')passo(-1);if(e.key==='ArrowRight')passo(1)});
+grid.addEventListener('click',e=>{if(e.target.closest('.btn'))return;const c=e.target.closest('[data-cod]');if(c)abre(c.dataset.cod)});
+
+setWa();load().then(L=>{ALL=L;setup();const m=location.hash.match(/^#(AU-\d+)$/i);if(m)abre(m[1].toUpperCase(),false)});
 })();
