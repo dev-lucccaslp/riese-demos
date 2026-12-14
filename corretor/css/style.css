@@ -68,6 +68,7 @@ svg{width:1em;height:1em}
 .hero-stats{position:absolute;left:0;right:0;bottom:28px;display:flex;gap:36px;font-size:14px;color:#c9d2cd}
 .hero-stats b{font:400 22px/1 var(--serif);color:var(--gold2);margin-right:6px}
 @media (max-width:860px){
+ .hero-img{object-position:50% 30%}
  .hero-shade{background:linear-gradient(0deg,#14211cf2 0%,#14211cb3 45%,#14211c33 75%)}
  .hero-copy{justify-content:flex-end;padding-bottom:30px;gap:16px}
  .lead{font-size:16px}

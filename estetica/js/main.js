@@ -43,7 +43,9 @@ const heroP=()=>{const r=hero.getBoundingClientRect(),run=hero.offsetHeight-inne
 /* sequência de quadros: só liga se o primeiro quadro existir (seq/H001.webp no computador, seq/h001.webp no celular).
    Sem quadros, o hero fica com a foto (img/hero.webp) ou com a arte em CSS. */
 const SN=72,first=(PORT?'seq/m/':'seq/d/')+'001.webp',probe=new Image();
-probe.onload=()=>{if(!window.Seq)return;Seq({canvas:'#seq',first:PORT?'h':'H',bg:null,blend:true,dprMax:1.5,
+probe.onload=()=>{if(!window.Seq)return;const cvs=d.getElementById('seq');cvs.style.transition='none';cvs.style.opacity=0;
+ /* a capa em alta resolução fica parada no topo; a câmera (quadros) entra quando a pessoa começa a rolar */
+ Seq({canvas:'#seq',after:p=>{cvs.style.opacity=seg(p,.04,.16)},first:PORT?'h':'H',bg:null,blend:true,dprMax:1.5,
  sets:{H:{n:SN,pre:'seq/d/',only:'land'},h:{n:SN,pre:'seq/m/',only:'port',mstep:1}},
  progress:heroP,plan:p=>({layers:[{set:PORT?'h':'H',f:seg(p,0,.85),fit:PORT?'contain':undefined}]})})};
 probe.src=first;
