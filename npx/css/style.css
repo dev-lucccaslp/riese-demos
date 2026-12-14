@@ -442,3 +442,6 @@ footer{color:#fff}footer .logo{color:#fff}
  .btn{min-height:48px}
 }
 @media (max-width:860px){.ficha:not(.cmp) .fi-in>[data-fi-add]{background:#16305e;border-color:#16305e;color:#fff}}
+
+.lista-btn,.lista-btn:hover,.m-bar a,.m-bar a:hover{text-decoration:none!important}
+.ls-vazia .btn{margin-top:18px}

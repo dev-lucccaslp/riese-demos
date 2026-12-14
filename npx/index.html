@@ -27,7 +27,7 @@
  <div class="wrap">
   <a href="#topo" class="logo" aria-label="NPX, início"><b>NPX</b><small>Soluções<br>Sustentáveis</small></a>
   <nav class="nav" aria-label="Principal"><a href="#nucleo">A NPX</a><a href="#linhas">Linhas</a><a href="catalogo.html">Catálogo</a><a href="#marcas">Marcas</a><a href="#orcamento">Orçamento</a></nav>
-  <a class="lista-btn" href="catalogo.html#lista" aria-label="Ver lista de orçamento">Orçamento <b data-lista-n>0</b></a>
+  <button type="button" class="lista-btn" data-lista-open aria-label="Abrir lista de orçamento">Orçamento <b data-lista-n>0</b></button>
   <a class="btn btn-lime hdr-cta" href="#orcamento">Solicitar orçamento</a>
  </div>
 </header>
@@ -167,7 +167,7 @@
 <aside class="lista" data-lista aria-label="Lista de orçamento" aria-hidden="true">
  <div class="ls-top"><h3>Lista de orçamento</h3><button type="button" class="fi-x" data-lista-x aria-label="Fechar">×</button></div>
  <ul class="ls-list" data-ls-list></ul>
- <p class="ls-vazia" data-ls-vazia>Nenhum produto ainda. Toque em "+ Orçamento" nos produtos do catálogo.</p>
+ <div class="ls-vazia" data-ls-vazia><b>Sua lista está vazia</b><p>Escolha os equipamentos no catálogo e toque em "+ Orçamento" para pedir tudo de uma vez.</p><a class="btn btn-lime" href="catalogo.html">Abrir o catálogo</a></div>
  <div class="ls-foot" data-ls-foot>
   <label class="sel"><small>Cidade do projeto</small><input type="text" data-ls-cidade placeholder="Ex.: Porto Alegre/RS"></label>
   <label class="sel"><small>Tipo de projeto</small><select data-ls-tipo><option>Posto novo</option><option>Reforma ou ampliação</option><option>Troca de equipamento</option></select></label>

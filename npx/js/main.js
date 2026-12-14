@@ -54,8 +54,21 @@ fetch('data/catalogo.json').then(r=>r.json()).then(C=>{
  d.querySelector('[data-marcas]').innerHTML=fab.map(m=>{const ls=[...new Set(P.filter(p=>p.marca===m).map(p=>L.find(l=>l.id===p.linha).titulo))];return `<li class="rv"><b>${esc(m)}</b><span>${esc(ls.join(' · '))}</span></li>`}).join('');watch(d.querySelector('[data-marcas]'));
  const it=[...fab,'Do tanque à pista','Um só orçamento'].map(t=>'<span>'+esc(t)+'</span>').join('');d.querySelector('[data-mq]').innerHTML=it+it;
 
- /* o catálogo fica em catalogo.html (js/catalogo.js); aqui só o contador da lista de orçamento */
- try{const LS=JSON.parse(localStorage.getItem('npx-lista')||'{}')||{};const n=Object.values(LS).reduce((a,b)=>a+b,0);const b=d.querySelector('[data-lista-n]');if(b)b.textContent=n}catch(e){}
+ /* lista de orçamento: abre aqui mesmo (mesma lista salva do catálogo) */
+ {const P=C.produtos;let LS={};const ler=()=>{try{LS=JSON.parse(localStorage.getItem('npx-lista')||'{}')||{}}catch(e){LS={}}};ler();
+  const save=()=>{try{localStorage.setItem('npx-lista',JSON.stringify(LS))}catch(e){}};
+  const el=d.querySelector('[data-lista]'),bg=d.querySelector('[data-lista-bg]'),bt=d.querySelector('[data-lista-open]');
+  const draw=()=>{const it=Object.entries(LS).map(([id,qt])=>[P.find(p=>p.id===id),qt]).filter(x=>x[0]&&x[1]>0),n=it.reduce((a,[,q])=>a+q,0);
+   if(bt)bt.querySelector('[data-lista-n]').textContent=n;
+   el.querySelector('[data-ls-list]').innerHTML=it.map(([p,qt])=>`<li><img src="${esc(p.foto)}" alt="" class="${p.gen?'gen':''}" onerror="this.style.visibility='hidden'"><div><b>${esc(p.nome)}</b><small>${esc(p.marca)} · ${p.id}</small><div class="qt"><button type="button" data-q="${p.id}" data-d="-1" aria-label="Menos">−</button><span>${qt}</span><button type="button" data-q="${p.id}" data-d="1" aria-label="Mais">+</button></div></div><button type="button" class="rm" data-rm="${p.id}">remover</button></li>`).join('');
+   el.querySelector('[data-ls-vazia]').hidden=!!n;el.querySelector('[data-ls-foot]').hidden=!n;
+   const cid=el.querySelector('[data-ls-cidade]').value.trim(),tp=el.querySelector('[data-ls-tipo]').value;
+   liga(el.querySelector('[data-ls-send]'),'Olá! Vim pelo site da NPX e quero um orçamento destes produtos:\n'+it.map(([p,qt])=>'• '+qt+'x '+p.nome+' ('+p.marca+', código '+p.id+')').join('\n')+'\nProjeto: '+tp.toLowerCase()+(cid?' em '+cid:'')+'.')};
+  const abreL=v=>{if(v){ler();draw()}el.classList.toggle('on',v);bg.hidden=!v;el.setAttribute('aria-hidden',!v);v?lenis&&lenis.stop():lenis&&lenis.start()};
+  if(bt)bt.addEventListener('click',()=>abreL(true));bg.addEventListener('click',()=>abreL(false));el.querySelector('[data-lista-x]').addEventListener('click',()=>abreL(false));
+  el.addEventListener('click',e=>{const a=e.target.closest('[data-q]'),r=e.target.closest('[data-rm]');if(a){const id=a.dataset.q;LS[id]=Math.max(0,(LS[id]||0)+ +a.dataset.d);if(!LS[id])delete LS[id]}else if(r)delete LS[r.dataset.rm];else return;save();draw()});
+  el.addEventListener('input',draw);el.addEventListener('change',draw);addEventListener('keydown',e=>{if(e.key==='Escape')abreL(false)});
+  draw();if(location.hash==='#lista')abreL(true)}
  /* orçamento */
  const box=d.querySelector('[data-orc-linhas]');box.innerHTML=L.map((l,k)=>`<input type="checkbox" id="ol${k}" value="${esc(l.titulo)}"><label for="ol${k}">${esc(l.titulo)}</label>`).join('');
  const f=d.querySelector('[data-orc]'),send=f.querySelector('[data-orc-send]');

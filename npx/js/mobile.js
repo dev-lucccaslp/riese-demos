@@ -25,10 +25,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape')abre(false)});
 /* barra fixa embaixo */
 const bar=d.createElement('nav');bar.className='m-bar';bar.setAttribute('aria-label','Atalhos');
 bar.innerHTML=(naPagCat?`<a href="index.html">${ic.home}<span>Início</span></a>`:`<a href="catalogo.html">${ic.cat}<span>Catálogo</span></a>`)+
- `<a href="catalogo.html#lista" data-mb-lista>${ic.lista}<span>Orçamento</span><b data-mb-n>0</b></a>`+
+ `<a href="#lista" data-mb-lista>${ic.lista}<span>Orçamento</span><b data-mb-n>0</b></a>`+
  `<a class="mb-wa" href="${wa('Olá! Vim pelo site da NPX e quero falar sobre um projeto.')}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>`;
 d.body.appendChild(bar);
 const cnt=()=>{const v=n(),b=bar.querySelector('[data-mb-n]');b.textContent=v;b.hidden=!v};cnt();
 addEventListener('storage',cnt);setInterval(cnt,800);
-if(naPagCat)bar.querySelector('[data-mb-lista]').addEventListener('click',e=>{const o=d.querySelector('[data-lista-open]');if(o){e.preventDefault();o.click()}});
+bar.querySelector('[data-mb-lista]').addEventListener('click',e=>{const o=d.querySelector('[data-lista-open]');if(o){e.preventDefault();o.click()}});
 })();
