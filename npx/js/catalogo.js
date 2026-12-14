@@ -8,7 +8,7 @@ const WA_NPX='5551993931010';
 const toast=d.querySelector('[data-toast]');
 const aviso=t=>{toast.textContent=t;toast.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>toast.classList.remove('on'),1800)};
 const liga=(a,txt)=>{a.href='https://wa.me/'+WA_NPX+'?text='+encodeURIComponent(txt);a.target='_blank';a.rel='noopener'};
-liga(d.querySelector('[data-wa]'),'Olá! Vim pelo catálogo da NPX e quero falar sobre um projeto.');
+{const w=d.querySelector('[data-wa]');w.href='https://wa.me/5551995640090?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20NPX%20feito%20pela%20Riese%20IT%20e%20quero%20falar%20com%20voc%C3%AAs.';w.target='_blank';w.rel='noopener'} /* flutuante: Riese IT */
 
 const grid=d.querySelector('[data-grid]'),qn=d.querySelector('[data-n]'),q=d.querySelector('[data-q]'),ord=d.querySelector('[data-ord]');
 const fLin=d.querySelector('[data-f-linha]'),fMar=d.querySelector('[data-f-marca]'),fCmp=d.querySelector('[data-f-cmp]'),chips=d.querySelector('[data-chips]');

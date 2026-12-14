@@ -21,7 +21,8 @@ d.readyState==='complete'?open():addEventListener('load',open);setTimeout(()=>h.
 const hdr=d.querySelector('.hdr'),waF=d.querySelector('.wa');
 const hs=()=>{hdr.classList.toggle('solid',scrollY>40);waF.classList.toggle('on',scrollY>innerHeight*.8)};
 addEventListener('scroll',hs,{passive:true});setInterval(hs,300);hs();
-liga(waF,'Olá! Vim pelo site da NPX e quero falar sobre um projeto.');
+/* botão flutuante do WhatsApp: vai para a Riese IT */
+waF.href='https://wa.me/5551995640090?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20NPX%20feito%20pela%20Riese%20IT%20e%20quero%20falar%20com%20voc%C3%AAs.';waF.target='_blank';waF.rel='noopener';
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 const watch=root=>root.querySelectorAll('.rv').forEach(el=>REC?el.classList.add('in'):io.observe(el));watch(d);

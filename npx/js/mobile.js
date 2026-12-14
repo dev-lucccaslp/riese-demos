@@ -26,7 +26,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')abre(false)});
 const bar=d.createElement('nav');bar.className='m-bar';bar.setAttribute('aria-label','Atalhos');
 bar.innerHTML=(naPagCat?`<a href="index.html">${ic.home}<span>Início</span></a>`:`<a href="catalogo.html">${ic.cat}<span>Catálogo</span></a>`)+
  `<a href="#lista" data-mb-lista>${ic.lista}<span>Orçamento</span><b data-mb-n>0</b></a>`+
- `<a class="mb-wa" href="${wa('Olá! Vim pelo site da NPX e quero falar sobre um projeto.')}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>`;
+ `<a class="mb-wa" href="https://wa.me/5551995640090?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20NPX%20feito%20pela%20Riese%20IT%20e%20quero%20falar%20com%20voc%C3%AAs." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>`;
 d.body.appendChild(bar);
 const cnt=()=>{const v=n(),b=bar.querySelector('[data-mb-n]');b.textContent=v;b.hidden=!v};cnt();
 addEventListener('storage',cnt);setInterval(cnt,800);
