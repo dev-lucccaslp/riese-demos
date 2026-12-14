@@ -25,10 +25,17 @@ addEventListener('keydown',e=>{if(e.key==='Escape')abre(false)});
 /* barra fixa embaixo */
 const bar=d.createElement('nav');bar.className='m-bar';bar.setAttribute('aria-label','Atalhos');
 bar.innerHTML=(naPagCat?`<a href="index.html">${ic.home}<span>Início</span></a>`:`<a href="catalogo.html">${ic.cat}<span>Catálogo</span></a>`)+
- `<a href="#lista" data-mb-lista>${ic.lista}<span>Orçamento</span><b data-mb-n>0</b></a>`+
- `<a class="mb-wa" href="https://wa.me/5551995640090?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20NPX%20feito%20pela%20Riese%20IT%20e%20quero%20falar%20com%20voc%C3%AAs." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>`;
+ `<a href="#lista" data-mb-lista>${ic.lista}<span>Orçamento</span><b data-mb-n>0</b></a>`;
 d.body.appendChild(bar);
 const cnt=()=>{const v=n(),b=bar.querySelector('[data-mb-n]');b.textContent=v;b.hidden=!v};cnt();
 addEventListener('storage',cnt);setInterval(cnt,800);
 bar.querySelector('[data-mb-lista]').addEventListener('click',e=>{const o=d.querySelector('[data-lista-open]');if(o){e.preventDefault();o.click()}});
 })();
+
+/* balão flutuante do WhatsApp (Riese IT), em todas as telas */
+(()=>{const d=document,w=d.querySelector('.wa');if(!w)return;
+ const b=d.createElement('span');b.className='wa-bal';b.innerHTML='<b>Fale com a gente</b><span>Resposta rápida no WhatsApp</span><i class="wa-x" role="button" tabindex="0" aria-label="Fechar aviso">×</i>';
+ w.appendChild(b);let fechado=false;try{fechado=sessionStorage.getItem('npx-bal')==='1'}catch(e){}
+ if(!fechado)setTimeout(()=>w.classList.add('bal-on'),2200);
+ const x=b.querySelector('.wa-x');const fecha=e=>{e.preventDefault();e.stopPropagation();w.classList.remove('bal-on');try{sessionStorage.setItem('npx-bal','1')}catch(_){}};
+ x.addEventListener('click',fecha);x.addEventListener('keydown',e=>{if(e.key==='Enter')fecha(e)});})();

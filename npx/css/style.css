@@ -446,3 +446,22 @@ footer{color:#fff}footer .logo{color:#fff}
 .lista-btn,.lista-btn:hover,.m-bar a,.m-bar a:hover{text-decoration:none!important}
 .ls-vazia .btn{margin-top:18px}
 .wa{opacity:1!important;transform:none!important;pointer-events:auto!important}
+
+/* ficha: imagem sempre dentro do quadro */
+.fi-th{max-height:none!important;height:250px;overflow:hidden;border-radius:16px;display:block!important;padding:0!important}
+.fi-th img{width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;padding:10px}
+.fi-th.photo img{object-fit:cover!important;padding:0}
+@media (max-width:860px){.fi-th{height:210px}}
+
+/* balão flutuante do WhatsApp */
+.wa{display:grid!important;right:18px;bottom:18px;width:62px;height:62px;z-index:76;overflow:visible}
+.wa::before{border-radius:50%}
+.wa .wa-bal{position:absolute;right:74px;bottom:6px;width:max-content;max-width:220px;background:#fff;color:#081428;border-radius:16px 16px 4px 16px;padding:10px 30px 10px 14px;box-shadow:0 12px 34px #0006;font:500 12.5px/1.35 var(--sans);opacity:0;transform:translateX(10px) scale(.95);transform-origin:right bottom;pointer-events:none;transition:opacity .35s,transform .45s var(--ease)}
+.wa .wa-bal b{display:block;font:700 14px/1.2 var(--head);margin-bottom:2px}
+.wa.bal-on .wa-bal{opacity:1;transform:none;pointer-events:auto}
+.wa .wa-x{position:absolute;top:4px;right:6px;width:22px;height:22px;display:grid;place-items:center;font:400 16px/1 var(--sans);font-style:normal;color:#5b6680;cursor:pointer}
+@media (max-width:860px){
+ .wa{bottom:calc(84px + env(safe-area-inset-bottom));right:14px;width:58px;height:58px}
+ .m-bar{grid-template-columns:1fr 1fr;right:84px}
+ .cmp-bar{bottom:calc(150px + env(safe-area-inset-bottom))}
+}
