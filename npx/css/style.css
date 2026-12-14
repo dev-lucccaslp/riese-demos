@@ -465,3 +465,21 @@ footer{color:#fff}footer .logo{color:#fff}
  .m-bar{grid-template-columns:1fr 1fr;right:84px}
  .cmp-bar{bottom:calc(150px + env(safe-area-inset-bottom))}
 }
+
+/* cards das linhas compactos (sem espaço vazio) */
+.lin-track{align-items:flex-start}
+.lin .ver{margin-top:16px}
+.lin li.mais{background:var(--lime);color:var(--ink)}
+.lin ul{margin-top:12px}
+@media (max-width:860px){
+ .lin{flex-basis:74vw}
+ .lin .ph{height:150px}
+ .lin .mk{margin-top:14px;font-size:11px}
+ .lin h3{font-size:22px;margin:6px 0}
+ .lin p{font-size:13.5px;line-height:1.45}
+ .lin li{font-size:11px;padding:7px 9px}
+ .lin .ver{margin:14px 20px 18px;padding-top:0}
+ .lin>*:not(.ph):not(.n){margin-left:18px;margin-right:18px}
+ .lin-pin{padding:80px 0 60px}
+ .lin-head{margin-bottom:26px}
+}
