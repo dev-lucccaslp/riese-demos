@@ -353,3 +353,29 @@ footer{color:#fff}footer .logo{color:#fff}
 .cta-mos{max-width:440px;justify-self:end}
 .cta-mos img{aspect-ratio:1}
 @media (max-width:860px){.cta-mos{max-width:none;grid-template-columns:repeat(4,1fr);justify-self:stretch}}
+
+/* ---- linhas: carrossel com setas, imagem em cima e texto embaixo ---- */
+.lin-pin{padding:110px 0 90px}
+.lin-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px}
+.lin-nav{display:flex;gap:10px}
+.arr{width:56px;height:56px;border-radius:50%;border:1px solid #ffffff33;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .25s,color .25s,border-color .25s,opacity .25s}
+.arr svg{width:24px;height:24px}
+.arr:hover:not(:disabled){background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.arr:disabled{opacity:.3;cursor:default}
+.lin-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(20px,(100% - 1240px)/2);padding:4px max(20px,(100% - 1240px)/2) 18px;scrollbar-width:none;transform:none!important}
+.lin-track::-webkit-scrollbar{display:none}
+.lin-track:focus-visible{outline:2px solid var(--lime);outline-offset:4px}
+.lin{scroll-snap-align:start;flex:0 0 clamp(290px,30vw,400px);min-height:0;padding:0;display:flex;flex-direction:column;background:var(--navy2)}
+.lin .ph{position:relative;inset:auto;z-index:0;opacity:1;height:230px;flex:none;overflow:hidden;background:#060e20}
+.lin .ph::after{display:none}
+.lin .ph img{width:100%;height:100%;object-fit:cover}
+.lin.comp .ph img{object-fit:contain}
+.lin .n{position:absolute;top:16px;left:16px;z-index:2;background:#081428cc;padding:7px 10px;border-radius:999px}
+.lin>*:not(.ph):not(.n){margin-left:24px;margin-right:24px}
+.lin .mk{margin-top:20px}
+.lin h3{font-size:clamp(24px,2.1vw,30px);margin:8px 0 8px}
+.lin ul{margin-top:14px}
+.lin .ver{margin:auto 24px 24px;padding-top:18px}
+.lin-prog{height:3px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
+.lin-prog i{display:block;height:100%;background:var(--lime);border-radius:3px;transition:margin-left .2s linear,width .2s}
+@media (max-width:860px){.lin{flex-basis:82vw}.lin .ph{height:200px}.arr{width:46px;height:46px}.lin-head{align-items:flex-end}}

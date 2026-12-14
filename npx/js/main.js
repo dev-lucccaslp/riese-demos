@@ -41,7 +41,7 @@ fetch('data/catalogo.json').then(r=>r.json()).then(C=>{
  const P=C.produtos,L=C.linhas.map(l=>({...l,itens:P.filter(p=>p.linha===l.id).map(p=>({nome:p.nome,desc:p.spec||p.marca}))}));
  /* cartões das linhas */
  const tr=d.querySelector('[data-track]');
- tr.innerHTML=L.map((l,k)=>`<article class="lin" tabindex="0" data-l="${k}">${l.foto?`<div class="ph"><picture><source media="(max-width:860px)" srcset="${esc(l.foto.replace('.webp','-v.webp'))}"><img src="${esc(l.foto)}" alt="" loading="lazy" onerror="this.closest('.ph').remove()"></picture></div>`:''}${l.thumb&&!l.foto?`<div class="th"><img src="${esc(l.thumb)}" alt="${esc(l.titulo)}" loading="lazy"></div>`:''}<span class="n">0${k+1} / 0${L.length}</span><span class="mk">${esc(l.marca)}</span><h3>${esc(l.titulo)}</h3><p>${esc(l.resumo)}</p><ul>${l.itens.map(i=>'<li>'+esc(i.nome)+'</li>').join('')}</ul><span class="ver">Ver a linha <svg><use href="#i-ar"/></svg></span></article>`).join('');
+ tr.innerHTML=L.map((l,k)=>`<article class="lin${l.comp?' comp':''}" tabindex="0" data-l="${k}">${l.foto?`<div class="ph"><picture>${l.comp?'':`<source media="(max-width:860px)" srcset="${esc(l.foto.replace('.webp','-v.webp'))}">`}<img src="${esc(l.foto)}" alt="" loading="lazy" onerror="this.closest('.ph').remove()"></picture></div>`:''}${l.thumb&&!l.foto?`<div class="th"><img src="${esc(l.thumb)}" alt="${esc(l.titulo)}" loading="lazy"></div>`:''}<span class="n">0${k+1} / 0${L.length}</span><span class="mk">${esc(l.marca)}</span><h3>${esc(l.titulo)}</h3><p>${esc(l.resumo)}</p><ul>${l.itens.map(i=>'<li>'+esc(i.nome)+'</li>').join('')}</ul><span class="ver">Ver a linha <svg><use href="#i-ar"/></svg></span></article>`).join('');
  const abre=k=>{const l=L[k];$('sub').textContent=l.marca;$('t').textContent=l.titulo;$('d').textContent=l.resumo;const ft=dlg.querySelector('.fi-th');if(ft)ft.remove();if(l.thumb)$('t').insertAdjacentHTML('beforebegin','<div class="fi-th"><img src="'+esc(l.thumb)+'" alt=""></div>');
   $('list').innerHTML=l.itens.map(i=>'<li><b>'+esc(i.nome)+'</b><span>'+esc(i.desc)+'</span></li>').join('');
   $('cta').textContent='Solicitar orçamento desta linha';$('nota').hidden=true;$('list').hidden=false;$('add').hidden=true;
@@ -62,8 +62,14 @@ fetch('data/catalogo.json').then(r=>r.json()).then(C=>{
  const upd=()=>{const ls=[...box.querySelectorAll('input:checked')].map(i=>i.value),t=f.querySelector('input[name=t]:checked').value,cid=f.querySelector('[data-orc-cidade]').value.trim();
   liga(send,'Olá! Vim pelo site da NPX. Projeto: '+t+(cid?' em '+cid:'')+'. Tenho interesse em: '+(ls.length?ls.join(', '):'conversar sobre as linhas')+'.')};
  f.addEventListener('input',upd);f.addEventListener('change',upd);upd();
- if(G){const mm=gsap.matchMedia();mm.add('(min-width:861px)',()=>{const dist=()=>Math.max(0,tr.scrollWidth-innerWidth+40);
-  gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'.lin-pin',start:'top top',end:()=>'+='+dist(),pin:true,scrub:.6,invalidateOnRefresh:true}})});ScrollTrigger.refresh()}
+ /* carrossel das linhas: setas, arrastar e barra de progresso (sem prender a rolagem da página) */
+ const pv=d.querySelector('[data-lin-prev]'),nx=d.querySelector('[data-lin-next]'),bar=d.querySelector('[data-lin-bar]');
+ const passo=()=>{const c=tr.querySelector('.lin');return c?c.getBoundingClientRect().width+20:400};
+ const navUpd=()=>{const max=tr.scrollWidth-tr.clientWidth;pv.disabled=tr.scrollLeft<8;nx.disabled=tr.scrollLeft>max-8;if(bar)bar.style.width=Math.max(12,(tr.clientWidth/tr.scrollWidth)*100)+'%',bar.style.marginLeft=(max>0?tr.scrollLeft/max*(100-Math.max(12,(tr.clientWidth/tr.scrollWidth)*100)):0)+'%'};
+ pv.addEventListener('click',()=>tr.scrollBy({left:-passo(),behavior:'smooth'}));nx.addEventListener('click',()=>tr.scrollBy({left:passo(),behavior:'smooth'}));
+ tr.addEventListener('scroll',navUpd,{passive:true});addEventListener('resize',navUpd);navUpd();
+ tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();nx.click()}if(e.key==='ArrowLeft'){e.preventDefault();pv.click()}});
+ if(G)ScrollTrigger.refresh()
 });
 
 if(G){gsap.registerPlugin(ScrollTrigger);

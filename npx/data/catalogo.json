@@ -7,7 +7,8 @@
    "resumo": "Armazenamento subterrâneo e aéreo para postos, frotas e indústrias.",
    "foto": "img/linha-tanques.webp",
    "thumb": "img/thumb-tanques.webp",
-   "destaque": "Tanques jaquetados de 10.000 a 60.000 litros."
+   "destaque": "Tanques jaquetados de 10.000 a 60.000 litros.",
+   "comp": false
   },
   {
    "id": "bombas",
@@ -16,7 +17,8 @@
    "resumo": "Linhas Helix e 3G, bombas de ARLA e locação sob consulta.",
    "foto": "img/linha-abastecimento.webp",
    "thumb": "",
-   "destaque": "Linha Helix e linha 3G, com bombas de ARLA 32. Locação de bombas sob consulta."
+   "destaque": "Linha Helix e linha 3G, com bombas de ARLA 32. Locação de bombas sob consulta.",
+   "comp": false
   },
   {
    "id": "automacao",
@@ -25,7 +27,8 @@
    "resumo": "Consoles, sondas e sensores para medir estoque e detectar vazamento.",
    "foto": "img/linha-automacao.webp",
    "thumb": "img/thumb-automacao.webp",
-   "destaque": "Maglink LX4: até 16 sondas e 32 sensores no mesmo console."
+   "destaque": "Maglink LX4: até 16 sondas e 32 sensores no mesmo console.",
+   "comp": false
   },
   {
    "id": "gerenciamento",
@@ -34,7 +37,8 @@
    "resumo": "Monitoramento em tempo real, alarmes e relatórios dos tanques.",
    "foto": "img/linha-gerenciamento.webp",
    "thumb": "",
-   "destaque": "Monitoramento em tempo real, alarmes e relatórios dos tanques."
+   "destaque": "Monitoramento em tempo real, alarmes e relatórios dos tanques.",
+   "comp": true
   },
   {
    "id": "arla",
@@ -43,7 +47,8 @@
    "resumo": "Do tanque ao abastecimento de ARLA 32, com projeto executivo.",
    "foto": "img/linha-arla.webp",
    "thumb": "",
-   "destaque": "Do tanque ao abastecimento de ARLA 32, com projeto executivo."
+   "destaque": "Do tanque ao abastecimento de ARLA 32, com projeto executivo.",
+   "comp": true
   },
   {
    "id": "filtros",
@@ -52,7 +57,8 @@
    "resumo": "Filtros para manter a qualidade do combustível até o bico.",
    "foto": "img/linha-filtros.webp",
    "thumb": "",
-   "destaque": "Filtros para manter a qualidade do combustível até o bico."
+   "destaque": "Filtros para manter a qualidade do combustível até o bico.",
+   "comp": true
   },
   {
    "id": "equipamentos",
@@ -61,7 +67,8 @@
    "resumo": "Aferição, unidades de abastecimento, calibrador, medidores e recarga elétrica.",
    "foto": "img/linha-equipamentos.webp",
    "thumb": "",
-   "destaque": "Do aferidor ao wallbox: equipamentos de pista e de oficina."
+   "destaque": "Do aferidor ao wallbox: equipamentos de pista e de oficina.",
+   "comp": true
   },
   {
    "id": "demarcacao",
@@ -70,7 +77,8 @@
    "resumo": "Kits autoinstaláveis que substituem a pintura de piso.",
    "foto": "img/linha-demarcacao.webp",
    "thumb": "img/thumb-demarcacao.webp",
-   "destaque": "Kits autoinstaláveis com gabarito 1:1 e guia passo a passo."
+   "destaque": "Kits autoinstaláveis com gabarito 1:1 e guia passo a passo.",
+   "comp": false
   },
   {
    "id": "lavagem",
@@ -79,7 +87,8 @@
    "resumo": "Pórticos de lavagem, aspiradores, lavadoras e lavadoras de piso.",
    "foto": "img/linha-lavagem.webp",
    "thumb": "",
-   "destaque": "Pórticos touchless Lepam e linha profissional Kärcher."
+   "destaque": "Pórticos touchless Lepam e linha profissional Kärcher.",
+   "comp": true
   }
  ],
  "produtos": [

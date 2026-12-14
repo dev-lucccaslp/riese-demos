@@ -83,8 +83,10 @@
 <!-- CENA 3 · Linhas: trilho horizontal fixo no computador -->
 <section class="linhas" id="linhas" aria-label="Linhas de produto">
  <div class="lin-pin">
-  <div class="wrap lin-head"><p class="kicker">Linhas de produto</p><h2>Nove linhas.<br><em>Um só orçamento.</em></h2></div>
-  <div class="lin-track" data-track></div>
+  <div class="wrap lin-head"><div><p class="kicker">Linhas de produto</p><h2>Nove linhas.<br><em>Um só orçamento.</em></h2></div>
+   <div class="lin-nav"><button type="button" class="arr" data-lin-prev aria-label="Linha anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="arr" data-lin-next aria-label="Próxima linha"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+  <div class="lin-track" data-track tabindex="0" aria-label="Linhas de produto, use as setas para navegar"></div>
+  <div class="wrap lin-prog" aria-hidden="true"><i data-lin-bar></i></div>
  </div>
 </section>
 
