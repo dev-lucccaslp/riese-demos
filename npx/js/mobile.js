@@ -14,7 +14,7 @@ const hdrWrap=d.querySelector('.hdr .wrap'),btn=d.createElement('button');
 btn.type='button';btn.className='m-menu';btn.setAttribute('aria-label','Abrir menu');btn.setAttribute('aria-expanded','false');btn.innerHTML=ic.menu;hdrWrap.appendChild(btn);
 const ov=d.createElement('div');ov.className='m-ov';ov.hidden=true;ov.innerHTML=`<nav aria-label="Menu">
  <a href="${naPagCat?'index.html':'#topo'}">Início</a><a href="${naPagCat?'index.html#linhas':'#linhas'}">Linhas de produto</a><a href="catalogo.html">Catálogo</a><a href="${naPagCat?'index.html#orcamento':'#orcamento'}">Pedir orçamento</a></nav>
- <div class="m-ov-ct"><a class="btn btn-lime wide" href="${wa('Olá! Vim pelo site da NPX e quero falar sobre um projeto.')}" target="_blank" rel="noopener">Falar no WhatsApp</a><a class="m-ov-mail" href="mailto:jl.assis@npxcomercial.com.br">jl.assis@npxcomercial.com.br</a></div>
+ <div class="m-ov-ct"><a class="btn btn-lime wide" href="https://wa.me/5551995640090?text=${encodeURIComponent('Olá! Vi o site da NPX feito pela Riese IT e quero falar com vocês.')}" target="_blank" rel="noopener">Falar no WhatsApp</a><a class="m-ov-mail" href="mailto:comercial@rieseit.com.br">comercial@rieseit.com.br</a></div>
  <button type="button" class="m-ov-x" aria-label="Fechar menu">×</button>`;
 d.body.appendChild(ov);
 const abre=v=>{ov.hidden=!v;btn.setAttribute('aria-expanded',v);d.documentElement.classList.toggle('m-lock',v)};
