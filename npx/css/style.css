@@ -379,3 +379,9 @@ footer{color:#fff}footer .logo{color:#fff}
 .lin-prog{height:3px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
 .lin-prog i{display:block;height:100%;background:var(--lime);border-radius:3px;transition:margin-left .2s linear,width .2s}
 @media (max-width:860px){.lin{flex-basis:82vw}.lin .ph{height:200px}.arr{width:46px;height:46px}.lin-head{align-items:flex-end}}
+
+/* abertura v2: camada escura com as letras "vazadas" por mix-blend (sem background-clip, que falhava ao voltar a rolagem) */
+.hz-photo{opacity:1!important}
+.hz-ko{background:#040a16!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#fff!important;-webkit-text-stroke:0!important;mix-blend-mode:multiply;isolation:auto}
+.hz-pin{background:#040a16;isolation:isolate}
+.rec .hz-ko{opacity:0}

@@ -75,12 +75,13 @@ fetch('data/catalogo.json').then(r=>r.json()).then(C=>{
 if(G){gsap.registerPlugin(ScrollTrigger);
  /* abertura: as letras crescem até a câmera "entrar" no À; a foto toma a tela e o texto da NPX aparece */
  if(!REC){const M=innerWidth<861,hz=d.querySelector('.hz'),tl=gsap.timeline({scrollTrigger:{trigger:hz,start:'top top',end:'bottom bottom',scrub:.8,onUpdate:st=>hz.classList.toggle('on',st.progress>(M?.4:.7))}});
+  /* as letras são "furos" numa camada escura por cima da foto (mix-blend multiply): crescer e sumir funciona igual nos dois sentidos */
   tl.to('.hz-top,.hz-cue',{opacity:0,duration:.08},0)
-    .fromTo('.hz-ko',{scale:1},{scale:()=>M?14:38,ease:'power2.in',duration:M?.3:.55},0)
-    .to('.hz-photo',{opacity:1,scale:1,duration:M?.2:.3,ease:'none'},M?.14:.32)
-    .to('.hz-ko',{opacity:0,duration:.06},M?.26:.5)
-    .to('.hz-shade',{opacity:1,duration:.12},M?.34:.6)
-    .fromTo('.hz-copy',{opacity:0,y:40},{opacity:1,y:0,duration:.18},M?.38:.68)
+    .fromTo('.hz-ko',{scale:1},{scale:()=>M?9:16,ease:'power2.in',duration:M?.32:.5,immediateRender:false},0)
+    .fromTo('.hz-photo',{scale:1.15},{scale:1,duration:M?.4:.62,ease:'none',immediateRender:false},0)
+    .fromTo('.hz-ko',{opacity:1},{opacity:0,duration:.1,immediateRender:false},M?.24:.42)
+    .fromTo('.hz-shade',{opacity:0},{opacity:1,duration:.12,immediateRender:false},M?.34:.58)
+    .fromTo('.hz-copy',{opacity:0,y:40},{opacity:1,y:0,duration:.18,immediateRender:false},M?.38:.66)
     .to({},{duration:.12})}
  d.querySelectorAll('[data-count]').forEach(b=>{const o={v:0};ScrollTrigger.create({trigger:b,start:'top 90%',once:true,onEnter:()=>gsap.to(o,{v:+b.dataset.count,duration:1.4,ease:'power2.out',onUpdate:()=>b.textContent=Math.round(o.v)})})});
  gsap.from('.ft-giant',{yPercent:40,opacity:0,ease:'none',scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
