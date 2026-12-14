@@ -54,63 +54,8 @@ fetch('data/catalogo.json').then(r=>r.json()).then(C=>{
  d.querySelector('[data-marcas]').innerHTML=fab.map(m=>{const ls=[...new Set(P.filter(p=>p.marca===m).map(p=>L.find(l=>l.id===p.linha).titulo))];return `<li class="rv"><b>${esc(m)}</b><span>${esc(ls.join(' · '))}</span></li>`}).join('');watch(d.querySelector('[data-marcas]'));
  const it=[...fab,'Do tanque à pista','Um só orçamento'].map(t=>'<span>'+esc(t)+'</span>').join('');d.querySelector('[data-mq]').innerHTML=it+it;
 
- /* ---------- catálogo navegável ---------- */
- const tabs=d.querySelector('[data-tabs]'),sel=d.querySelector('[data-lin-sel]'),ban=d.querySelector('[data-banner]'),grid=d.querySelector('[data-grid]'),qn=d.querySelector('[data-n]'),q=d.querySelector('[data-q]');let lin='',busca='';
- const norm=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(),LN=id=>L.find(l=>l.id===id);
- const opts=[{id:'',titulo:'Todas as linhas'},...L];
- tabs.innerHTML=opts.map(l=>`<button type="button" data-lin="${l.id}" aria-pressed="${l.id===''}">${esc(l.id?l.titulo:'Todas')}<small>${l.id?P.filter(p=>p.linha===l.id).length:P.length}</small></button>`).join('');
- sel.innerHTML=opts.map(l=>`<option value="${l.id}">${esc(l.titulo)} (${l.id?P.filter(p=>p.linha===l.id).length:P.length})</option>`).join('');
- const setLin=v=>{lin=v;sel.value=v;tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lin===v));
-  const l=LN(v);ban.hidden=!l;if(l)ban.innerHTML=(l.foto?`<img src="${esc(l.foto)}" alt="">`:'')+`<div><small>${esc(l.marca)}</small><h3>${esc(l.titulo)}</h3><p>${esc(l.destaque||l.resumo)}</p></div>`;drawCat()};
- /* lista de orçamento (fica salva neste aparelho) */
- let LS={};try{LS=JSON.parse(localStorage.getItem('npx-lista')||'{}')||{}}catch(e){LS={}}
- const saveLS=()=>{try{localStorage.setItem('npx-lista',JSON.stringify(LS))}catch(e){}};
- const lsEl=d.querySelector('[data-lista]'),lsBg=d.querySelector('[data-lista-bg]'),lsBtn=d.querySelector('[data-lista-open]');
- function drawLS(){const it=Object.entries(LS).map(([id,qt])=>[P.find(p=>p.id===id),qt]).filter(x=>x[0]&&x[1]>0),n=it.reduce((a,[,q])=>a+q,0);
-  lsBtn.querySelector('[data-lista-n]').textContent=n;
-  d.querySelector('[data-ls-list]').innerHTML=it.map(([p,qt])=>`<li><img src="${esc(p.foto)}" alt="" onerror="this.style.visibility='hidden'"><div><b>${esc(p.nome)}</b><small>${esc(p.marca)} · ${p.id}</small><div class="qt"><button type="button" data-q="${p.id}" data-d="-1" aria-label="Menos">−</button><span>${qt}</span><button type="button" data-q="${p.id}" data-d="1" aria-label="Mais">+</button></div></div><button type="button" class="rm" data-rm="${p.id}">remover</button></li>`).join('');
-  d.querySelector('[data-ls-vazia]').hidden=!!n;d.querySelector('[data-ls-foot]').hidden=!n;
-  const cid=d.querySelector('[data-ls-cidade]').value.trim(),tp=d.querySelector('[data-ls-tipo]').value;
-  liga(d.querySelector('[data-ls-send]'),'Olá! Vim pelo site da NPX e quero um orçamento destes produtos:\n'+it.map(([p,qt])=>'• '+qt+'x '+p.nome+' ('+p.marca+', código '+p.id+')').join('\n')+'\nProjeto: '+tp.toLowerCase()+(cid?' em '+cid:'')+'.');
-  grid.querySelectorAll('[data-add]').forEach(b=>{const on=!!LS[b.dataset.add];b.classList.toggle('on',on);b.textContent=on?'✓ Na lista':'+ Orçamento'})}
- const addLS=id=>{LS[id]=(LS[id]||0)+1;saveLS();drawLS();lsBtn.classList.remove('pulo');void lsBtn.offsetWidth;lsBtn.classList.add('pulo');
-  toast.textContent=P.find(p=>p.id===id).nome+' na lista de orçamento';toast.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>toast.classList.remove('on'),1800)};
- const lsOpen=v=>{lsEl.classList.toggle('on',v);lsBg.hidden=!v;lsEl.setAttribute('aria-hidden',!v);v?lenis&&lenis.stop():lenis&&lenis.start()};
- lsBtn.addEventListener('click',()=>lsOpen(true));lsBg.addEventListener('click',()=>lsOpen(false));d.querySelector('[data-lista-x]').addEventListener('click',()=>lsOpen(false));
- lsEl.addEventListener('click',e=>{const a=e.target.closest('[data-q]'),r=e.target.closest('[data-rm]');if(a){const id=a.dataset.q;LS[id]=Math.max(0,(LS[id]||0)+ +a.dataset.d);if(!LS[id])delete LS[id]}else if(r)delete LS[r.dataset.rm];else return;saveLS();drawLS()});
- lsEl.addEventListener('input',drawLS);lsEl.addEventListener('change',drawLS);
- /* comparar (até 3 modelos da mesma linha, quando há dados comparáveis) */
- let CMP=[];const MAXC=()=>innerWidth<640?2:3;const cmpBar=d.querySelector('[data-cmp-bar]'),cmpDlg=d.querySelector('[data-cmp]');
- const drawCmp=()=>{cmpBar.hidden=CMP.length<1;d.querySelector('[data-cmp-txt]').textContent=CMP.length+(CMP.length===1?' modelo':' modelos')+' para comparar';d.querySelector('[data-cmp-go]').disabled=CMP.length<2;
-  grid.querySelectorAll('[data-cmpck]').forEach(c=>{c.checked=CMP.includes(c.dataset.cmpck);c.disabled=!c.checked&&CMP.length>=MAXC()})};
- d.querySelector('[data-cmp-clear]').addEventListener('click',()=>{CMP=[];drawCmp()});
- d.querySelector('[data-cmp-go]').addEventListener('click',()=>{const ps=CMP.map(id=>P.find(p=>p.id===id)),ks=Object.keys(ps[0].cmp);
-  d.querySelector('[data-cmp-tab]').innerHTML=`<table><thead><tr><th></th>${ps.map(p=>`<th><img src="${esc(p.foto)}" alt="">${esc(p.nome)}</th>`).join('')}</tr></thead><tbody>${ks.map(k=>`<tr><th>${esc(k)}</th>${ps.map(p=>`<td>${esc(p.cmp[k])}</td>`).join('')}</tr>`).join('')}<tr><th>Preço</th>${ps.map(()=>'<td>Sob consulta</td>').join('')}</tr><tr><th></th>${ps.map(p=>`<td><button type="button" class="pc-add btn btn-lime" data-add2="${p.id}" style="height:42px;padding:0 14px;font-size:13px">+ Orçamento</button></td>`).join('')}</tr></tbody></table>`;
-  cmpDlg.showModal();lenis&&lenis.stop()});
- cmpDlg.addEventListener('click',e=>{if(e.target===cmpDlg)cmpDlg.close();const b=e.target.closest('[data-add2]');if(b)addLS(b.dataset.add2)});
- d.querySelector('[data-cmp-x]').addEventListener('click',()=>cmpDlg.close());cmpDlg.addEventListener('close',()=>lenis&&lenis.start());
- const imgDe=p=>{const l=LN(p.linha);return {src:p.foto,alt:l.foto||'',thumb:l.thumb||''}};
- function drawCat(){const lista=P.filter(p=>(!lin||p.linha===lin)&&(!busca||norm(p.nome+' '+p.marca+' '+p.spec+' '+p.id).includes(busca)));
-  qn.textContent=lista.length+(lista.length===1?' produto':' produtos')+(lin?' em '+LN(lin).titulo:'')+(busca?' para "'+q.value.trim()+'"':'');
-  grid.innerHTML=lista.map(p=>{const im=imgDe(p);return `<article class="pc" tabindex="0" data-p="${p.id}"><div class="im ${p.gen?'gen':'real'}"><img src="${esc(im.src)}" alt="${esc(p.nome)}" loading="lazy" data-alt="${esc(im.alt)}" onerror="if(this.dataset.alt&&this.src.indexOf(this.dataset.alt)<0){this.src=this.dataset.alt;this.closest('.im').classList.remove('real');this.closest('.im').insertAdjacentHTML('beforeend','<span class=il>foto do modelo sob consulta</span>')}else{this.closest('.im').classList.remove('real');this.remove()}"><span class="mk">${esc(p.marca)}</span></div><div class="bd"><small>${esc(LN(p.linha).titulo)}</small><h3>${esc(p.nome)}</h3>${p.spec?`<p>${esc(p.spec)}</p>`:''}${p.cmp?`<label class="ck"><input type="checkbox" data-cmpck="${p.id}">Comparar</label>`:''}<div class="pr"><em>Sob consulta</em><button type="button" class="add" data-add="${p.id}">+ Orçamento</button></div></div></article>`}).join('')||'<p>Nenhum produto encontrado. Tenta outro nome ou fala direto com a NPX.</p>';
-  drawLS();drawCmp()}
- tabs.addEventListener('click',e=>{const b=e.target.closest('[data-lin]');if(b)setLin(b.dataset.lin)});
- sel.addEventListener('change',()=>setLin(sel.value));
- q.addEventListener('input',()=>{busca=norm(q.value.trim());drawCat()});
- const abreP=id=>{const p=P.find(x=>x.id===id),l=LN(p.linha),im=imgDe(p);
-  $('sub').textContent=p.marca+' · '+l.titulo;$('t').textContent=p.nome;
-  $('d').textContent=p.spec||l.resumo;$('list').hidden=!p.cmp;$('list').innerHTML=p.cmp?Object.entries(p.cmp).map(([k,v])=>'<li><b>'+esc(k)+'</b><span>'+esc(v)+'</span></li>').join('')+'<li><b>Preço</b><span>Sob consulta</span></li>':'';
-  const ft=dlg.querySelector('.fi-th');if(ft)ft.remove();
-  const ph=new Image();ph.onload=()=>{$('t').insertAdjacentHTML('beforebegin','<div class="fi-th '+(p.gen?'gen':'real')+'"><img src="'+esc(p.foto)+'" alt="'+esc(p.nome)+'"></div>');$('nota').textContent=(p.gen?'Imagem ilustrativa do produto do catálogo NPX 2026.':'Imagem do catálogo NPX 2026.')+' Preço sob consulta.';$('nota').hidden=false};
-  ph.onerror=()=>{const f=im.thumb||im.alt;if(f){$('t').insertAdjacentHTML('beforebegin','<div class="fi-th'+(im.thumb?'':' photo')+'"><img src="'+esc(f)+'" alt=""></div>')}$('nota').textContent='Imagem da linha. Foto do modelo e preço sob consulta.';$('nota').hidden=false};ph.src=p.foto;
-  $('cta').textContent='Pedir orçamento só deste produto';const ad=$('add');ad.hidden=false;ad.dataset.add=p.id;
-  liga($('wa'),'Olá! Vim pelo site da NPX e quero um orçamento do produto '+p.nome+' ('+p.marca+', código '+p.id+').');dlg.showModal();lenis&&lenis.stop()};
- $('add').addEventListener('click',e=>{addLS(e.currentTarget.dataset.add);dlg.close();lsOpen(true)});
- grid.addEventListener('change',e=>{const c=e.target.closest('[data-cmpck]');if(!c)return;const id=c.dataset.cmpck,p=P.find(x=>x.id===id);
-  if(c.checked){if(CMP.length&&P.find(x=>x.id===CMP[0]).linha!==p.linha)CMP=[];if(CMP.length<MAXC())CMP.push(id);else c.checked=false}else CMP=CMP.filter(x=>x!==id);drawCmp()});
- grid.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){addLS(a.dataset.add);return}if(e.target.closest('.ck'))return;const c=e.target.closest('[data-p]');if(c)abreP(c.dataset.p)});
- grid.addEventListener('keydown',e=>{const c=e.target.closest('[data-p]');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();abreP(c.dataset.p)}});
- drawCat();
+ /* o catálogo fica em catalogo.html (js/catalogo.js); aqui só o contador da lista de orçamento */
+ try{const LS=JSON.parse(localStorage.getItem('npx-lista')||'{}')||{};const n=Object.values(LS).reduce((a,b)=>a+b,0);const b=d.querySelector('[data-lista-n]');if(b)b.textContent=n}catch(e){}
  /* orçamento */
  const box=d.querySelector('[data-orc-linhas]');box.innerHTML=L.map((l,k)=>`<input type="checkbox" id="ol${k}" value="${esc(l.titulo)}"><label for="ol${k}">${esc(l.titulo)}</label>`).join('');
  const f=d.querySelector('[data-orc]'),send=f.querySelector('[data-orc-send]');

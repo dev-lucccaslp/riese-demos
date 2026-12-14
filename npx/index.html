@@ -26,8 +26,8 @@
 <header class="hdr">
  <div class="wrap">
   <a href="#topo" class="logo" aria-label="NPX, início"><b>NPX</b><small>Soluções<br>Sustentáveis</small></a>
-  <nav class="nav" aria-label="Principal"><a href="#nucleo">A NPX</a><a href="#linhas">Linhas</a><a href="#catalogo">Catálogo</a><a href="#marcas">Marcas</a><a href="#orcamento">Orçamento</a></nav>
-  <button type="button" class="lista-btn" data-lista-open aria-label="Abrir lista de orçamento">Orçamento <b data-lista-n>0</b></button>
+  <nav class="nav" aria-label="Principal"><a href="#nucleo">A NPX</a><a href="#linhas">Linhas</a><a href="catalogo.html">Catálogo</a><a href="#marcas">Marcas</a><a href="#orcamento">Orçamento</a></nav>
+  <a class="lista-btn" href="catalogo.html#lista" aria-label="Ver lista de orçamento">Orçamento <b data-lista-n>0</b></a>
   <a class="btn btn-lime hdr-cta" href="#orcamento">Solicitar orçamento</a>
  </div>
 </header>
@@ -88,19 +88,13 @@
  </div>
 </section>
 
-<!-- CENA 3b · Catálogo navegável: filtro por linha, busca, ficha do produto e orçamento com o modelo -->
-<section class="cat" id="catalogo" aria-label="Catálogo de produtos">
- <div class="wrap">
-  <div class="cat-head">
-   <div><p class="kicker rv">Catálogo 2026</p><h2 class="rv" style="--d:.06s">Encontre o <em>equipamento.</em></h2></div>
-   <label class="busca-p rv"><span class="sr">Buscar produto</span><input type="search" data-q placeholder="Buscar: H6000, Maglink, wallbox…"></label>
-  </div>
-  <div class="cat-tabs" data-tabs role="group" aria-label="Filtrar por linha"></div>
-  <label class="cat-sel"><span class="sr">Linha</span><select data-lin-sel></select></label>
-  <div class="cat-banner" data-banner hidden></div>
-  <p class="cat-n" data-n aria-live="polite"></p>
-  <div class="cat-grid" data-grid></div>
-  <p class="nota">Imagens e especificações do catálogo NPX 2026. Produtos sem foto: imagem da linha, foto do modelo sob consulta.</p>
+<!-- CENA 3b · Chamada para o catálogo (aba separada: catalogo.html) -->
+<section class="cat cat-cta" id="catalogo" aria-label="Catálogo">
+ <div class="wrap cta-in">
+  <div><p class="kicker rv">Catálogo 2026</p><h2 class="rv" style="--d:.06s">52 equipamentos.<br><em>Busca, filtro e orçamento.</em></h2>
+   <p class="rv" style="--d:.1s">Bombas Wayne, automação ProGauge, tanques, ARLA 32, equipamentos WMP, demarcação e lavagem. Filtre por linha e fabricante, compare modelos e monte sua lista de orçamento.</p>
+   <a class="btn btn-lime rv" style="--d:.14s" href="catalogo.html">Abrir o catálogo <svg><use href="#i-ar"/></svg></a></div>
+  <div class="cta-mos rv" style="--d:.1s" aria-hidden="true"><img src="img/p/BB-05.webp" alt=""><img src="img/p/AU-01.webp" alt=""><img src="img/p/TQ-01.webp" alt=""><img src="img/p/EQ-08.webp" alt=""></div>
  </div>
 </section>
 
