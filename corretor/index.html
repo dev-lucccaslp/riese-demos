@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurora Imóveis — Porto Alegre</title>
+<meta name="description" content="Apartamentos, casas e coberturas em Porto Alegre. Veja os imóveis em destaque e fale com a corretora direto pelo WhatsApp.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aurora Imóveis — o próximo endereço começa aqui">
+<meta property="og:description" content="Imóveis em destaque e atendimento direto pelo WhatsApp.">
+<meta property="og:url" content="https://dev-lucccaslp.github.io/riese-demos/corretor/">
+<meta property="og:image" content="https://dev-lucccaslp.github.io/riese-demos/corretor/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#14211c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314211c'/%3E%3Cpath d='M14 44h36M20 44V30l12-10 12 10v14' fill='none' stroke='%23c9a46a' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body id="topo">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16.04 3C9 3 3.3 8.7 3.3 15.7c0 2.25.6 4.45 1.72 6.38L3.2 29l7.1-1.86a12.7 12.7 0 0 0 5.74 1.38c7.02 0 12.75-5.7 12.75-12.72C28.79 8.7 23.07 3 16.04 3zm5.8 15.38c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.34-.5-2.55-1.58-.94-.84-1.58-1.88-1.76-2.2-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.71-.97-2.34-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.14-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37z"/></symbol>
+ <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18V7m0 6h18v5m0-5a3 3 0 0 0-3-3h-7v3M7 11.5a1.5 1.5 0 1 0 0-.01" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+ <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16h14M6 16l1.5-5h9L18 16m-12 0v3m12-3v3M8 13.5h.01M16 13.5h.01" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+ <symbol id="i-area" viewBox="0 0 24 24"><path d="M4 4h6M4 4v6M20 20h-6M20 20v-6M4 4l6 6M20 20l-6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="loader" aria-hidden="true"><div class="ld-mark"><i></i></div><div class="ld-name">Aurora<small>imóveis</small></div></div>
+
+<header class="hdr">
+ <div class="wrap">
+  <a href="#topo" class="logo" aria-label="Aurora Imóveis, início"><i aria-hidden="true"></i><span>Aurora<small>imóveis</small></span></a>
+  <nav class="nav" aria-label="Principal"><a href="#imoveis">Imóveis</a><a href="#bairros">Bairros</a><a href="#corretora">A corretora</a><a href="#vender">Vender</a></nav>
+  <a class="btn btn-gold hdr-cta" data-wa href="#contato">Falar no WhatsApp</a>
+ </div>
+</header>
+
+<main>
+<!-- CENA 1 · A porta abre: foto grande (ou sequência de quadros no scroll, se existir em seq/) -->
+<section class="hero" id="inicio" aria-label="Aurora Imóveis">
+ <div class="hero-pin">
+  <div class="hero-art" aria-hidden="true"></div>
+  <picture><source media="(max-aspect-ratio: 9/10)" srcset="img/hero-port.webp"><img class="hero-img" src="img/hero.webp" alt="Casa com piscina e jardim iluminada ao entardecer" onerror="this.remove()"></picture>
+  <canvas id="seq" aria-hidden="true"></canvas>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-copy wrap">
+   <span class="kicker rv">Corretora em Porto Alegre</span>
+   <h1 data-split>O próximo endereço<br><em>começa aqui.</em></h1>
+   <p class="lead rv" style="--d:.16s">Apartamentos, casas e coberturas escolhidos a dedo. Você vê o imóvel, chama no WhatsApp e marca a visita no mesmo dia.</p>
+   <form class="busca rv" style="--d:.22s" data-busca onsubmit="return false" aria-label="Buscar imóveis">
+    <label><small>Bairro</small><select name="bairro" data-f-bairro><option value="">Todos os bairros</option></select></label>
+    <label><small>Tipo</small><select name="tipo" data-f-tipo><option value="">Todos os tipos</option></select></label>
+    <button class="btn btn-gold" type="submit">Ver imóveis</button>
+   </form>
+  </div>
+  <div class="hero-stats wrap" aria-hidden="true"><span><b data-count>6</b> imóveis em destaque</span><span><b>6</b> bairros atendidos</span><span><b>1 dia</b> para marcar visita</span></div>
+ </div>
+</section>
+
+<!-- faixa corrida: bairros e promessa (CSS puro, repete em qualquer site) -->
+<div class="mq" aria-hidden="true"><div class="mq-in" data-mq></div></div>
+
+<!-- CENA 2 · Imóveis em destaque (vêm de data/imoveis.json ou da planilha do Google) -->
+<section class="imv" id="imoveis" aria-label="Imóveis em destaque">
+ <div class="wrap">
+  <div class="imv-head">
+   <div><span class="kicker rv">Em destaque</span><h2 class="rv" style="--d:.08s">Imóveis que valem<br><em>a visita.</em></h2></div>
+   <div class="chips rv" data-chips role="group" aria-label="Filtrar por tipo"></div>
+  </div>
+  <div class="grid" data-grid aria-live="polite"></div>
+  <p class="vazio" data-vazio hidden>Nenhum imóvel com esse filtro agora. <a data-wa href="#contato">Me conta o que você procura</a> que eu te aviso quando aparecer.</p>
+  <p class="nota">Valores ilustrativos desta demonstração.</p>
+ </div>
+</section>
+
+<!-- CENA 3 · Bairros -->
+<section class="brr" id="bairros" aria-label="Bairros atendidos">
+ <div class="brr-pin">
+  <div class="wrap"><span class="kicker rv">Onde eu atuo</span><h2 class="rv" style="--d:.08s">Conheço cada rua<br><em>destes bairros.</em></h2></div>
+  <div class="brr-track" data-brr></div>
+ </div>
+</section>
+
+<!-- CENA 4 · A corretora -->
+<section class="cor" id="corretora" aria-label="A corretora">
+ <div class="wrap cor-in">
+  <figure class="cor-foto rv"><div class="ph" style="--c1:#d9cdbb;--c2:#8c7a60"><img src="img/corretora.webp" alt="Corretora da Aurora Imóveis segurando as chaves de um apartamento" loading="lazy" onerror="this.remove()"></div></figure>
+  <div class="cor-txt">
+   <span class="kicker rv">A corretora</span>
+   <h2 class="rv" style="--d:.08s">Helena Prado<br><em>atende você.</em></h2>
+   <p class="rv" style="--d:.12s">Doze anos vendendo e alugando imóveis em Porto Alegre. Eu visito cada imóvel antes de anunciar, então sei responder o que a foto não mostra: barulho da rua, sol da tarde, condomínio de verdade.</p>
+   <ul class="cor-lista rv" style="--d:.16s"><li>Visita no mesmo dia, inclusive aos sábados</li><li>Ajuda com financiamento e documentação</li><li>Avaliação gratuita do seu imóvel</li></ul>
+   <p class="creci rv">CRECI-RS (número da corretora aqui) · personagem fictícia</p>
+  </div>
+ </div>
+</section>
+
+<!-- CENA 5 · Vender -->
+<section class="vnd" id="vender" aria-label="Vender ou alugar seu imóvel">
+ <div class="wrap vnd-in">
+  <div><span class="kicker rv">Quer vender ou alugar?</span><h2 class="rv" style="--d:.08s">Seu imóvel<br><em>na vitrine certa.</em></h2></div>
+  <ol class="steps">
+   <li class="rv"><b>01</b><h3>Avaliação</h3><p>Visito, comparo com o que foi vendido no bairro e te passo um valor realista.</p></li>
+   <li class="rv" style="--d:.08s"><b>02</b><h3>Fotos e anúncio</h3><p>Fotos bem feitas e o imóvel aqui no site, com destaque para quem procura no seu bairro.</p></li>
+   <li class="rv" style="--d:.16s"><b>03</b><h3>Visitas e proposta</h3><p>Eu filtro os interessados, acompanho as visitas e cuido da negociação até a escritura.</p></li>
+  </ol>
+ </div>
+</section>
+
+<!-- CENA 6 · Contato: monta a mensagem e abre o WhatsApp -->
+<section class="ct" id="contato" aria-label="Contato">
+ <div class="wrap ct-in">
+  <div><span class="kicker rv">Vamos conversar</span><h2 class="rv" style="--d:.08s">Me diz o que<br><em>você procura.</em></h2><p class="rv" style="--d:.12s">Escolha as opções e a conversa continua no WhatsApp. Resposta no mesmo dia.</p></div>
+  <form class="ct-card rv" data-ct onsubmit="return false">
+   <fieldset><legend>Eu quero</legend><div class="pills">
+    <input type="radio" name="q" id="q1" value="comprar" checked><label for="q1">Comprar</label>
+    <input type="radio" name="q" id="q2" value="alugar"><label for="q2">Alugar</label>
+    <input type="radio" name="q" id="q3" value="vender meu imóvel"><label for="q3">Vender</label>
+   </div></fieldset>
+   <fieldset><legend>Quartos</legend><div class="pills">
+    <input type="radio" name="d" id="d1" value="1"><label for="d1">1</label>
+    <input type="radio" name="d" id="d2" value="2" checked><label for="d2">2</label>
+    <input type="radio" name="d" id="d3" value="3 ou mais"><label for="d3">3+</label>
+   </div></fieldset>
+   <label class="sel"><small>Bairro de preferência</small><select data-ct-bairro><option value="">Tanto faz</option></select></label>
+   <a class="btn btn-gold wide" data-send href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Continuar no WhatsApp</a>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="ft-top">
+   <a href="#topo" class="logo" aria-label="Aurora Imóveis"><i aria-hidden="true"></i><span>Aurora<small>imóveis</small></span></a>
+   <div class="ft-cols">
+    <div><small>Escritório</small><p>Av. Independência, 1000 (fictício)<br>Independência · Porto Alegre/RS</p></div>
+    <div><small>Atendimento</small><p>Seg a sex, 9h às 19h<br>Sábado, 9h às 13h</p></div>
+    <div><small>Contato</small><p><a data-wa href="#contato">WhatsApp</a><br><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></p></div>
+   </div>
+  </div>
+  <div class="ft-giant" aria-hidden="true">Aurora</div>
+  <div class="legal"><span>Site demonstrativo criado por <a href="https://www.rieseit.com.br" target="_blank" rel="noopener">Riese IT</a>. Aurora Imóveis e Helena Prado são fictícias; imóveis e valores são ilustrativos.</span><span>Imagens geradas por IA.</span></div>
+ </div>
+</footer>
+<a class="wa" data-wa href="#contato" aria-label="Falar no WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+
+<script src="js/seq.js?v=1"></script>
+<script src="js/gsap.min.js"></script><script src="js/ScrollTrigger.min.js"></script><script src="js/lenis.min.js"></script>
+<script src="js/main.js?v=1"></script>
+</body>
+</html>

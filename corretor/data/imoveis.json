@@ -1,0 +1,74 @@
+[
+ {
+  "codigo": "AU-101",
+  "titulo": "Apartamento com sacada e vista para o parque",
+  "tipo": "Apartamento",
+  "bairro": "Moinhos de Vento",
+  "quartos": 3,
+  "vagas": 2,
+  "area": 142,
+  "preco": 1890000,
+  "foto": "img/imovel-1.webp",
+  "selo": "Vista livre"
+ },
+ {
+  "codigo": "AU-102",
+  "titulo": "Cobertura com vista para o pôr do sol",
+  "tipo": "Cobertura",
+  "bairro": "Bela Vista",
+  "quartos": 3,
+  "vagas": 3,
+  "area": 228,
+  "preco": 2450000,
+  "foto": "img/imovel-2.webp",
+  "selo": "Vista"
+ },
+ {
+  "codigo": "AU-103",
+  "titulo": "Dois dormitórios reformado, cozinha integrada",
+  "tipo": "Apartamento",
+  "bairro": "Petrópolis",
+  "quartos": 2,
+  "vagas": 1,
+  "area": 78,
+  "preco": 690000,
+  "foto": "img/imovel-3.webp",
+  "selo": "Reformado"
+ },
+ {
+  "codigo": "AU-104",
+  "titulo": "Casa com piscina e jardim na zona sul",
+  "tipo": "Casa",
+  "bairro": "Tristeza",
+  "quartos": 3,
+  "vagas": 2,
+  "area": 196,
+  "preco": 1150000,
+  "foto": "img/imovel-4.webp",
+  "selo": "Piscina"
+ },
+ {
+  "codigo": "AU-105",
+  "titulo": "Apartamento iluminado, suíte com vista",
+  "tipo": "Apartamento",
+  "bairro": "Menino Deus",
+  "quartos": 2,
+  "vagas": 1,
+  "area": 84,
+  "preco": 540000,
+  "foto": "img/imovel-5.webp",
+  "selo": "Sol da manhã"
+ },
+ {
+  "codigo": "AU-106",
+  "titulo": "Sobrado novo com jardim na frente",
+  "tipo": "Casa",
+  "bairro": "Cidade Baixa",
+  "quartos": 3,
+  "vagas": 1,
+  "area": 152,
+  "preco": 980000,
+  "foto": "img/imovel-6.webp",
+  "selo": "Novo"
+ }
+]
