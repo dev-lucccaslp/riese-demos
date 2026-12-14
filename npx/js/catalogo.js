@@ -44,7 +44,7 @@ fetch('data/catalogo.json').then(r=>r.json()).then(C=>{
   qn.textContent=r.length+(r.length===1?' produto':' produtos')+(st.q?' para "'+st.q.trim()+'"':'');
   const fb=d.querySelector('[data-filt-n]');fb.hidden=!nf;fb.textContent=nf;
   chips.innerHTML=[...[...st.lin].map(id=>`<button type="button" data-rmf="lin:${id}">${esc(LN(id).titulo)} ×</button>`),...[...st.mar].map(m=>`<button type="button" data-rmf="mar:${esc(m)}">${esc(m)} ×</button>`),...(st.cmp?['<button type="button" data-rmf="cmp:1">Comparáveis ×</button>']:[]),...(nf?['<button type="button" class="lim" data-rmf="all">Limpar tudo</button>']:[])].join('');
-  grid.innerHTML=r.map(p=>{const im=imgDe(p);return `<article class="pc" tabindex="0" data-p="${p.id}"><div class="im ${p.gen?'gen':'real'}"><img src="${esc(im.src)}" alt="${esc(p.nome)}" loading="lazy" data-alt="${esc(im.alt)}" onerror="if(this.dataset.alt&&this.src.indexOf(this.dataset.alt)<0){this.src=this.dataset.alt;this.closest('.im').classList.remove('real')}else{this.closest('.im').classList.remove('real');this.remove()}"><span class="mk">${esc(p.marca)}</span></div><div class="bd"><small>${esc(LN(p.linha).titulo)}</small><h3>${esc(p.nome)}</h3>${p.spec?`<p>${esc(p.spec)}</p>`:''}${p.cmp?`<label class="ck"><input type="checkbox" data-cmpck="${p.id}">Comparar</label>`:''}<div class="pr"><em>Sob consulta</em><button type="button" class="add" data-add="${p.id}">+ Orçamento</button></div></div></article>`}).join('')||'<div class="vazio2"><b>Nenhum produto com esses filtros.</b><p>Tente outro nome ou limpe os filtros. Se não achar o que procura, fale com a NPX.</p></div>';
+  grid.innerHTML=r.map(p=>{const im=imgDe(p);return `<article class="pc" tabindex="0" data-p="${p.id}"><div class="im ${p.gen?'gen':'real'}"><img src="${esc(im.src)}" alt="${esc(p.nome)}" loading="lazy" data-alt="${esc(im.alt)}" onerror="if(this.dataset.alt&&this.src.indexOf(this.dataset.alt)<0){this.src=this.dataset.alt;this.closest('.im').classList.remove('real')}else{this.closest('.im').classList.remove('real');this.remove()}"><span class="mk">${esc(p.marca)}</span></div><div class="bd"><small>${esc(LN(p.linha).titulo)}</small><h3>${esc(p.nome)}</h3>${p.spec?`<p>${esc(p.spec)}</p>`:''}${p.cmp?`<label class="ck"><input type="checkbox" data-cmpck="${p.id}" aria-label="Comparar ${esc(p.nome)}">Comparar</label>`:''}<div class="pr"><em>Sob consulta</em><button type="button" class="add" data-add="${p.id}">+ Orçamento</button></div></div></article>`}).join('')||'<div class="vazio2"><b>Nenhum produto com esses filtros.</b><p>Tente outro nome ou limpe os filtros. Se não achar o que procura, fale com a NPX.</p></div>';
   if(quick)quick.querySelectorAll('[data-qk]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.qk?(st.lin.size===1&&st.lin.has(b.dataset.qk)):!st.lin.size));
   gravarURL();drawLS();drawCmp()}
 
@@ -60,16 +60,20 @@ fetch('data/catalogo.json').then(r=>r.json()).then(C=>{
   if(k==='all')return limpar();if(k==='lin'){st.lin.delete(v);fLin.querySelector(`input[value="${v}"]`).checked=false}if(k==='mar'){st.mar.delete(v);[...fMar.querySelectorAll('input')].find(i=>i.value===v).checked=false}if(k==='cmp'){st.cmp=false;fCmp.checked=false}desenha()});
 
  /* lista de orçamento */
- let LS={};try{LS=JSON.parse(localStorage.getItem('npx-lista')||'{}')||{}}catch(e){LS={}}
+ let LS={};const ler=()=>{try{LS=JSON.parse(localStorage.getItem('npx-lista')||'{}')||{}}catch(e){LS={}}};ler();
  const saveLS=()=>{try{localStorage.setItem('npx-lista',JSON.stringify(LS))}catch(e){}};
  const lsEl=d.querySelector('[data-lista]'),lsBg=d.querySelector('[data-lista-bg]'),lsBtn=d.querySelector('[data-lista-open]');
  function drawLS(){const it=Object.entries(LS).map(([id,qt])=>[P.find(p=>p.id===id),qt]).filter(x=>x[0]&&x[1]>0),n=it.reduce((a,[,q])=>a+q,0);
   lsBtn.querySelector('[data-lista-n]').textContent=n;
+  d.dispatchEvent(new CustomEvent('npx:count',{detail:n}));
   d.querySelector('[data-ls-list]').innerHTML=it.map(([p,qt])=>`<li><img src="${esc(p.foto)}" alt="" class="${p.gen?'gen':''}" onerror="this.style.visibility='hidden'"><div><b>${esc(p.nome)}</b><small>${esc(p.marca)} · ${p.id}</small><div class="qt"><button type="button" data-q="${p.id}" data-d="-1" aria-label="Menos">−</button><span>${qt}</span><button type="button" data-q="${p.id}" data-d="1" aria-label="Mais">+</button></div></div><button type="button" class="rm" data-rm="${p.id}">remover</button></li>`).join('');
   d.querySelector('[data-ls-vazia]').hidden=!!n;d.querySelector('[data-ls-foot]').hidden=!n;
   const cid=d.querySelector('[data-ls-cidade]').value.trim(),tp=d.querySelector('[data-ls-tipo]').value;
   liga(d.querySelector('[data-ls-send]'),'Olá! Vim pelo catálogo da NPX e quero um orçamento destes produtos:\n'+it.map(([p,qt])=>'• '+qt+'x '+p.nome+' ('+p.marca+', código '+p.id+')').join('\n')+'\nProjeto: '+tp.toLowerCase()+(cid?' em '+cid:'')+'.');
   grid.querySelectorAll('[data-add]').forEach(b=>{const on=!!LS[b.dataset.add];b.classList.toggle('on',on);b.textContent=on?'✓ Na lista':'+ Orçamento'})}
+ const syncList=()=>{ler();drawLS()};
+ addEventListener('storage',e=>{if(e.key==='npx-lista'||e.key===null)syncList()});
+ addEventListener('pageshow',e=>{if(e.persisted)syncList()});
  const addLS=id=>{LS[id]=(LS[id]||0)+1;saveLS();drawLS();lsBtn.classList.remove('pulo');void lsBtn.offsetWidth;lsBtn.classList.add('pulo');aviso(P.find(p=>p.id===id).nome+' na lista de orçamento')};
  const lsOpen=v=>{lsEl.classList.toggle('on',v);lsBg.hidden=!v;lsEl.setAttribute('aria-hidden',!v)};
  lsBtn.addEventListener('click',()=>lsOpen(true));lsBg.addEventListener('click',()=>lsOpen(false));d.querySelector('[data-lista-x]').addEventListener('click',()=>lsOpen(false));

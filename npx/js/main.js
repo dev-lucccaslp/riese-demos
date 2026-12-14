@@ -61,6 +61,7 @@ fetch('data/catalogo.json').then(r=>r.json()).then(C=>{
   const el=d.querySelector('[data-lista]'),bg=d.querySelector('[data-lista-bg]'),bt=d.querySelector('[data-lista-open]');
   const draw=()=>{const it=Object.entries(LS).map(([id,qt])=>[P.find(p=>p.id===id),qt]).filter(x=>x[0]&&x[1]>0),n=it.reduce((a,[,q])=>a+q,0);
    if(bt)bt.querySelector('[data-lista-n]').textContent=n;
+  d.dispatchEvent(new CustomEvent('npx:count',{detail:n}));
    el.querySelector('[data-ls-list]').innerHTML=it.map(([p,qt])=>`<li><img src="${esc(p.foto)}" alt="" class="${p.gen?'gen':''}" onerror="this.style.visibility='hidden'"><div><b>${esc(p.nome)}</b><small>${esc(p.marca)} · ${p.id}</small><div class="qt"><button type="button" data-q="${p.id}" data-d="-1" aria-label="Menos">−</button><span>${qt}</span><button type="button" data-q="${p.id}" data-d="1" aria-label="Mais">+</button></div></div><button type="button" class="rm" data-rm="${p.id}">remover</button></li>`).join('');
    el.querySelector('[data-ls-vazia]').hidden=!!n;el.querySelector('[data-ls-foot]').hidden=!n;
    const cid=el.querySelector('[data-ls-cidade]').value.trim(),tp=el.querySelector('[data-ls-tipo]').value;
@@ -69,7 +70,10 @@ fetch('data/catalogo.json').then(r=>r.json()).then(C=>{
   if(bt)bt.addEventListener('click',()=>abreL(true));bg.addEventListener('click',()=>abreL(false));el.querySelector('[data-lista-x]').addEventListener('click',()=>abreL(false));
   el.addEventListener('click',e=>{const a=e.target.closest('[data-q]'),r=e.target.closest('[data-rm]');if(a){const id=a.dataset.q;LS[id]=Math.max(0,(LS[id]||0)+ +a.dataset.d);if(!LS[id])delete LS[id]}else if(r)delete LS[r.dataset.rm];else return;save();draw()});
   el.addEventListener('input',draw);el.addEventListener('change',draw);addEventListener('keydown',e=>{if(e.key==='Escape')abreL(false)});
-  draw();if(location.hash==='#lista')abreL(true)}
+  const syncList=()=>{ler();draw()};
+ addEventListener('storage',e=>{if(e.key==='npx-lista'||e.key===null)syncList()});
+ addEventListener('pageshow',e=>{if(e.persisted)syncList()});
+ draw();if(location.hash==='#lista')abreL(true)}
  /* orçamento */
  const box=d.querySelector('[data-orc-linhas]');box.innerHTML=L.map((l,k)=>`<input type="checkbox" id="ol${k}" value="${esc(l.titulo)}"><label for="ol${k}">${esc(l.titulo)}</label>`).join('');
  const f=d.querySelector('[data-orc]'),send=f.querySelector('[data-orc-send]');
