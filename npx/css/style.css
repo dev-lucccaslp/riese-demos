@@ -316,3 +316,10 @@ footer{padding:56px 0 30px;background:var(--navy)}
 .cta-mos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .cta-mos img{width:100%;aspect-ratio:4/3;object-fit:contain;border-radius:18px;background:radial-gradient(120% 90% at 50% 30%,#13284d,#040a16)}
 @media (max-width:860px){.cta-in{grid-template-columns:1fr}}
+
+.riese-cred{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:18px 0;margin-bottom:10px;border-top:1px solid var(--line);font:500 14px/1.3 var(--head);color:#c9d4ea}
+.riese-cred b{color:#fff}
+.riese-cred a{display:inline-flex;align-items:center;gap:8px;color:var(--lime);text-decoration:none}
+.riese-cred a:hover{text-decoration:underline}
+.riese-cred svg{width:18px;height:18px;color:#25d366}
+footer{color:#fff}footer .logo{color:#fff}
