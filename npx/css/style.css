@@ -385,3 +385,60 @@ footer{color:#fff}footer .logo{color:#fff}
 .hz-ko{background:#040a16!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#fff!important;-webkit-text-stroke:0!important;mix-blend-mode:multiply;isolation:auto}
 .hz-pin{background:#040a16;isolation:isolate}
 .rec .hz-ko{opacity:0}
+
+/* ================= CELULAR em primeiro lugar ================= */
+.m-menu,.m-bar,.cp-quick{display:none}
+@media (max-width:860px){
+ html.m-lock,html.m-lock body{overflow:hidden}
+ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+ .hdr .wrap{gap:12px}
+ .lista-btn,.hdr-cta{display:none!important}
+ .m-menu{display:grid;place-items:center;margin-left:auto;width:46px;height:46px;border-radius:14px;border:1px solid #ffffff2e;background:#ffffff0d;color:#fff;cursor:pointer}
+ .m-menu svg{width:24px;height:24px}
+ .m-ov{position:fixed;inset:0;z-index:95;background:var(--navy);display:flex;flex-direction:column;justify-content:space-between;padding:96px 24px calc(28px + env(safe-area-inset-bottom));animation:mov .35s var(--ease)}
+ @keyframes mov{from{opacity:0;transform:translateY(-12px)}}
+ .m-ov nav{display:flex;flex-direction:column}
+ .m-ov nav a{font:700 34px/1.1 var(--head);letter-spacing:-.03em;color:#fff;text-decoration:none;padding:16px 0;border-bottom:1px solid var(--line)}
+ .m-ov nav a:active{color:var(--lime)}
+ .m-ov-ct{display:grid;gap:14px}.m-ov-ct .btn{height:58px;font-size:16px}
+ .m-ov-mail{color:var(--mut);text-align:center;font-size:14px}
+ .m-ov-x{position:absolute;top:18px;right:20px;width:46px;height:46px;border-radius:14px;border:1px solid #ffffff2e;background:transparent;color:#fff;font-size:28px;cursor:pointer}
+ .m-bar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:75;display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:6px;padding:6px;border-radius:22px;background:#081428f0;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #ffffff1f;box-shadow:0 14px 40px #0008}
+ .m-bar a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:54px;border-radius:16px;color:#dfe6f4;text-decoration:none;font:600 11.5px/1 var(--head)}
+ .m-bar a:active{background:#ffffff14}
+ .m-bar svg{width:22px;height:22px}
+ .m-bar .mb-wa{background:#25d366;color:#fff}
+ .m-bar b{position:absolute;top:6px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:999px;background:var(--lime);color:var(--ink);font:700 10.5px/18px var(--head);text-align:center;padding:0 4px}
+ .wa{display:none!important}
+ .cmp-bar{bottom:calc(84px + env(safe-area-inset-bottom))}
+ .toast{bottom:calc(90px + env(safe-area-inset-bottom))}
+ /* núcleo: etapas em grade 2×3 compacta */
+ .camadas{grid-template-columns:1fr 1fr!important;gap:10px;margin-top:40px}
+ .camadas li{padding:16px 14px}.camadas h3{font-size:20px;margin:8px 0 4px}.camadas p{font-size:12.5px;line-height:1.4}
+ .nucleo{padding:90px 0 70px}
+ .nuc-txt p{font-size:16px}
+ /* ficha como "folha" que sobe de baixo */
+ .ficha:not(.cmp){width:100%;max-width:100%;margin:auto 0 0;max-height:92dvh;border-radius:24px 24px 0 0}
+ .ficha:not(.cmp)[open]{animation:sheet .4s var(--ease)}
+ @keyframes sheet{from{transform:translateY(60px);opacity:0}}
+ .ficha:not(.cmp) .fi-in{border-radius:24px 24px 0 0;max-height:92dvh;overflow:auto;padding:30px 20px calc(18px + env(safe-area-inset-bottom))}
+ .ficha:not(.cmp) .fi-in::before{content:'';position:absolute;top:10px;left:50%;width:44px;height:5px;border-radius:5px;background:#ffffff33;transform:translateX(-50%)}
+ .ficha:not(.cmp) .fi-in>.btn{position:sticky;bottom:0;box-shadow:0 -10px 24px #0e2042}
+ .ficha:not(.cmp) .fi-in>[data-fi-add]{bottom:62px}
+ .fi-th.gen img,.fi-th.real img{max-height:240px}
+ .ficha.cmp{width:calc(100% - 16px)}
+ /* lista de orçamento em tela cheia */
+ .lista{width:100%}
+ .ls-vazia{margin:auto;text-align:center;padding:40px 30px}.ls-vazia b{display:block;font:700 20px var(--head);color:#fff;margin-bottom:8px}
+ /* catálogo: atalhos de linha com um toque */
+ .cp-quick{display:flex;gap:8px;overflow-x:auto;margin:14px -20px 0;padding:0 20px 2px;scrollbar-width:none}
+ .cp-quick::-webkit-scrollbar{display:none}
+ .cp-quick button{flex:none;height:40px;padding:0 15px;border-radius:999px;border:1px solid #ffffff2e;background:#ffffff0d;color:#dfe6f4;font:600 13px var(--head);cursor:pointer}
+ .cp-quick button[aria-pressed=true]{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+ .cp-top{padding:96px 0 22px}
+ .cp-top h1{font-size:38px;margin-bottom:18px}
+ .cp-bar{position:sticky;top:66px;z-index:5;background:var(--paper);padding:10px 0;margin:0 0 8px}
+ .lin-head h2,.cat h2,.marcas h2,.orc h2{font-size:clamp(34px,9vw,46px)}
+ .btn{min-height:48px}
+}
+@media (max-width:860px){.ficha:not(.cmp) .fi-in>[data-fi-add]{background:#16305e;border-color:#16305e;color:#fff}}

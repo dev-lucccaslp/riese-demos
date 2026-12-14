@@ -38,6 +38,7 @@
     <input type="search" data-q placeholder="Buscar por modelo, marca ou código: H6000, Maglink, wallbox, BB-05…" aria-label="Buscar no catálogo" autocomplete="off">
     <button type="button" class="cp-filt-btn" data-filt-open>Filtros <b data-filt-n hidden></b></button>
    </div>
+   <div class="cp-quick" data-quick role="group" aria-label="Filtrar por linha"></div>
   </div>
  </section>
 
@@ -97,7 +98,7 @@
 <aside class="lista" data-lista aria-label="Lista de orçamento" aria-hidden="true">
  <div class="ls-top"><h3>Lista de orçamento</h3><button type="button" class="fi-x" data-lista-x aria-label="Fechar">×</button></div>
  <ul class="ls-list" data-ls-list></ul>
- <p class="ls-vazia" data-ls-vazia>Nenhum produto ainda. Toque em "+ Orçamento" nos produtos do catálogo.</p>
+ <div class="ls-vazia" data-ls-vazia><b>Sua lista está vazia</b><p>Toque em "+ Orçamento" nos produtos para montar o pedido e enviar tudo de uma vez.</p></div>
  <div class="ls-foot" data-ls-foot>
   <label class="sel"><small>Cidade do projeto</small><input type="text" data-ls-cidade placeholder="Ex.: Porto Alegre/RS"></label>
   <label class="sel"><small>Tipo de projeto</small><select data-ls-tipo><option>Posto novo</option><option>Reforma ou ampliação</option><option>Troca de equipamento</option></select></label>
@@ -108,5 +109,6 @@
 <div class="toast" data-toast role="status" aria-live="polite"></div>
 <a class="wa" data-wa href="#orcamento" aria-label="Falar no WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
 <script src="js/catalogo.js?v=1"></script>
+<script src="js/mobile.js?v=1"></script>
 </body>
 </html>

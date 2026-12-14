@@ -25,6 +25,8 @@ fetch('data/catalogo.json').then(r=>r.json()).then(C=>{
  const P=C.produtos,L=C.linhas,LN=id=>L.find(l=>l.id===id),ordemLinha=id=>L.findIndex(l=>l.id===id);
  const marcas=[...new Set(P.map(p=>p.marca))].sort((a,b)=>a.localeCompare(b,'pt'));
  const cnt=(k,v)=>P.filter(p=>p[k]===v).length;
+ const quick=d.querySelector('[data-quick]');
+ if(quick)quick.innerHTML='<button type="button" data-qk="">Todas</button>'+L.map(l=>`<button type="button" data-qk="${l.id}">${esc(l.titulo.replace(' de combustível','').replace(' de abastecimento','').replace('Equipamentos de pista e oficina','Equipamentos'))}</button>`).join('');
  fLin.innerHTML=L.map(l=>`<label class="ck2"><input type="checkbox" value="${l.id}"><span>${esc(l.titulo)}</span><small>${cnt('linha',l.id)}</small></label>`).join('');
  fMar.innerHTML=marcas.map(m=>`<label class="ck2"><input type="checkbox" value="${esc(m)}"><span>${esc(m)}</span><small>${cnt('marca',m)}</small></label>`).join('');
 
@@ -43,6 +45,7 @@ fetch('data/catalogo.json').then(r=>r.json()).then(C=>{
   const fb=d.querySelector('[data-filt-n]');fb.hidden=!nf;fb.textContent=nf;
   chips.innerHTML=[...[...st.lin].map(id=>`<button type="button" data-rmf="lin:${id}">${esc(LN(id).titulo)} ×</button>`),...[...st.mar].map(m=>`<button type="button" data-rmf="mar:${esc(m)}">${esc(m)} ×</button>`),...(st.cmp?['<button type="button" data-rmf="cmp:1">Comparáveis ×</button>']:[]),...(nf?['<button type="button" class="lim" data-rmf="all">Limpar tudo</button>']:[])].join('');
   grid.innerHTML=r.map(p=>{const im=imgDe(p);return `<article class="pc" tabindex="0" data-p="${p.id}"><div class="im ${p.gen?'gen':'real'}"><img src="${esc(im.src)}" alt="${esc(p.nome)}" loading="lazy" data-alt="${esc(im.alt)}" onerror="if(this.dataset.alt&&this.src.indexOf(this.dataset.alt)<0){this.src=this.dataset.alt;this.closest('.im').classList.remove('real')}else{this.closest('.im').classList.remove('real');this.remove()}"><span class="mk">${esc(p.marca)}</span></div><div class="bd"><small>${esc(LN(p.linha).titulo)}</small><h3>${esc(p.nome)}</h3>${p.spec?`<p>${esc(p.spec)}</p>`:''}${p.cmp?`<label class="ck"><input type="checkbox" data-cmpck="${p.id}">Comparar</label>`:''}<div class="pr"><em>Sob consulta</em><button type="button" class="add" data-add="${p.id}">+ Orçamento</button></div></div></article>`}).join('')||'<div class="vazio2"><b>Nenhum produto com esses filtros.</b><p>Tente outro nome ou limpe os filtros. Se não achar o que procura, fale com a NPX.</p></div>';
+  if(quick)quick.querySelectorAll('[data-qk]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.qk?(st.lin.size===1&&st.lin.has(b.dataset.qk)):!st.lin.size));
   gravarURL();drawLS();drawCmp()}
 
  let tq;q.addEventListener('input',()=>{clearTimeout(tq);tq=setTimeout(()=>{st.q=q.value;desenha()},120)});
@@ -50,6 +53,7 @@ fetch('data/catalogo.json').then(r=>r.json()).then(C=>{
  fLin.addEventListener('change',e=>{const i=e.target;i.checked?st.lin.add(i.value):st.lin.delete(i.value);desenha()});
  fMar.addEventListener('change',e=>{const i=e.target;i.checked?st.mar.add(i.value):st.mar.delete(i.value);desenha()});
  fCmp.addEventListener('change',()=>{st.cmp=fCmp.checked;desenha()});
+ if(quick)quick.addEventListener('click',e=>{const b=e.target.closest('[data-qk]');if(!b)return;const v=b.dataset.qk;st.lin.clear();if(v)st.lin.add(v);fLin.querySelectorAll('input').forEach(i=>i.checked=st.lin.has(i.value));desenha();b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})});
  const limpar=()=>{st.lin.clear();st.mar.clear();st.cmp=false;fCmp.checked=false;d.querySelectorAll('[data-side] input[type=checkbox]').forEach(i=>i.checked=false);desenha()};
  d.querySelector('[data-clear]').addEventListener('click',limpar);
  chips.addEventListener('click',e=>{const b=e.target.closest('[data-rmf]');if(!b)return;const[k,v]=b.dataset.rmf.split(/:(.*)/s);
