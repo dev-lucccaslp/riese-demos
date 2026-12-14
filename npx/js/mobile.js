@@ -1,7 +1,7 @@
 /* Experiência de celular, igual nas duas páginas: menu em tela cheia e barra fixa embaixo (Catálogo · Orçamento · WhatsApp). */
 (()=>{
 const d=document,naPagCat=d.body.classList.contains('pg-cat');
-const WA='5551993931010',wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const WA='5551995640090',wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
 const ic={
  menu:'<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
  cat:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="4" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',

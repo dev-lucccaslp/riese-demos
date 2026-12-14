@@ -4,7 +4,7 @@
 const d=document,h=d.documentElement;h.classList.add('js','loaded');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const norm=t=>String(t).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-const WA_NPX='5551993931010';
+const WA_NPX='5551995640090'; /* prévia: tudo vai para a Riese IT */
 const toast=d.querySelector('[data-toast]');
 const aviso=t=>{toast.textContent=t;toast.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>toast.classList.remove('on'),1800)};
 const liga=(a,txt)=>{a.href='https://wa.me/'+WA_NPX+'?text='+encodeURIComponent(txt);a.target='_blank';a.rel='noopener'};

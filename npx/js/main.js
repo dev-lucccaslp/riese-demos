@@ -6,7 +6,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 
 /* WhatsApp da NPX: preencher quando o Lucas confirmar o número (só dígitos, com 55 e DDD).
    Enquanto estiver vazio, os botões avisam que o número entra aqui, sem mandar mensagem a ninguém. */
-const WA_NPX='5551993931010';
+const WA_NPX='5551995640090'; /* prévia: tudo vai para a Riese IT */
 const toast=d.querySelector('[data-toast]');
 const aviso=()=>{toast.textContent='Prévia: aqui entra o WhatsApp comercial da NPX.';toast.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>toast.classList.remove('on'),2600)};
 const waLink=t=>WA_NPX?'https://wa.me/'+WA_NPX+'?text='+encodeURIComponent(t):'#';
