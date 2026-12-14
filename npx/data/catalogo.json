@@ -6,7 +6,7 @@
    "titulo": "Tanques de combustível",
    "resumo": "Armazenamento subterrâneo e aéreo para postos, frotas e indústrias.",
    "foto": "img/linha-tanques.webp",
-   "thumb": "img/thumb-tanques.webp",
+   "thumb": "",
    "destaque": "Tanques jaquetados de 10.000 a 60.000 litros.",
    "comp": false
   },
@@ -26,7 +26,7 @@
    "titulo": "Automação e medição",
    "resumo": "Consoles, sondas e sensores para medir estoque e detectar vazamento.",
    "foto": "img/linha-automacao.webp",
-   "thumb": "img/thumb-automacao.webp",
+   "thumb": "",
    "destaque": "Maglink LX4: até 16 sondas e 32 sensores no mesmo console.",
    "comp": false
   },
@@ -76,7 +76,7 @@
    "titulo": "Demarcação instantânea",
    "resumo": "Kits autoinstaláveis que substituem a pintura de piso.",
    "foto": "img/linha-demarcacao.webp",
-   "thumb": "img/thumb-demarcacao.webp",
+   "thumb": "",
    "destaque": "Kits autoinstaláveis com gabarito 1:1 e guia passo a passo.",
    "comp": false
   },
