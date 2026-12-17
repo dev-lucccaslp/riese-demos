@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amora Pet · banho, tosa e veterinária</title>
+<meta name="description" content="Banho, tosa, consultas, vacinas e creche num espaço claro e tranquilo. Chame no WhatsApp e escolha o melhor horário.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Amora Pet · cuidado de verdade, do banho à consulta">
+<meta property="og:description" content="Banho, tosa, veterinária e creche. Agende pelo WhatsApp.">
+<meta property="og:url" content="https://dev-lucccaslp.github.io/riese-demos/pet/">
+<meta property="og:image" content="https://dev-lucccaslp.github.io/riese-demos/pet/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#F5EEE3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='20' fill='%231E3A2B'/%3E%3Cg fill='%23F5EEE3'%3E%3Cellipse cx='32' cy='40' rx='11' ry='9'/%3E%3Ccircle cx='18' cy='27' r='5'/%3E%3Ccircle cx='27' cy='19' r='5'/%3E%3Ccircle cx='37' cy='19' r='5'/%3E%3Ccircle cx='46' cy='27' r='5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body id="topo">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16.04 3C9 3 3.3 8.7 3.3 15.7c0 2.25.6 4.45 1.72 6.38L3.2 29l7.1-1.86a12.7 12.7 0 0 0 5.74 1.38c7.02 0 12.75-5.7 12.75-12.72C28.79 8.7 23.07 3 16.04 3zm5.8 15.38c-.32-.16-1.88-.93-2.170-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.340-.5-2.550-1.58-.94-.84-1.58-1.880-1.76-2.2-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.71-.97-2.34-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.14-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37z"/></symbol>
+ <symbol id="i-paw" viewBox="0 0 64 64"><ellipse cx="32" cy="41" rx="12" ry="10"/><circle cx="16" cy="27" r="6"/><circle cx="26" cy="17" r="6"/><circle cx="38" cy="17" r="6"/><circle cx="48" cy="27" r="6"/></symbol>
+ <symbol id="i-ar" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="loader" aria-hidden="true">
+ <svg class="ld-paw"><use href="#i-paw"/></svg>
+ <div class="ld-name">Amora<small>pet</small></div>
+</div>
+
+<header class="hdr">
+ <div class="wrap">
+  <a href="#topo" class="logo" aria-label="Amora Pet, início"><svg><use href="#i-paw"/></svg><span>Amora<small>pet</small></span></a>
+  <nav class="nav" aria-label="Principal"><a href="#servicos">Serviços</a><a href="#espaco">O espaço</a><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a></nav>
+  <a class="btn btn-dark hdr-cta" href="#agendar">Agendar</a>
+ </div>
+</header>
+
+<main>
+<!-- CENA 1 · O pet entra: vídeo em quadros tocado pela rolagem (sem quadros, fica a foto) -->
+<section class="hero" id="inicio" aria-label="Amora Pet">
+ <div class="hero-pin">
+  <div class="hero-art" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><svg class="paw-bg"><use href="#i-paw"/></svg></div>
+  <picture><source media="(max-aspect-ratio: 9/10)" srcset="img/hero-port.webp"><img class="hero-fallback" src="img/hero.webp" alt="Cachorro caramelo entrando na recepção clara da Amora Pet" onerror="this.remove()"></picture>
+  <canvas id="seq" aria-hidden="true"></canvas>
+  <div class="hero-shade" aria-hidden="true"></div>
+
+  <div class="hero-copy wrap">
+   <span class="kicker rv">Amora Pet · Canoas</span>
+   <h1 class="rv" style="--d:.08s"><span class="ln">Cuidado</span> <span class="ln">de <em>verdade,</em></span> <span class="ln sm">do banho à consulta.</span></h1>
+   <div class="row rv" style="--d:.2s"><a class="btn btn-or" href="#agendar">Agendar pelo WhatsApp <svg class="ar"><use href="#i-ar"/></svg></a><a class="btn btn-ghost" href="#servicos">Ver serviços</a></div>
+  </div>
+
+  <!-- depois que o pet entra, o título dá lugar aos serviços -->
+  <div class="hero-svc wrap" aria-hidden="true">
+   <span class="kicker">Tudo num lugar só</span>
+   <ul>
+    <li><b>01</b>Banho</li><li><b>02</b>Tosa</li><li><b>03</b>Consulta</li><li><b>04</b>Vacinas</li><li><b>05</b>Creche</li>
+   </ul>
+  </div>
+  <div class="cue" aria-hidden="true">Role<i></i></div>
+ </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div class="mq-in">
+ <span>banho</span><svg><use href="#i-paw"/></svg><span>tosa</span><svg><use href="#i-paw"/></svg><span>consulta</span><svg><use href="#i-paw"/></svg><span>vacinas</span><svg><use href="#i-paw"/></svg><span>creche</span><svg><use href="#i-paw"/></svg><span>rações e acessórios</span><svg><use href="#i-paw"/></svg>
+ <span>banho</span><svg><use href="#i-paw"/></svg><span>tosa</span><svg><use href="#i-paw"/></svg><span>consulta</span><svg><use href="#i-paw"/></svg><span>vacinas</span><svg><use href="#i-paw"/></svg><span>creche</span><svg><use href="#i-paw"/></svg><span>rações e acessórios</span><svg><use href="#i-paw"/></svg>
+</div></div>
+
+<!-- CENA 2 · Serviços: cards que revelam a foto e abrem a ficha -->
+<section class="svc" id="servicos" aria-label="Serviços">
+ <div class="wrap">
+  <div class="sec-head">
+   <span class="kicker rv">Serviços</span>
+   <h2 data-split>Cada bicho pede <em>um cuidado.</em></h2>
+  </div>
+  <div class="grid" data-cards></div>
+ </div>
+</section>
+
+<!-- CENA 3 · O espaço: trilho horizontal fixo no computador, deslizar no celular -->
+<section class="esp" id="espaco" aria-label="O espaço">
+ <div class="esp-pin">
+  <div class="wrap esp-head">
+   <span class="kicker rv">O espaço</span>
+   <h2 data-split>Claro, calmo e <em>sem cheiro de clínica.</em></h2>
+  </div>
+  <div class="track">
+   <figure class="fr"><div class="ph" style="--c1:#E9DCC6;--c2:#B99B74"><img src="img/espaco-1.webp" alt="Recepção clara com banco de madeira e plantas" loading="lazy" onerror="this.remove()"></div><figcaption><b>Recepção</b>Espera curta, água fresca e petisco na saída.</figcaption></figure>
+   <figure class="fr"><div class="ph" style="--c1:#DCE4D8;--c2:#7F9A84"><img src="img/espaco-2.webp" alt="Sala de banho com banheira elevada e toalhas" loading="lazy" onerror="this.remove()"></div><figcaption><b>Sala de banho</b>Água morna, secagem em baixo ruído e produtos neutros.</figcaption></figure>
+   <figure class="fr"><div class="ph" style="--c1:#E6E1D8;--c2:#8E8A7E"><img src="img/espaco-3.webp" alt="Consultório veterinário claro com mesa de atendimento" loading="lazy" onerror="this.remove()"></div><figcaption><b>Consultório</b>Separado do banho, para o atendimento ser tranquilo.</figcaption></figure>
+   <div class="fr fr-cta"><svg><use href="#i-paw"/></svg><h3>Quer conhecer antes?</h3><p>Passa aqui com ele pra uma visita rápida, sem compromisso.</p><a class="btn btn-or" href="#agendar">Combinar visita</a></div>
+  </div>
+ </div>
+</section>
+
+<!-- CENA 4 · Como funciona: passos que empilham -->
+<section class="como" id="como" aria-label="Como funciona">
+ <div class="wrap como-in">
+  <div class="como-head"><span class="kicker rv">Como funciona</span><h2 data-split>Três passos. <em>Nenhuma correria.</em></h2></div>
+  <ol class="stack">
+   <li style="--i:0"><b>01</b><div><h3>Chama no WhatsApp</h3><p>Conta quem é teu pet, o porte e o que ele precisa.</p></div></li>
+   <li style="--i:1"><b>02</b><div><h3>Escolhe o horário</h3><p>A gente responde com os horários livres e confirma contigo.</p></div></li>
+   <li style="--i:2"><b>03</b><div><h3>A gente avisa quando terminar</h3><p>Foto do pet pronto no WhatsApp e ele te esperando na recepção.</p></div></li>
+  </ol>
+ </div>
+</section>
+
+<!-- CENA 5 · Agendar: monta a mensagem e abre o WhatsApp (não é sistema de reservas) -->
+<section class="ag" id="agendar" aria-label="Agendar">
+ <div class="wrap ag-in">
+  <div class="ag-head">
+   <span class="kicker rv">Agende</span>
+   <h2 data-split>Ele merece <em>esse dia.</em></h2>
+   <p class="rv">Marca o que precisa e o melhor período. A conversa continua no WhatsApp.</p>
+  </div>
+  <form class="ag-card rv" data-ag onsubmit="return false">
+   <fieldset><legend>Meu pet é</legend><div class="chips">
+    <input type="radio" name="e" id="e1" value="um cachorro" checked><label for="e1">Cachorro</label>
+    <input type="radio" name="e" id="e2" value="um gato"><label for="e2">Gato</label>
+   </div></fieldset>
+   <fieldset><legend>Porte</legend><div class="chips">
+    <input type="radio" name="t" id="t1" value="pequeno"><label for="t1">Pequeno</label>
+    <input type="radio" name="t" id="t2" value="médio" checked><label for="t2">Médio</label>
+    <input type="radio" name="t" id="t3" value="grande"><label for="t3">Grande</label>
+   </div></fieldset>
+   <fieldset><legend>Preciso de</legend><div class="chips" data-ag-svc></div></fieldset>
+   <fieldset><legend>Melhor período</legend><div class="chips">
+    <input type="radio" name="p" id="p1" value="manhã"><label for="p1">Manhã</label>
+    <input type="radio" name="p" id="p2" value="tarde" checked><label for="p2">Tarde</label>
+    <input type="radio" name="p" id="p3" value="sábado"><label for="p3">Sábado</label>
+   </div></fieldset>
+   <a class="btn btn-or wide" data-send href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Continuar no WhatsApp</a>
+  </form>
+ </div>
+</section>
+
+<!-- CENA 6 · Dúvidas -->
+<section class="duv" id="duvidas" aria-label="Dúvidas frequentes">
+ <div class="wrap duv-in">
+  <div><span class="kicker rv">Dúvidas</span><h2 data-split>Antes de <em>tu perguntar.</em></h2></div>
+  <div class="faq">
+   <details class="rv"><summary>Preciso agendar o banho?</summary><p>Sim. Assim ele não espera e a gente reserva o tempo certo para o porte dele.</p></details>
+   <details class="rv"><summary>Vocês buscam e levam?</summary><p>Combinamos pelo WhatsApp conforme o bairro e o horário.</p></details>
+   <details class="rv"><summary>Atendem gatos?</summary><p>Sim, em horário separado dos cachorros, para eles ficarem mais tranquilos.</p></details>
+   <details class="rv"><summary>Quanto custa?</summary><p>Depende do porte e do serviço. A gente passa o valor certinho no WhatsApp.</p></details>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="ft-top">
+   <a href="#topo" class="logo" aria-label="Amora Pet"><svg><use href="#i-paw"/></svg><span>Amora<small>pet</small></span></a>
+   <div class="ft-cols">
+    <div><small>Endereço</small><p>Rua das Amoreiras, 120 (fictício)<br>Centro · Canoas/RS</p></div>
+    <div><small>Horário</small><p>Seg a sex, 8h às 19h<br>Sábado, 8h às 14h</p></div>
+    <div><small>Contato</small><p><a data-wa href="#agendar">WhatsApp</a><br><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></p></div>
+   </div>
+  </div>
+  <div class="ft-giant" aria-hidden="true">Amora</div>
+  <div class="legal"><span>Site demonstrativo criado por <a href="https://www.rieseit.com.br" target="_blank" rel="noopener">Riese IT</a>. Amora Pet é um negócio fictício.</span><span>Imagens geradas por IA. Nada aqui substitui a avaliação de um médico-veterinário.</span></div>
+ </div>
+</footer>
+
+<dialog class="ficha" data-ficha aria-label="Detalhes do serviço">
+ <button class="x" data-close aria-label="Fechar">×</button>
+ <div class="fi-ph"><img alt="" data-fi-img></div>
+ <div class="fi-tx"><span class="kicker" data-fi-n></span><h3 data-fi-t></h3><p data-fi-d></p><ul data-fi-l></ul>
+  <a class="btn btn-or wide" data-fi-wa target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Agendar este serviço</a></div>
+</dialog>
+
+<a class="wa" data-wa href="#agendar" aria-label="Falar no WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<script src="js/seq.js?v=1"></script>
+<script src="js/gsap.min.js"></script><script src="js/ScrollTrigger.min.js"></script><script src="js/lenis.min.js"></script>
+<script src="js/main.js?v=1"></script>
+</body>
+</html>
